@@ -254,7 +254,7 @@ Pour chaque idée, une fiche de 2 à 3 pages :
 <img src="/gitflow.svg" alt="Git flow : feature et fix vers develop, develop vers main" style="width:100%;max-height:300px;object-fit:contain" />
 </div>
 
-<p class="mt-5">Une branche par fonctionnalité ou correction, fusionnée dans <code>develop</code> par pull request, relue par l'autre membre du binôme. Commits : <code>feat: ...</code>, <code>fix: ...</code>, <code>docs: ...</code></p>
+<p class="mt-4">Une branche par fonctionnalité ou correction, fusionnée dans <b>develop</b> par pull request, relue par l'autre membre du binôme. Commits : <b>feat:</b> · <b>fix:</b> · <b>docs:</b></p>
 
 ---
 
