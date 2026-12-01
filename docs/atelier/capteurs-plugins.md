@@ -2,6 +2,8 @@
 
 Votre application doit utiliser **au moins 2 plugins Capacitor**, dont **au moins un capteur avancé** (tableau ci-dessous). Le deuxième plugin est libre : un autre capteur ou un plugin de la deuxième liste.
 
+L'atelier utilise **Capacitor 8**. Installez toujours la version de chaque plugin qui correspond à Capacitor 8.
+
 Cette page sert de catalogue pour choisir. Pour comprendre comment ça marche, voir le module : [Fonctions et capteurs](../module/concevoir-concept-solution/fonctions-capteurs.md) et [APIs Capacitor](../module/programmer-application/api-capacitor.md).
 
 ## Capteurs avancés (au moins un)
@@ -19,7 +21,7 @@ Cette page sert de catalogue pour choisir. Pour comprendre comment ça marche, v
 - Testez les capteurs sur un **vrai téléphone** : le navigateur et l'émulateur les simulent mal, ou pas du tout.
 - Le suivi de position **en continu en arrière-plan** est complexe et très encadré par Android et iOS. Préférez une position lue quand l'app est ouverte.
 - Sur Android, le podomètre ne compte que les pas (pas de distance ni d'allure).
-- Health Fitness ne marche pas dans le navigateur, et sur Android il exige une politique de confidentialité accessible en ligne (URL en `https://`). Prévoyez-la dès le début si vous partez là-dessus.
+- Health Fitness : installez la version pour Capacitor 8 avec `npm install @capacitor/health-fitness@latest-8` (un simple `npm install` prend la version 2, faite pour Capacitor 9). Le plugin ne marche pas dans le navigateur, et sur Android il exige une politique de confidentialité accessible en ligne (URL en `https://`). Prévoyez-la dès le début si vous partez là-dessus.
 :::
 
 ## Autres plugins
