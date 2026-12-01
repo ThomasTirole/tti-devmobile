@@ -40,13 +40,27 @@ jobs:
       - name: Build with VitePress
         run: npm run docs:build
 
-      - name: Deploy to Infomaniak via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.INFOMANIAK_FTP_SERVER }}
-          username: ${{ secrets.INFOMANIAK_FTP_USERNAME }}
-          password: ${{ secrets.INFOMANIAK_FTP_PASSWORD }}
-          local-dir: ./docs/.vitepress/dist/
-          server-dir: ./
-          protocol: ftps
-          port: 21
+      # Déploiement par rsync en SSH : une seule connexion, et seuls les fichiers
+      # dont le contenu a changé sont envoyés (bien plus rapide que le FTP).
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
+          SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy to Infomaniak via rsync
+        env:
+          SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
+          SSH_USER: ${{ secrets.INFOMANIAK_SSH_USER }}
+          SSH_PATH: ${{ secrets.INFOMANIAK_SSH_PATH }}
+        run: |
+          rsync -rlz --checksum --delete --stats \
+            --exclude '.htaccess' \
+            --exclude '.well-known/' \
+            --exclude '.ftp-deploy-sync-state.json' \
+            -e "ssh -i ~/.ssh/id_ed25519" \
+            ./docs/.vitepress/dist/ "$SSH_USER@$SSH_HOST:$SSH_PATH/"
