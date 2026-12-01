@@ -66,6 +66,36 @@
       link: /module/verifier-tester/exigences-non-fonctionnelles
     - text: 👨‍💻 Exercice - Tester une application
       link: /module/verifier-tester/exercice-tester-app
+- text: Atelier de développement mobile
+  collapsed: true
+  items:
+    - text: Présentation de l'atelier
+      link: /atelier/presentation
+    - text: Calendrier et jalons
+      link: /atelier/calendrier
+    - text: Étapes
+      collapsed: false
+      items:
+        - text: J0 – Idées de projet
+          link: /atelier/etapes/j0-idees
+        - text: J1 – Cadrage
+          link: /atelier/etapes/j1-cadrage
+        - text: J2 – Conception
+          link: /atelier/etapes/j2-conception
+        - text: Pitch
+          link: /atelier/etapes/pitch
+        - text: J3 – App de départ
+          link: /atelier/etapes/j3-app-depart
+        - text: Sprints de développement
+          link: /atelier/etapes/sprints
+        - text: J4 – MVP complet
+          link: /atelier/etapes/j4-mvp
+        - text: J5 – Rendu final
+          link: /atelier/etapes/j5-rendu-final
+    - text: Exigences techniques
+      link: /atelier/exigences-techniques
+    - text: Organisation du travail
+      link: /atelier/organisation
 - text: 🛠️ Projets
   items:
     - text: ⚡ Apprendre Supabase

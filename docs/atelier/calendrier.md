@@ -1,0 +1,44 @@
+# Calendrier et jalons
+
+Les jalons ont lieu le **mercredi** (le pitch aussi) et la présentation finale le **jeudi après-midi**. Ce sont les jours où le formateur est présent pour valider.
+
+## Les jalons principaux
+
+| Jalon | Date | Ce qui doit être prêt |
+| --- | --- | --- |
+| [J0 – Idées de projet](etapes/j0-idees.md) | jeudi 03.12, après-midi | 3 fiches idées détaillées, présentées oralement |
+| [J1 – Cadrage](etapes/j1-cadrage.md) | mercredi 09.12 | Fiche projet, backlog trié, test de faisabilité |
+| [J2 – Conception](etapes/j2-conception.md) | mercredi 16.12 | Wireframes, charte graphique, maquettes, modèle de données |
+| [Pitch](etapes/pitch.md) | mercredi 23.12 | Présentation de 5 minutes du projet |
+| [J3 – App de départ](etapes/j3-app-depart.md) | mercredi 20.01 | App sur téléphone, connexion Supabase fonctionnelle |
+| [Revue sprint 1](etapes/sprints.md) | mercredi 03.02 | Démo des écrans, de la navigation et de la connexion |
+| [Revue sprint 2](etapes/sprints.md) | mercredi 24.02 | Démo des fonctionnalités indispensables et des premiers plugins |
+| [J4 – MVP complet](etapes/j4-mvp.md) | mercredi 10.03 | Toutes les fonctionnalités indispensables, natif et hors ligne compris |
+| [J5 – Rendu final](etapes/j5-rendu-final.md) | jeudi 25.03, après-midi | Tests, documentation, fiche store, présentation finale |
+
+## Semaine par semaine
+
+| Semaine | Phase | Repère module (vendredi) |
+| --- | --- | --- |
+| 30.11 (dès mercredi 02.12) | Idées de projet → **J0 jeudi 03.12** | Ergonomie, UX, appareils (04.12) |
+| 07.12 | Cadrage → **J1 mercredi 09.12**, puis début de la conception | Types d'apps, capteurs (11.12) |
+| 14.12 | Conception → **J2 mercredi 16.12**, puis mise en place (repo, Kanban, projet Supabase) | Architecture, persistance, authentification (18.12) |
+| 21.12 (lundi à mercredi) | Préparation du pitch → **Pitch mercredi 23.12** | |
+| 28.12 et 04.01 | *Vacances* | |
+| 11.01 | Supabase : tables, RLS, authentification, données de test | Supabase, TypeScript, environnement (15.01) |
+| 18.01 | Mise en place guidée du projet Ionic → **J3 mercredi 20.01** | Hors ligne, synchronisation (22.01) |
+| 25.01 | Sprint 1 | Intro Ionic, composants UI (29.01) |
+| 01.02 | Sprint 1 → **revue mercredi 03.02**, puis sprint 2 | APIs Capacitor, navigation, tests (05.02) |
+| 08.02 | Sprint 2 | Publication (12.02) |
+| 15.02 | *Vacances* | |
+| 22.02 | Sprint 2 → **revue mercredi 24.02**, puis sprint 3 | Tests (26.02) |
+| 01.03 | Sprint 3 | Révisions (05.03) |
+| 08.03 | Sprint 3 → **J4 mercredi 10.03**, puis tests | |
+| 15.03 | Tests, corrections | Examen (mardi 16.03) |
+| 22.03 | Finalisation, documentation → **J5 jeudi 25.03** | |
+
+::: info Semaines d'examen
+Les semaines du 15.03 et du 22.03 comptent des jours d'examen et de répétition sans atelier. Les dates exactes vous seront confirmées. Prévoyez votre planning de tests en conséquence.
+:::
+
+Les dates du module sont indicatives : elles peuvent bouger d'une séance.
