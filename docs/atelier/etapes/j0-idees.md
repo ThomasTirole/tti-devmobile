@@ -12,8 +12,8 @@ Vous avez le mercredi entier et le début du jeudi après-midi pour préparer vo
 
 Le mercredi en fin de journée, le formateur fait un point rapide avec chaque binôme.
 
-::: tip Peaufinez vos idées
-Prenez le temps de retravailler vos idées pour arriver à quelque chose de solide. N'hésitez pas à les faire relire par une IA : donnez-lui vos fiches avec cette page ou le [récapitulatif PDF](/atelier/recap-atelier-26-27.pdf), et demandez-lui ce qui manque ou ce qui ne respecte pas les consignes.
+::: tip Utilisation de l'IA
+Trouvez vos idées vous-mêmes : c'est à vous de les imaginer, de les documenter et de les peaufiner. Une fois vos fiches rédigées, l'IA peut vous aider à vérifier la faisabilité technique (capteurs, plugins, temps disponible), à contrôler que vous respectez les consignes, ou à vous faire des suggestions d'amélioration. Elle ne doit pas générer vos idées ni vos fiches à votre place.
 :::
 
 ## Contenu d'une fiche (2 à 3 pages)
