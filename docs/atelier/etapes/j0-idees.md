@@ -12,17 +12,18 @@ Vous avez le mercredi entier et le début du jeudi après-midi pour préparer vo
 
 Le mercredi en fin de journée, le formateur fait un point rapide avec chaque binôme.
 
-## Contenu d'une fiche (1 à 2 pages)
+## Contenu d'une fiche (2 à 3 pages)
 
 1. Le **nom** de l'application et une phrase qui la résume.
 2. Le **problème** : à quel besoin elle répond, dans quelle situation.
 3. Les **utilisateurs** : qui l'utilise, quand et où. Décrivez un utilisateur type en quelques lignes.
 4. Les **fonctionnalités** : 6 à 8, en indiquant celles qui vous semblent indispensables.
-5. Les **fonctions natives** utilisées (voir ci-dessous).
-6. Les **données** : ce que l'app enregistre, et ce qui devrait rester accessible sans connexion.
-7. Un **croquis de l'écran principal** : à la main et photographié, ou fait rapidement sur l'ordinateur.
-8. Deux **applications existantes** qui ressemblent à la vôtre, et ce qui fait la différence.
-9. Ce qui vous paraît **le plus difficile** à réaliser.
+5. Le **parcours d'un utilisateur** : racontez, étape par étape, comment votre utilisateur type se sert de l'app, de l'ouverture jusqu'à ce qu'il a obtenu ce qu'il voulait.
+6. Les **fonctions natives** utilisées (voir ci-dessous).
+7. Les **données** : ce que l'app enregistre, et ce qui devrait rester accessible sans connexion.
+8. Un **croquis de l'écran principal** : à la main et photographié, ou fait rapidement sur l'ordinateur.
+9. Deux **applications existantes** qui ressemblent à la vôtre, et ce qui fait la différence.
+10. Ce qui vous paraît **le plus difficile** à réaliser.
 
 ### Les fonctions natives
 
@@ -56,7 +57,7 @@ Le jeudi après-midi, chaque binôme présente ses 3 idées en **5 minutes**, pu
 
 ## Critères minimaux
 
-- Les 3 fiches sont rendues et chacune traite les 9 points.
+- Les 3 fiches sont rendues et chacune traite les 10 points.
 - Chaque idée utilise au moins 2 fonctions natives, avec un usage clair pour chacune.
 - Chaque idée peut se faire avec Ionic, Capacitor et Supabase.
 

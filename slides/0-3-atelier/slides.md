@@ -154,7 +154,7 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 
 # Jeudi : 3 idées d'app
 
-Pour chaque idée, une fiche de 1 à 2 pages :
+Pour chaque idée, une fiche de 2 à 3 pages :
 
 <div class="grid grid-cols-3 gap-5 mt-6" style="font-size:1rem">
 <div class="px-card blue">
@@ -167,6 +167,7 @@ Pour chaque idée, une fiche de 1 à 2 pages :
 <div class="px-card">
 <ul>
 <li>6 à 8 fonctionnalités</li>
+<li>Le parcours d'un utilisateur</li>
 <li>Les fonctions natives utilisées</li>
 <li>Les données à enregistrer</li>
 </ul>
