@@ -1,54 +1,54 @@
 # J2 – Conception
 
-**Validation : mercredi 16 décembre.**
+**Jalon recommandé : mercredi 16 décembre.**
 
-La conception donne à votre application son **apparence**, son **parcours** et sa **structure de données**. On avance par niveaux : d'abord le squelette, ensuite le style.
+La conception définit à quoi ressemble votre application, comment on s'y déplace et comment ses données sont organisées. On avance par étapes : d'abord la structure des écrans, ensuite le style.
 
 ## Livrables
 
-### 1. Wireframes
+### Wireframes
 
-Esquisses basse fidélité de **tous les écrans** : disposition, zones de contenu, boutons principaux. Ajoutez le **schéma de navigation** entre les écrans.
+Des esquisses simples de **tous les écrans** : disposition, zones de contenu, boutons principaux. Ajoutez un **schéma de navigation** qui montre comment on passe d'un écran à l'autre.
 
-### 2. Charte graphique légère
+### Charte graphique
 
-Basez-vous sur les [composants Ionic](https://ionicframework.com/docs/components) : vous les utiliserez de toute façon dans l'app.
+Basez-vous sur les [composants Ionic](https://ionicframework.com/docs/components), puisque vous les utiliserez dans l'app.
 
-- **Couleurs** : 1 couleur principale, 1 secondaire éventuellement, les couleurs d'accent (succès, erreur), fonds et textes.
-- **Typographie** : 1 famille principale, la hiérarchie des titres et du texte.
-- **Composants** : style des boutons, champs de saisie, cartes.
-- **Règles** : arrondis, espacements (échelle de 4 ou 8 px), ombres ou non.
-- **Un logo.**
+- Les couleurs : une principale, éventuellement une secondaire, les couleurs de succès et d'erreur, les fonds et les textes.
+- La typographie : une famille principale et la hiérarchie des titres et du texte.
+- Le style des boutons, des champs de saisie et des cartes.
+- Les arrondis, les espacements, avec ou sans ombres.
+- Un logo.
 
-### 3. Maquettes
+### Maquettes
 
-Version visuelle des **3 à 5 écrans clés**, avec la charte appliquée. Le prototype cliquable est facultatif.
+Les **3 à 5 écrans principaux** en version finale, avec la charte appliquée. Un prototype cliquable n'est pas obligatoire.
 
-### 4. Modèle de données
+### Modèle de données
 
-Un seul livrable pour votre base Supabase :
+La structure de votre base Supabase :
 
-- les **tables**, leurs colonnes et leurs types ;
-- les **relations** entre les tables ;
-- **qui a le droit de lire et d'écrire quoi** : c'est la base de vos règles RLS.
+- les tables, leurs colonnes et leurs types ;
+- les relations entre les tables ;
+- qui peut lire et modifier quoi (ce sera la base de vos règles RLS).
 
-Outil au choix : Looping, draw.io, ou directement l'éditeur de schéma de Supabase.
+Vous utilisez l'outil que vous voulez, tant que tout est clairement décrit et représenté.
 
-::: tip Pas besoin de tout prévoir
-Le modèle de données évoluera pendant le développement. L'important est d'avoir une base cohérente pour démarrer en janvier.
+::: tip
+Le modèle évoluera pendant le développement, c'est normal. Il doit simplement vous donner une base solide pour démarrer en janvier.
 :::
 
 ## Critères minimaux
 
-- Tous les écrans ont un wireframe, et la navigation est schématisée.
-- La charte couvre couleurs, typographie et composants, avec un logo.
-- Au moins 3 écrans clés sont maquettés avec la charte appliquée.
-- Le modèle de données couvre toutes les stories indispensables, avec les droits d'accès.
+- Chaque écran a son wireframe, et la navigation est représentée.
+- La charte couvre les couleurs, la typographie et les composants, avec un logo.
+- Au moins 3 écrans principaux sont maquettés avec la charte.
+- Le modèle de données couvre les stories indispensables et précise les droits d'accès.
 
 ## Après le J2 : mise en place
 
 Du jeudi 17 au mardi 22 décembre, en parallèle de la préparation du [pitch](pitch.md) :
 
-- Créer le **repo GitHub** et le partager avec le formateur.
-- Créer le **tableau Kanban** (GitHub Projects) et y saisir le backlog.
-- Créer le **projet Supabase**.
+- créer le **repo GitHub** et le partager avec le formateur ;
+- créer le **tableau Kanban** (GitHub Projects) et y reporter le backlog ;
+- créer le **projet Supabase**.

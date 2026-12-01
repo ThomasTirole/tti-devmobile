@@ -1,31 +1,25 @@
 # J4 – MVP complet
 
-**Validation : mercredi 10 mars.**
+**Jalon recommandé : mercredi 10 mars.**
 
-Le J4 marque la **fin du développement**. Votre application doit remplir toutes ses fonctionnalités indispensables et les [exigences techniques](../exigences-techniques.md) de l'atelier.
-
-Après ce jalon, **plus de nouvelles fonctionnalités** : uniquement des corrections et de la finition.
+À cette date, votre application devrait remplir toutes ses stories indispensables et les [exigences techniques](../exigences-techniques.md) de l'atelier. Ensuite, on se concentre sur les tests, les corrections et la documentation plutôt que sur de nouvelles fonctionnalités.
 
 ## Critères minimaux
 
-- Toutes les stories indispensables sont terminées, ou remplacées avec l'accord du formateur.
-- Au moins **2 plugins Capacitor** sont utilisés pour de vrai.
-- Au moins une fonctionnalité marche **hors ligne**, et l'utilisateur voit l'état du réseau.
-- L'authentification fonctionne et la **RLS** protège toutes les tables.
-- L'application s'installe et fonctionne sur un **vrai téléphone Android**.
-- Le code final est sur `main`.
+- Toutes les stories indispensables sont terminées, ou remplacées en accord avec le formateur.
+- Au moins **2 plugins Capacitor** sont utilisés, dont un capteur (voir les [exigences techniques](../exigences-techniques.md)).
+- Au moins une fonctionnalité marche **sans connexion**, et l'utilisateur voit quand il est hors ligne.
+- La connexion fonctionne et la **RLS** protège toutes les tables.
+- L'application s'installe et tourne sur un **vrai téléphone Android**.
+- Le code est sur `main`.
 
-::: warning Si vous n'avez pas tout
-Vous présentez ce que vous avez. Ce qui manque est évalué comme manquant, et vous passez quand même à la phase de tests. Mieux vaut une application plus petite qui fonctionne qu'une grande application à moitié finie.
-:::
+## Pour aller plus loin
 
-## Défis bonus
+Ces pistes peuvent être intégrées à tout moment, dès qu'elles ont du sens pour votre projet :
 
-Vous avez terminé vos stories indispensables et souhaitables avant le J4 ? Piochez dans cette liste :
-
-- Un plugin natif supplémentaire
-- Notifications push
-- Supabase Realtime (mise à jour en direct entre deux téléphones)
-- Tests automatisés
-- Build iOS
-- Publication réelle : test fermé sur Google Play ou TestFlight
+- un plugin ou un capteur supplémentaire ;
+- des notifications push ;
+- Supabase Realtime (mise à jour en direct entre deux téléphones) ;
+- des tests automatisés ;
+- un build iOS ;
+- une vraie publication : test fermé sur Google Play ou TestFlight.

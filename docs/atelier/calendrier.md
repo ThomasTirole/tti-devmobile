@@ -1,13 +1,13 @@
 # Calendrier et jalons
 
-Les jalons ont lieu le **mercredi** (le pitch aussi) et la présentation finale le **jeudi après-midi**. Ce sont les jours où le formateur est présent pour valider.
+Les jalons tombent le **mercredi**, jour où le formateur est présent pour valider. La présentation finale a lieu le **jeudi 25 mars après-midi**. Ce sont des étapes recommandées : voir [Organisation du travail](organisation.md#les-jalons).
 
 ## Les jalons principaux
 
 | Jalon | Date | Ce qui doit être prêt |
 | --- | --- | --- |
 | [J0 – Idées de projet](etapes/j0-idees.md) | jeudi 03.12, après-midi | 3 fiches idées détaillées, présentées oralement |
-| [J1 – Cadrage](etapes/j1-cadrage.md) | mercredi 09.12 | Fiche projet, backlog trié, test de faisabilité |
+| [J1 – Cadrage](etapes/j1-cadrage.md) | mercredi 09.12 | Fiche projet et backlog |
 | [J2 – Conception](etapes/j2-conception.md) | mercredi 16.12 | Wireframes, charte graphique, maquettes, modèle de données |
 | [Pitch](etapes/pitch.md) | mercredi 23.12 | Présentation de 5 minutes du projet |
 | [J3 – App de départ](etapes/j3-app-depart.md) | mercredi 20.01 | App sur téléphone, connexion Supabase fonctionnelle |

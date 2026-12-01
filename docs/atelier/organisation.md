@@ -2,57 +2,52 @@
 
 ## Disponibilités du formateur
 
-| Jour | Présence | Ce que vous en faites |
+| Jour | Présence | Pour vous |
 | --- | --- | --- |
-| **Lundi** | Absent | Travail en autonomie sur ce qui a été lancé la semaine précédente |
-| **Mardi** | 07h30 – 11h00 | Questions, points rapides, déblocages |
-| **Mercredi** | Toute la journée | Validations, jalons, revues de sprint |
-| **Jeudi après-midi** | Dans une autre salle, joignable | Questions si besoin, présentation finale le 25.03 |
+| Lundi | Absent | Travail en autonomie sur ce qui a été lancé la semaine précédente |
+| Mardi | 07h30 – 11h00 | Questions, points rapides |
+| Mercredi | Toute la journée | Validations, jalons, revues de sprint |
+| Jeudi après-midi | Dans une autre salle, joignable | Questions si besoin, présentation finale le 25.03 |
 
-::: tip Anticipez vos validations
-Tout ce qui demande une validation du formateur se fait le **mardi matin** ou le **mercredi**. Préparez le lundi ce que vous voulez faire valider le mardi.
+::: tip
+Ce qui doit être validé par le formateur se fait le mardi matin ou le mercredi. Préparez le lundi ce que vous voulez montrer le mardi.
 :::
 
-## Règles des jalons
+## Les jalons
 
-- **Les dates ne bougent pas.** À chaque jalon, vous présentez ce que vous avez, terminé ou non.
-- **Un livrable incomplet ne bloque pas la suite.** Il est évalué tel quel, puis vous passez à la phase suivante.
-- **Le périmètre peut changer, pas les dates.** Une story indispensable irréalisable est remplacée avec l'accord du formateur, et documentée.
-- **Chaque membre porte ses propres fonctionnalités.** Les stories sont attribuées nommément, et la contribution de chacun se voit dans les commits et les pull requests.
+Les jalons sont des **étapes recommandées**, avec un contenu minimum à atteindre. Ils vous aident à savoir où vous en êtes.
+
+- Si un livrable n'est pas prêt à la date prévue, vous pouvez continuer à y travailler.
+- C'est à vous de vous organiser pour que tout soit prêt pour le rendu final du 25 mars.
+- Le respect des jalons est pris en compte dans l'évaluation.
+- Si une story indispensable s'avère irréalisable, vous la remplacez en accord avec le formateur et vous l'expliquez dans la documentation.
+- Chaque membre porte ses propres fonctionnalités : les stories sont attribuées par nom dans le Kanban, et la contribution de chacun se voit dans les commits et les pull requests.
 
 ## Kanban
 
-Un tableau **GitHub Projects** par binôme, lié au repo, avec les colonnes :
+Un tableau GitHub Projects par binôme, lié au repo, avec ces colonnes :
 
 | Backlog | Sprint | En cours | À vérifier | Terminé |
 | --- | --- | --- | --- | --- |
 
-Chaque carte est une user story ou une tâche, avec une **estimation** et une **personne attribuée**.
+Chaque carte correspond à une user story ou une tâche, avec une estimation et la personne qui s'en charge.
 
 ## Journal de travail
 
-Chaque personne tient son journal : ce qui a été fait, quand, les problèmes rencontrés et leurs solutions.
+Chacun tient son journal : ce qu'il a fait, quand, les problèmes rencontrés et comment il les a résolus.
 
 ## Git
 
-- Repo GitHub partagé avec le formateur dès la mise en place (semaine du 14.12).
-- Branches :
-    - `main` : version stable, montrée en revue ;
-    - `develop` : version en cours ;
-    - `feature/nom-de-la-fonctionnalite` : une branche par fonctionnalité.
-- Une fonctionnalité rejoint `develop` par **pull request**, relue et validée par l'autre membre du binôme. `develop` rejoint `main` avant chaque revue.
-- Messages de commit au format [Conventional Commits](https://www.conventionalcommits.org/fr/) :
-
-```text
-feat: ajout de la page de profil
-fix: correction du bug de connexion
-docs: mise à jour du README
-```
+Le repo est partagé avec le formateur dès la mise en place (semaine du 14.12). Le flux de branches et le format des commits sont décrits dans la page [Sprints de développement](etapes/sprints.md#le-flux-git).
 
 ## Utilisation de l'IA
 
-L'IA est autorisée comme aide : expliquer une erreur, proposer une piste, relire du code.
+Vous avez le droit d'utiliser l'IA pendant l'atelier. Profitez-en pour expérimenter et tester : le but est que cette première app mobile soit une bonne expérience.
 
-::: warning Vous devez comprendre votre code
-Vous devez pouvoir expliquer chaque ligne de votre projet. En revue, le formateur peut vous demander d'expliquer ou de modifier n'importe quelle partie du code en direct.
-:::
+Elle est particulièrement utile pour :
+
+- les tâches répétitives : générer des données de test, rédiger des cas de test, compléter de la documentation ;
+- trouver des pistes quand vous êtes bloqués : comprendre une erreur, découvrir un plugin, comparer deux solutions ;
+- le design : proposer des palettes de couleurs, des idées de mise en page, des icônes.
+
+Vous restez responsables de votre projet. L'IA donne des pistes, mais c'est vous qui décidez, et vous devez comprendre et pouvoir expliquer chaque partie de votre code. En revue, le formateur peut vous demander d'expliquer ou de modifier n'importe quelle partie en direct.
