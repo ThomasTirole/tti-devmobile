@@ -8,6 +8,13 @@ L'atelier de développement mobile est la partie pratique du [module 335](../mod
 
 > Le but : une application qui fonctionne sur un vrai téléphone, testée et documentée.
 
+## Le récapitulatif en PDF
+
+Toutes les infos importantes sur 3 pages : jalons, calendrier, exigences, Git flow, organisation.
+
+<a href="/atelier/recap-atelier-26-27.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);transition:transform .16s ease,box-shadow .16s ease;margin:0 10px 10px 0;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 28px rgba(15,23,42,0.16)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 8px 20px rgba(15,23,42,0.12)'" aria-label="Voir le récapitulatif PDF dans un nouvel onglet">Voir le PDF</a>
+<a href="/atelier/recap-atelier-26-27.pdf" download="Recap-Atelier-DevMobile-2026-2027.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;border:2px solid #4f46e5;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);transition:transform .16s ease,box-shadow .16s ease;margin:0 10px 10px 0;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 28px rgba(15,23,42,0.16)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 8px 20px rgba(15,23,42,0.12)'" aria-label="Télécharger le récapitulatif PDF">Télécharger le PDF</a>
+
 ## Informations générales
 
 | | |

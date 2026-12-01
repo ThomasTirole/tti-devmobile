@@ -2,6 +2,8 @@
 
 Les jalons tombent le **mercredi**, jour où le formateur est présent pour valider. La présentation finale a lieu le **jeudi 25 mars après-midi**. Ce sont des délais à respecter : voir [Organisation du travail](organisation.md#les-jalons).
 
+<a href="/atelier/recap-atelier-26-27.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);transition:transform .16s ease,box-shadow .16s ease;margin:0 10px 10px 0;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 14px 28px rgba(15,23,42,0.16)'" onmouseout="this.style.transform='none';this.style.boxShadow='0 8px 20px rgba(15,23,42,0.12)'">Calendrier et récapitulatif en PDF</a>
+
 ## Les jalons principaux
 
 | Jalon | Date | Type | Ce qui doit être prêt |

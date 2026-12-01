@@ -116,16 +116,20 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 
 # Les jalons
 
-| Jalon | Date | À présenter |
-| --- | --- | --- |
-| J0 Idées | jeudi 03.12 | 3 fiches idées, présentées à l'oral |
-| J1 Cadrage | mercredi 09.12 | Fiche projet et backlog |
-| J2 Conception | mercredi 16.12 | Wireframes, charte, maquettes, modèle de données |
-| Pitch | mercredi 23.12 | 5 minutes par binôme |
-| J3 App de départ | mercredi 20.01 | App sur téléphone, connectée à Supabase |
-| Revues de sprint | mercredis 03.02 et 24.02 | Démo sur téléphone |
-| J4 MVP | mercredi 10.03 | Toutes les fonctionnalités indispensables |
-| J5 Rendu final | jeudi 25.03 | Tests, documentation, présentation |
+<div style="font-size:.82em">
+
+| Jalon | Date | Type | À présenter |
+| --- | --- | --- | --- |
+| J0 Idées | jeudi 03.12 | **Fixe** | 3 fiches idées, présentées à l'oral |
+| J1 Cadrage | mercredi 09.12 | Avec marge | Fiche projet et backlog |
+| J2 Conception | mercredi 16.12 | Avec marge | Wireframes, charte, maquettes, données |
+| Pitch | mercredi 23.12 | **Fixe** | 5 minutes par binôme |
+| J3 App de départ | mercredi 20.01 | Avec marge | App sur téléphone, connectée à Supabase |
+| Revues de sprint | mer. 03.02 et 24.02 | Avec marge | Démo sur téléphone |
+| J4 MVP | mercredi 10.03 | **Fixe** | Toutes les fonctionnalités indispensables |
+| J5 Rendu final | jeudi 25.03 | **Fixe** | Tests, documentation, présentation |
+
+</div>
 
 ---
 
@@ -180,6 +184,40 @@ Pour chaque idée, une fiche de 2 à 3 pages :
 </div>
 
 <p class="mt-8">Jeudi après-midi : <b>5 minutes</b> par binôme pour présenter vos 3 idées.</p>
+
+---
+
+<div class="chap">Atelier · J0</div>
+
+# Les fonctions natives ?
+
+<p>Ce que l'app utilise <b>du téléphone</b>, au-delà de l'écran :</p>
+
+<div class="grid grid-cols-3 gap-5 mt-6">
+<div class="px-card blue" v-click><b>Position</b><p>GPS, lieux autour de soi</p></div>
+<div class="px-card blue" v-click><b>Mouvement</b><p>Gyroscope, accéléromètre, podomètre</p></div>
+<div class="px-card blue" v-click><b>Appareil photo</b><p>Photo, scan de QR code</p></div>
+<div class="px-card" v-click><b>Notifications</b><p>Rappels, vibrations</p></div>
+<div class="px-card" v-click><b>Micro</b><p>Note vocale, commande à la voix</p></div>
+<div class="px-card" v-click><b>Et plus</b><p>Boussole, biométrie, santé...</p></div>
+</div>
+
+<p class="mt-6" v-click>Pas besoin de savoir comment les utiliser : vous l'apprendrez en module.</p>
+
+---
+
+<div class="chap">Atelier · J0</div>
+
+# Quel type d'app ?
+
+| Ça marche bien | Possible, à simplifier | À éviter |
+| --- | --- | --- |
+| Gestion, suivi, collection | Jeu 2D animé (tower defense...) | Jeu en 3D |
+| Réseau social, messagerie, direct | Multijoueur en action simultanée | Réalité augmentée |
+| Quiz, jeu au tour par tour | Suivi de position pendant une activité | Vidéo lourde |
+| Carte et lieux autour de soi | Commande vocale | Bluetooth, objets connectés |
+
+<p class="mt-6">Les jeux ne sont pas interdits : prévoyez une version faisable, quitte à l'enrichir ensuite.</p>
 
 ---
 
@@ -263,13 +301,28 @@ Pour chaque idée, une fiche de 2 à 3 pages :
 
 ---
 
+<div class="chap">Atelier · Évaluation</div>
+
+# Sur quoi vous êtes évalués
+
+<div class="grid grid-cols-3 gap-5 mt-6">
+<div class="px-card blue" v-click><b>Quantité et qualité</b><p>Du travail réalisé</p></div>
+<div class="px-card" v-click><b>Consignes</b><p>Critères minimaux de chaque étape</p></div>
+<div class="px-card yellow" v-click><b>Avancement</b><p>Et respect des jalons</p></div>
+<div class="px-card" v-click><b>Travail en binôme</b><p>Chacun porte ses fonctionnalités</p></div>
+<div class="px-card blue" v-click><b>Proactivité</b><p>Chercher, proposer, ne pas attendre</p></div>
+<div class="px-card" v-click><b>Récap PDF</b><p>Tout est sur devmobile.ch, section Atelier</p></div>
+</div>
+
+---
+
 <div class="cover-wrap">
 <div>
 <div class="chap">Atelier · C'est parti</div>
 
 # À vous de jouer<span class="blink">_</span>
 
-<p style="font-size:1.2rem;max-width:30rem">Formez vos binômes et commencez vos 3 idées. Tout est sur <b>devmobile.ch</b>, section Atelier.</p>
+<p style="font-size:1.2rem;max-width:30rem">Formez vos binômes et lancez-vous sur vos 3 idées. Présentation jeudi après-midi.</p>
 </div>
 <img src="/logo.png" alt="DEV MOBILE" />
 </div>
