@@ -31,6 +31,19 @@ Les fonctions natives, c'est ce que l'application utilise du téléphone lui-mê
 
 Indiquez celles que votre app utiliserait et à quoi elles serviraient. Vous n'avez pas besoin de savoir comment les utiliser techniquement : vous l'apprendrez en module.
 
+### Quel type d'app choisir ?
+
+Avec Ionic, votre application tourne dans une vue web à l'intérieur d'une app native. C'est parfait pour des interfaces, mais limité quand il faut beaucoup de puissance de calcul ou d'affichage.
+
+| Ça marche bien | C'est possible, mais à simplifier | À éviter |
+| --- | --- | --- |
+| Gestion, suivi, collection, liste | Jeu en 2D avec des animations (tower defense, petit jeu d'action) | Jeu en 3D |
+| Réseau social simple, partage de contenu | Multijoueur en temps réel | Réalité augmentée |
+| Quiz, jeu au tour par tour | Suivi de position pendant une activité | Traitement vidéo lourd |
+| Carte et lieux autour de soi | Chat entre utilisateurs | Bluetooth avec des objets connectés |
+
+Les jeux ne sont pas interdits, au contraire. Prévoyez simplement une version réalisable dans le temps de l'atelier, quitte à l'enrichir ensuite.
+
 ## Présentation orale
 
 Le jeudi après-midi, chaque binôme présente ses 3 idées en **5 minutes**, puis répond aux questions.

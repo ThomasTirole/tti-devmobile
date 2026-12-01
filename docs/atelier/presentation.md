@@ -42,7 +42,7 @@ L'atelier suit des **jalons recommandés**, communs à tous les groupes. Chaque 
     - [Sprints de développement](etapes/sprints.md)
     - [J4 – MVP complet](etapes/j4-mvp.md)
     - [J5 – Rendu final](etapes/j5-rendu-final.md)
-3. [Les exigences techniques](exigences-techniques.md)
+3. [Les exigences techniques](exigences-techniques.md) et le catalogue des [capteurs et plugins](capteurs-plugins.md)
 4. [L'organisation du travail](organisation.md) : jalons, Kanban, Git, IA, disponibilités du formateur
 
 ::: info À propos des jalons
@@ -60,4 +60,10 @@ Si une étape n'est pas terminée à la date prévue, vous pouvez continuer à y
 
 ## Évaluation
 
-La grille d'évaluation sera communiquée séparément. Elle tient compte du travail du binôme et de la part de chacun : les fonctionnalités réalisées, les commits et pull requests, et la capacité à expliquer son code.
+Le travail est évalué tout au long de l'atelier, sur :
+
+- la **quantité** et la **qualité** du travail réalisé ;
+- le **respect des consignes** et des critères minimaux de chaque étape ;
+- l'**avancement** et le respect des jalons ;
+- la **répartition du travail** dans le binôme : chacun porte ses fonctionnalités, et ça se voit dans les commits et les pull requests ;
+- la **proactivité** et l'**autonomie** : chercher des solutions, proposer, ne pas attendre qu'on vienne vous débloquer.

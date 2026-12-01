@@ -7,7 +7,7 @@
 ## Critères minimaux
 
 - Toutes les stories indispensables sont terminées, ou remplacées en accord avec le formateur.
-- Au moins **2 plugins Capacitor** sont utilisés, dont un capteur (voir les [exigences techniques](../exigences-techniques.md)).
+- Au moins **2 plugins Capacitor** sont utilisés, dont un capteur avancé (voir [Capteurs et plugins](../capteurs-plugins.md)).
 - Au moins une fonctionnalité marche **sans connexion**, et l'utilisateur voit quand il est hors ligne.
 - La connexion fonctionne et la **RLS** protège toutes les tables.
 - L'application s'installe et tourne sur un **vrai téléphone Android**.

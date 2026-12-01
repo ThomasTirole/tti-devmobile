@@ -5,7 +5,7 @@ Votre application doit remplir ces exigences pour le rendu final. Elles reprenne
 | Domaine | Exigence | Objectif M335 |
 | --- | --- | --- |
 | Stack | Ionic (Vue) + Capacitor + Supabase | 3.1, 3.2 |
-| Plugins | Au moins 2 plugins Capacitor utilisés dans une vraie fonctionnalité, dont au moins un capteur (voir ci-dessous) | 2.2 |
+| Plugins | Au moins 2 plugins Capacitor utilisés dans une vraie fonctionnalité, dont au moins un capteur avancé (voir [Capteurs et plugins](capteurs-plugins.md)) | 2.2 |
 | Hors ligne | Au moins une fonctionnalité utilisable sans connexion (Preferences ou SQLite), et l'utilisateur voit quand il est hors ligne | 2.4 |
 | Sécurité | Connexion via Supabase, RLS activée sur toutes les tables, clés hors de Git (`.env` ignoré) | 2.3, 5.2 |
 | Ergonomie | Composants Ionic, navigation cohérente, retours visuels (chargement, erreurs, succès) | 1.1, 1.2 |
@@ -15,17 +15,11 @@ Votre application doit remplir ces exigences pour le rendu final. Elles reprenne
 
 ## Les plugins
 
-Sur vos 2 plugins, au moins un doit être un **capteur** : quelque chose qui mesure ce qui se passe autour du téléphone ou ce que fait l'utilisateur.
+Sur vos 2 plugins, au moins un doit être un **capteur avancé** : position GPS, mouvement (accéléromètre, gyroscope), boussole ou podomètre. Le deuxième est libre : un autre capteur, l'appareil photo, les notifications, les vibrations, le micro…
 
-| Capteurs (au moins un) | Autres plugins |
-| --- | --- |
-| Géolocalisation, suivi de position | Appareil photo, galerie |
-| Accéléromètre, gyroscope (mouvement, inclinaison, secousse) | Notifications locales ou push |
-| Boussole, orientation | Retour haptique (vibrations) |
-| Podomètre | Partage, presse-papiers |
-| Détection du réseau | Biométrie (empreinte, visage) |
+La détection du réseau et le stockage local ne comptent pas : ils sont déjà obligatoires pour le hors ligne.
 
-L'appareil photo seul ne suffit pas : il est utile, mais il ne fait pas découvrir ce qui rend une app mobile différente d'un site. Le choix reste libre tant qu'il sert vraiment votre projet. En cas de doute, demandez au formateur.
+La liste complète, avec des exemples d'usage et le niveau de difficulté, est sur la page [Capteurs et plugins](capteurs-plugins.md).
 
 ## Pages du support utiles
 

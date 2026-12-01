@@ -94,6 +94,8 @@
           link: /atelier/etapes/j5-rendu-final
     - text: Exigences techniques
       link: /atelier/exigences-techniques
+    - text: Capteurs et plugins
+      link: /atelier/capteurs-plugins
     - text: Organisation du travail
       link: /atelier/organisation
 - text: 🛠️ Projets
