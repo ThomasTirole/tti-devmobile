@@ -1,6 +1,6 @@
 # Pitch du projet
 
-**Présentation : mercredi 23 décembre.**
+**Jalon fixe : présentation le mercredi 23 décembre.**
 
 Tous les binômes présentent leur projet le même jour, de façon courte et percutante. C'est le dernier jalon avant les vacances : il marque la fin de la conception.
 

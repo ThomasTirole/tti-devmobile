@@ -1,6 +1,6 @@
 # J3 – App de départ
 
-**Jalon : mercredi 20 janvier.**
+**Jalon avec marge : mercredi 20 janvier.**
 
 Avant d'attaquer les fonctionnalités, votre application doit **tourner sur un vrai téléphone** et **parler à Supabase**. C'est la base sur laquelle vous construirez tous les sprints.
 

@@ -1,6 +1,6 @@
 # J2 – Conception
 
-**Jalon : mercredi 16 décembre.**
+**Jalon avec marge : mercredi 16 décembre.**
 
 La conception définit à quoi ressemble votre application, comment on s'y déplace et comment ses données sont organisées. On avance par étapes : d'abord la structure des écrans, ensuite le style.
 

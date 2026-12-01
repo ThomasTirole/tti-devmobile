@@ -15,9 +15,13 @@ Ce qui doit être validé par le formateur se fait le mardi matin ou le mercredi
 
 ## Les jalons
 
-Un jalon est un **délai fixé, à respecter**. À chaque jalon, vous présentez ce qui est demandé, avec au minimum les critères de l'étape.
+Un jalon est un **délai à respecter**, avec un contenu minimum à présenter. Il y en a deux types.
 
-- Un léger retard, d'une demi-journée ou d'une journée, peut arriver. Prévenez le formateur, mais ne laissez pas un jalon glisser sur plusieurs jours.
+| Type | Jalons | Règle |
+| --- | --- | --- |
+| **Fixes** | J0 Idées (03.12), Pitch (23.12), J4 MVP (10.03), Rendu final (25.03) | Date non négociable : tout le monde présente en même temps. |
+| **Avec marge** | J1 Cadrage (09.12), J2 Conception (16.12), J3 App de départ (20.01), revues de sprint (03.02 et 24.02) | Un retard d'une demi-journée à une journée est toléré si vous prévenez le formateur. Pas plus. |
+
 - Ce qui n'est pas prêt à la date est évalué tel quel. Vous le terminez ensuite, sans bloquer l'étape suivante.
 - Le respect des jalons compte dans l'évaluation.
 - Si une story indispensable s'avère irréalisable, vous la remplacez en accord avec le formateur et vous l'expliquez dans la documentation.

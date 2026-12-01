@@ -46,7 +46,7 @@ L'atelier suit des **jalons**, communs à tous les groupes. Chaque étape a ses 
 4. [L'organisation du travail](organisation.md) : jalons, Kanban, Git, IA, disponibilités du formateur
 
 ::: warning Les jalons sont des délais à respecter
-Un léger retard d'une demi-journée ou d'une journée peut arriver, mais pas plus. Ce qui n'est pas prêt à la date est évalué tel quel, puis vous le terminez sans bloquer la suite. Voir [Organisation du travail](organisation.md#les-jalons).
+Le J0, le pitch, le J4 et le rendu final sont fixes. Pour les autres, un retard d'une demi-journée à une journée est toléré, pas plus. Ce qui n'est pas prêt à la date est évalué tel quel, puis vous le terminez sans bloquer la suite. Voir [Organisation du travail](organisation.md#les-jalons).
 :::
 
 ## Lien avec le module

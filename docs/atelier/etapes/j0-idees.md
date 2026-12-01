@@ -1,6 +1,6 @@
 # J0 – Idées de projet
 
-**À rendre et à présenter le jeudi 3 décembre après-midi.**
+**Jalon fixe : à rendre et à présenter le jeudi 3 décembre après-midi.**
 
 Chaque binôme propose **3 idées d'application**. Pour chacune, vous rédigez une fiche. Le formateur en retient une, au plus tard le vendredi 4 décembre, et vous attaquez le cadrage le lundi suivant.
 

@@ -4,17 +4,17 @@ Les jalons tombent le **mercredi**, jour où le formateur est présent pour vali
 
 ## Les jalons principaux
 
-| Jalon | Date | Ce qui doit être prêt |
-| --- | --- | --- |
-| [J0 – Idées de projet](etapes/j0-idees.md) | jeudi 03.12, après-midi | 3 fiches idées détaillées, présentées oralement |
-| [J1 – Cadrage](etapes/j1-cadrage.md) | mercredi 09.12 | Fiche projet et backlog |
-| [J2 – Conception](etapes/j2-conception.md) | mercredi 16.12 | Wireframes, charte graphique, maquettes, modèle de données |
-| [Pitch](etapes/pitch.md) | mercredi 23.12 | Présentation de 5 minutes du projet |
-| [J3 – App de départ](etapes/j3-app-depart.md) | mercredi 20.01 | App sur téléphone, connexion Supabase fonctionnelle |
-| [Revue sprint 1](etapes/sprints.md) | mercredi 03.02 | Démo des écrans, de la navigation et de la connexion |
-| [Revue sprint 2](etapes/sprints.md) | mercredi 24.02 | Démo des fonctionnalités indispensables et des premiers plugins |
-| [J4 – MVP complet](etapes/j4-mvp.md) | mercredi 10.03 | Toutes les fonctionnalités indispensables, natif et hors ligne compris |
-| [J5 – Rendu final](etapes/j5-rendu-final.md) | jeudi 25.03, après-midi | Tests, documentation, fiche store, présentation finale |
+| Jalon | Date | Type | Ce qui doit être prêt |
+| --- | --- | --- | --- |
+| [J0 – Idées de projet](etapes/j0-idees.md) | jeudi 03.12, après-midi | **Fixe** | 3 fiches idées détaillées, présentées oralement |
+| [J1 – Cadrage](etapes/j1-cadrage.md) | mercredi 09.12 | Avec marge | Fiche projet et backlog |
+| [J2 – Conception](etapes/j2-conception.md) | mercredi 16.12 | Avec marge | Wireframes, charte graphique, maquettes, modèle de données |
+| [Pitch](etapes/pitch.md) | mercredi 23.12 | **Fixe** | Présentation de 5 minutes du projet |
+| [J3 – App de départ](etapes/j3-app-depart.md) | mercredi 20.01 | Avec marge | App sur téléphone, connexion Supabase fonctionnelle |
+| [Revue sprint 1](etapes/sprints.md) | mercredi 03.02 | Avec marge | Démo des écrans, de la navigation et de la connexion |
+| [Revue sprint 2](etapes/sprints.md) | mercredi 24.02 | Avec marge | Démo des fonctionnalités indispensables et des premiers plugins |
+| [J4 – MVP complet](etapes/j4-mvp.md) | mercredi 10.03 | **Fixe** | Toutes les fonctionnalités indispensables, natif et hors ligne compris |
+| [J5 – Rendu final](etapes/j5-rendu-final.md) | jeudi 25.03, après-midi | **Fixe** | Tests, documentation, fiche store, présentation finale |
 
 ## Semaine par semaine
 

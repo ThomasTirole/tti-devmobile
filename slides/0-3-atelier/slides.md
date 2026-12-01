@@ -133,20 +133,18 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 
 # Des délais à respecter
 
-<div class="grid grid-cols-3 gap-6 mt-8">
-<div class="px-card blue" v-click>
-<b>Un délai fixé</b>
-<p>Chaque jalon a une date et un contenu minimum.</p>
-</div>
-<div class="px-card" v-click>
-<b>Un peu de marge</b>
-<p>Une demi-journée ou une journée de retard, ça peut arriver. Pas plus.</p>
-</div>
+<div class="grid grid-cols-2 gap-8 mt-8">
 <div class="px-card yellow" v-click>
-<b>Ça compte</b>
-<p>Ce qui n'est pas prêt est évalué tel quel. Le respect des jalons entre dans l'évaluation.</p>
+<b>Jalons fixes</b>
+<p>J0, Pitch, J4 MVP, Rendu final. Tout le monde présente en même temps : la date ne bouge pas.</p>
+</div>
+<div class="px-card blue" v-click>
+<b>Jalons avec marge</b>
+<p>J1, J2, J3, revues de sprint. Une demi-journée à une journée de retard, en prévenant. Pas plus.</p>
 </div>
 </div>
+
+<p class="mt-8" v-click>Ce qui n'est pas prêt est évalué tel quel, et le respect des jalons compte dans l'évaluation.</p>
 
 ---
 

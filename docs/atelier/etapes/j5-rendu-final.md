@@ -1,6 +1,6 @@
 # J5 – Rendu final
 
-**Présentation finale : jeudi 25 mars, après-midi.**
+**Jalon fixe : présentation finale le jeudi 25 mars après-midi.**
 
 Entre le J4 et le J5, vous **testez**, **corrigez** et **documentez** votre application. Les semaines du 15.03 et du 22.03 comptent des jours d'examen : planifiez votre travail en conséquence.
 
