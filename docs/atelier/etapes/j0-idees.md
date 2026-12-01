@@ -12,6 +12,10 @@ Vous avez le mercredi entier et le début du jeudi après-midi pour préparer vo
 
 Le mercredi en fin de journée, le formateur fait un point rapide avec chaque binôme.
 
+::: tip Peaufinez vos idées
+Prenez le temps de retravailler vos idées pour arriver à quelque chose de solide. N'hésitez pas à les faire relire par une IA : donnez-lui vos fiches avec cette page ou le [récapitulatif PDF](/atelier/recap-atelier-26-27.pdf), et demandez-lui ce qui manque ou ce qui ne respecte pas les consignes.
+:::
+
 ## Contenu d'une fiche (2 à 3 pages)
 
 1. Le **nom** de l'application et une phrase qui la résume.
