@@ -9,6 +9,12 @@ on:
 permissions:
   contents: read
 
+# Un seul déploiement à la fois : si plusieurs push arrivent pendant un
+# déploiement, seul le dernier est déployé ensuite (les intermédiaires sont sautés).
+concurrency:
+  group: deploy-infomaniak
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
