@@ -52,6 +52,9 @@ jobs:
           sudo apt-get install -y -qq sshpass > /dev/null
           mkdir -p ~/.ssh
           ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Sécurité : on ne synchronise que si le dossier cible contient déjà le site
+          sshpass -e ssh "$SSH_USER@$SSH_HOST" "test -f '$SSH_PATH/index.html'" \
+            || { echo "Dossier cible introuvable ou sans index.html : déploiement annulé"; exit 1; }
           sshpass -e rsync -rlz --checksum --delete --stats \
             --exclude '.htaccess' \
             --exclude '.well-known/' \
