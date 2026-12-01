@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#777"/>
+    </marker>
+  </defs>
+  <rect width="940" height="500" fill="#ffffff"/>
+
+  <!-- étiquettes des branches -->
+  <g font-size="19" text-anchor="middle" fill="#141414">
+    <rect x="20" y="38" width="150" height="44" rx="4" fill="#8fc8f7"/><text x="95" y="67">main</text>
+    <rect x="20" y="148" width="150" height="44" rx="4" fill="#b9a2e8"/><text x="95" y="177">develop</text>
+    <rect x="20" y="238" width="150" height="44" rx="4" fill="#5fd3a5"/><text x="95" y="267">feature/profil</text>
+    <rect x="20" y="318" width="150" height="44" rx="4" fill="#f2a05a"/><text x="95" y="347">fix/connexion</text>
+    <rect x="20" y="398" width="150" height="44" rx="4" fill="#5fd3a5"/><text x="95" y="427">feature/carte</text>
+  </g>
+
+  <!-- liens -->
+  <g stroke="#777" stroke-width="3" fill="none" marker-end="url(#a)">
+    <!-- main -->
+    <line x1="252" y1="60" x2="528" y2="60"/>
+    <line x1="572" y1="60" x2="838" y2="60"/>
+    <!-- main vers develop -->
+    <line x1="238" y1="80" x2="281" y2="151"/>
+    <!-- develop -->
+    <line x1="312" y1="170" x2="448" y2="170"/>
+    <line x1="492" y1="170" x2="628" y2="170"/>
+    <line x1="672" y1="170" x2="768" y2="170"/>
+    <!-- develop vers main (version stable, avant une revue) -->
+    <line x1="485" y1="153" x2="536" y2="81"/>
+    <line x1="805" y1="152" x2="846" y2="81"/>
+    <!-- feature/profil -->
+    <line x1="300" y1="190" x2="335" y2="243"/>
+    <line x1="362" y1="260" x2="408" y2="260"/>
+    <line x1="442" y1="244" x2="463" y2="191"/>
+    <!-- fix/connexion -->
+    <line x1="478" y1="191" x2="530" y2="323"/>
+    <line x1="562" y1="340" x2="608" y2="340"/>
+    <line x1="638" y1="322" x2="645" y2="191"/>
+    <!-- feature/carte -->
+    <line x1="296" y1="191" x2="353" y2="401"/>
+    <line x1="382" y1="420" x2="468" y2="420"/>
+    <line x1="502" y1="420" x2="588" y2="420"/>
+    <line x1="622" y1="420" x2="708" y2="420"/>
+    <line x1="740" y1="402" x2="783" y2="191"/>
+  </g>
+
+  <!-- commits -->
+  <g stroke="#ffffff" stroke-width="2">
+    <circle cx="230" cy="60" r="22" fill="#8fc8f7"/>
+    <circle cx="550" cy="60" r="22" fill="#8fc8f7"/>
+    <circle cx="860" cy="60" r="22" fill="#8fc8f7"/>
+
+    <circle cx="290" cy="170" r="22" fill="#b9a2e8"/>
+    <circle cx="470" cy="170" r="22" fill="#b9a2e8"/>
+    <circle cx="650" cy="170" r="22" fill="#b9a2e8"/>
+    <circle cx="790" cy="170" r="22" fill="#b9a2e8"/>
+
+    <circle cx="340" cy="260" r="20" fill="#5fd3a5"/>
+    <circle cx="430" cy="260" r="20" fill="#5fd3a5"/>
+
+    <circle cx="540" cy="340" r="20" fill="#f2a05a"/>
+    <circle cx="630" cy="340" r="20" fill="#f2a05a"/>
+
+    <circle cx="360" cy="420" r="20" fill="#5fd3a5"/>
+    <circle cx="485" cy="420" r="20" fill="#5fd3a5"/>
+    <circle cx="605" cy="420" r="20" fill="#5fd3a5"/>
+    <circle cx="730" cy="420" r="20" fill="#5fd3a5"/>
+  </g>
+
+  <!-- versions sur main -->
+  <g font-size="13" font-weight="bold" text-anchor="middle" fill="#141414">
+    <text x="230" y="65">v0.1</text>
+    <text x="550" y="65">v0.2</text>
+    <text x="860" y="65">v1.0</text>
+  </g>
+  <g font-size="12" text-anchor="middle" fill="#555555">
+    <text x="550" y="28">revue de sprint</text>
+    <text x="860" y="28">rendu final</text>
+  </g>
+
+  <!-- notes -->
+  <g font-size="13" fill="#555555">
+    <text x="438" y="222" text-anchor="end">pull request</text>
+    <text x="652" y="262">pull request</text>
+    <text x="772" y="300">pull request</text>
+  </g>
+  <text x="920" y="485" font-size="22" font-weight="bold" text-anchor="end" fill="#141414">GIT FLOW</text>
+</svg>

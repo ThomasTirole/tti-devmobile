@@ -12,23 +12,24 @@ Prenez le temps de bien les réfléchir : plus l'idée est claire maintenant, pl
 2. Le **problème** : à quel besoin elle répond, dans quelle situation.
 3. Les **utilisateurs** : qui l'utilise, quand et où. Décrivez un utilisateur type en quelques lignes.
 4. Les **fonctionnalités** : 6 à 8, en indiquant celles qui vous semblent indispensables.
-5. Ce que l'app utilise **du téléphone** (voir ci-dessous).
+5. Les **fonctions natives** utilisées (voir ci-dessous).
 6. Les **données** : ce que l'app enregistre, et ce qui devrait rester accessible sans connexion.
 7. Un **croquis de l'écran principal** : à la main et photographié, ou fait rapidement sur l'ordinateur.
 8. Deux **applications existantes** qui ressemblent à la vôtre, et ce qui fait la différence.
 9. Ce qui vous paraît **le plus difficile** à réaliser.
 
-### Ce que l'app utilise du téléphone
+### Les fonctions natives
 
-Une application mobile, ce n'est pas qu'un site sur un petit écran : elle peut utiliser ce que le téléphone sait faire. Pensez à ce dont votre idée aurait besoin, par exemple :
+Les fonctions natives, c'est ce que l'application utilise du téléphone lui-même, au-delà de l'écran. Par exemple :
 
-- savoir **où** se trouve l'utilisateur (géolocalisation) ;
-- détecter un **mouvement** : secouer, incliner, compter des pas ;
-- prendre une **photo** ou scanner quelque chose ;
-- envoyer une **notification** ou faire **vibrer** le téléphone ;
-- fonctionner **sans connexion**.
+- l'**appareil photo** ;
+- le **mouvement** : gyroscope, accéléromètre, podomètre… ;
+- la **position** (géolocalisation) ;
+- les **notifications** et les **vibrations** ;
+- le **microphone** ;
+- la **boussole**, la **biométrie** (empreinte, visage), le **partage**, etc.
 
-Vous n'avez pas besoin de savoir comment le faire techniquement, on le verra en module (capteurs le 11 décembre). Il suffit d'indiquer ce que l'app utiliserait et à quoi ça servirait.
+Indiquez celles que votre app utiliserait et à quoi elles serviraient. Vous n'avez pas besoin de savoir comment les utiliser techniquement : vous l'apprendrez en module.
 
 ## Présentation orale
 
@@ -37,7 +38,7 @@ Le jeudi après-midi, chaque binôme présente ses 3 idées en **5 minutes**, pu
 ## Critères minimaux
 
 - Les 3 fiches sont rendues et chacune traite les 9 points.
-- Chaque idée utilise au moins une fonction du téléphone au-delà de l'écran (position, mouvement, photo, notification…), avec un usage clair.
+- Chaque idée utilise au moins 2 fonctions natives, avec un usage clair pour chacune.
 - Chaque idée peut se faire avec Ionic, Capacitor et Supabase.
 
 ::: tip Comment l'idée est choisie

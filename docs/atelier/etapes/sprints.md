@@ -29,11 +29,7 @@ Chaque nouvelle fonctionnalité se développe sur sa propre branche, créée dep
 - `feature/nom-de-la-fonctionnalite` pour une nouvelle fonctionnalité ;
 - `fix/nom-du-bug` pour une correction.
 
-```text
-feature/profil ──┐
-feature/carte  ──┼──> develop ──> main
-fix/connexion  ──┘
-```
+![Git flow : les branches feature et fix partent de develop et y reviennent par pull request, develop est fusionnée dans main avant chaque revue](/atelier/gitflow.svg)
 
 1. Vous créez votre branche depuis `develop`.
 2. Quand la fonctionnalité est prête, vous ouvrez une **pull request** vers `develop`.

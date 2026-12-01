@@ -167,7 +167,7 @@ Pour chaque idée, une fiche de 1 à 2 pages :
 <div class="px-card">
 <ul>
 <li>6 à 8 fonctionnalités</li>
-<li>Ce qu'elle utilise du téléphone</li>
+<li>Les fonctions natives utilisées</li>
 <li>Les données à enregistrer</li>
 </ul>
 </div>
@@ -213,22 +213,11 @@ Pour chaque idée, une fiche de 1 à 2 pages :
 
 # Le flux Git
 
-<div class="grid grid-cols-3 gap-6 mt-8 items-center" style="text-align:center">
-<div class="px-card">
-<b>feature/...</b><br><b>fix/...</b>
-<p>Une branche par fonctionnalité ou correction</p>
-</div>
-<div class="px-card blue">
-<b>develop</b>
-<p>Via pull request, relue par l'autre membre du binôme</p>
-</div>
-<div class="px-card yellow">
-<b>main</b>
-<p>La version stable, montrée en revue</p>
-</div>
+<div class="px-card" style="padding:.4rem">
+<img src="/gitflow.svg" alt="Git flow : feature et fix vers develop, develop vers main" style="width:100%;max-height:300px;object-fit:contain" />
 </div>
 
-<p class="mt-8">Commits au format <code>feat: ...</code>, <code>fix: ...</code>, <code>docs: ...</code></p>
+<p class="mt-5">Une branche par fonctionnalité ou correction, fusionnée dans <code>develop</code> par pull request, relue par l'autre membre du binôme. Commits : <code>feat: ...</code>, <code>fix: ...</code>, <code>docs: ...</code></p>
 
 ---
 
