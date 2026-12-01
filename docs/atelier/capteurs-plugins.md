@@ -12,13 +12,14 @@ Cette page sert de catalogue pour choisir. Pour comprendre comment ça marche, v
 | Mouvement (accéléromètre, gyroscope) | [`@capacitor/motion`](https://capacitorjs.com/docs/apis/motion) | Secouer pour une action, incliner pour piloter un jeu, détecter une chute | Moyen |
 | Orientation, boussole | [`@capacitor/motion`](https://capacitorjs.com/docs/apis/motion) | Pointer vers un lieu, jeu d'orientation | Moyen |
 | Podomètre | [`@capgo/capacitor-pedometer`](https://github.com/Cap-go/capacitor-pedometer) (communautaire) | Compter ses pas, défis sportifs | Moyen |
-| Données santé et activité | [`@capacitor/health-fitness`](https://capacitorjs.com/docs/apis) | Lire pas, distance ou activité depuis Health Connect ou Apple Santé | Difficile |
+| Données santé et activité | [`@capacitor/health-fitness`](https://capacitorjs.com/docs/apis/health-fitness) | Lire pas, distance, fréquence cardiaque, sommeil, calories depuis Health Connect (Android) ou Apple Santé (iOS) | Difficile |
 
 ::: warning Points d'attention
 - La position et le mouvement demandent une **permission** à l'utilisateur : prévoyez le cas où il refuse.
 - Testez les capteurs sur un **vrai téléphone** : le navigateur et l'émulateur les simulent mal, ou pas du tout.
 - Le suivi de position **en continu en arrière-plan** est complexe et très encadré par Android et iOS. Préférez une position lue quand l'app est ouverte.
 - Sur Android, le podomètre ne compte que les pas (pas de distance ni d'allure).
+- Health Fitness ne marche pas dans le navigateur, et sur Android il exige une politique de confidentialité accessible en ligne (URL en `https://`). Prévoyez-la dès le début si vous partez là-dessus.
 :::
 
 ## Autres plugins
