@@ -1,6 +1,6 @@
 # J4 – MVP complet
 
-**Jalon recommandé : mercredi 10 mars.**
+**Jalon : mercredi 10 mars.**
 
 À cette date, votre application devrait remplir toutes ses stories indispensables et les [exigences techniques](../exigences-techniques.md) de l'atelier. Ensuite, on se concentre sur les tests, les corrections et la documentation plutôt que sur de nouvelles fonctionnalités.
 

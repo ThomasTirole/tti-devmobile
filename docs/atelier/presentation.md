@@ -30,7 +30,7 @@ Cette stack est imposée, puisque l'atelier sert à pratiquer ce que vous voyez 
 
 ## Les étapes
 
-L'atelier suit des **jalons recommandés**, communs à tous les groupes. Chaque étape a ses livrables et un contenu minimum à atteindre.
+L'atelier suit des **jalons**, communs à tous les groupes. Chaque étape a ses livrables et un contenu minimum à atteindre.
 
 1. [Le calendrier et les jalons](calendrier.md)
 2. Les étapes, une page chacune :
@@ -45,8 +45,8 @@ L'atelier suit des **jalons recommandés**, communs à tous les groupes. Chaque 
 3. [Les exigences techniques](exigences-techniques.md) et le catalogue des [capteurs et plugins](capteurs-plugins.md)
 4. [L'organisation du travail](organisation.md) : jalons, Kanban, Git, IA, disponibilités du formateur
 
-::: info À propos des jalons
-Si une étape n'est pas terminée à la date prévue, vous pouvez continuer à y travailler. À vous de vous organiser pour que tout soit prêt pour le rendu final. Le respect des jalons compte dans l'évaluation.
+::: warning Les jalons sont des délais à respecter
+Un léger retard d'une demi-journée ou d'une journée peut arriver, mais pas plus. Ce qui n'est pas prêt à la date est évalué tel quel, puis vous le terminez sans bloquer la suite. Voir [Organisation du travail](organisation.md#les-jalons).
 :::
 
 ## Lien avec le module

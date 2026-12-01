@@ -15,11 +15,11 @@ Ce qui doit être validé par le formateur se fait le mardi matin ou le mercredi
 
 ## Les jalons
 
-Les jalons sont des **étapes recommandées**, avec un contenu minimum à atteindre. Ils vous aident à savoir où vous en êtes.
+Un jalon est un **délai fixé, à respecter**. À chaque jalon, vous présentez ce qui est demandé, avec au minimum les critères de l'étape.
 
-- Si un livrable n'est pas prêt à la date prévue, vous pouvez continuer à y travailler.
-- C'est à vous de vous organiser pour que tout soit prêt pour le rendu final du 25 mars.
-- Le respect des jalons est pris en compte dans l'évaluation.
+- Un léger retard, d'une demi-journée ou d'une journée, peut arriver. Prévenez le formateur, mais ne laissez pas un jalon glisser sur plusieurs jours.
+- Ce qui n'est pas prêt à la date est évalué tel quel. Vous le terminez ensuite, sans bloquer l'étape suivante.
+- Le respect des jalons compte dans l'évaluation.
 - Si une story indispensable s'avère irréalisable, vous la remplacez en accord avec le formateur et vous l'expliquez dans la documentation.
 - Chaque membre porte ses propres fonctionnalités : les stories sont attribuées par nom dans le Kanban, et la contribution de chacun se voit dans les commits et les pull requests.
 
@@ -46,8 +46,11 @@ Vous avez le droit d'utiliser l'IA pendant l'atelier. Profitez-en pour expérime
 
 Elle est particulièrement utile pour :
 
-- les tâches répétitives : générer des données de test, rédiger des cas de test, compléter de la documentation ;
-- trouver des pistes quand vous êtes bloqués : comprendre une erreur, découvrir un plugin, comparer deux solutions ;
-- le design : proposer des palettes de couleurs, des idées de mise en page, des icônes.
+- **imaginer et pré-valider** : générer des maquettes, un prototype, ou même un prototype fonctionnel en code pour vérifier qu'une idée est faisable ;
+- **les tâches répétitives** : générer des données de test, rédiger des cas de test, compléter de la documentation ;
+- **trouver des pistes** quand vous êtes bloqués : comprendre une erreur, découvrir un plugin, comparer deux solutions ;
+- **le design** : proposer des palettes de couleurs, des idées de mise en page, des icônes.
 
-Vous restez responsables de votre projet. L'IA donne des pistes, mais c'est vous qui décidez, et vous devez comprendre et pouvoir expliquer chaque partie de votre code. En revue, le formateur peut vous demander d'expliquer ou de modifier n'importe quelle partie en direct.
+Un prototype généré par l'IA sert à illustrer et à valider une idée. Le code de votre application, vous le réimplémentez vous-mêmes.
+
+Vous restez maîtres de votre projet : l'IA donne des pistes, c'est vous qui décidez. Vous devez comprendre et pouvoir expliquer chaque partie de votre code.

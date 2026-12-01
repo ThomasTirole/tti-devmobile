@@ -1,6 +1,6 @@
 # Calendrier et jalons
 
-Les jalons tombent le **mercredi**, jour où le formateur est présent pour valider. La présentation finale a lieu le **jeudi 25 mars après-midi**. Ce sont des étapes recommandées : voir [Organisation du travail](organisation.md#les-jalons).
+Les jalons tombent le **mercredi**, jour où le formateur est présent pour valider. La présentation finale a lieu le **jeudi 25 mars après-midi**. Ce sont des délais à respecter : voir [Organisation du travail](organisation.md#les-jalons).
 
 ## Les jalons principaux
 

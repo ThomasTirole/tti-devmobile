@@ -1,6 +1,6 @@
 # J1 – Cadrage
 
-**Jalon recommandé : mercredi 9 décembre.**
+**Jalon : mercredi 9 décembre.**
 
 Le cadrage fixe ce que votre application doit faire. Il remplace le cahier des charges complet : moins de texte, mais des choix clairs.
 

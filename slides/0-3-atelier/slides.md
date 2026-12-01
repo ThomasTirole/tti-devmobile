@@ -131,20 +131,20 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 
 <div class="chap">Atelier · Les jalons</div>
 
-# Des étapes recommandées
+# Des délais à respecter
 
 <div class="grid grid-cols-3 gap-6 mt-8">
 <div class="px-card blue" v-click>
-<b>Un repère</b>
-<p>Chaque jalon a un contenu minimum. Il vous dit où vous devriez en être.</p>
+<b>Un délai fixé</b>
+<p>Chaque jalon a une date et un contenu minimum.</p>
 </div>
 <div class="px-card" v-click>
-<b>Pas bloquant</b>
-<p>Pas fini à la date ? Vous pouvez continuer à y travailler.</p>
+<b>Un peu de marge</b>
+<p>Une demi-journée ou une journée de retard, ça peut arriver. Pas plus.</p>
 </div>
 <div class="px-card yellow" v-click>
-<b>Mais ça compte</b>
-<p>Tout doit être prêt le 25.03, et le respect des jalons entre dans l'évaluation.</p>
+<b>Ça compte</b>
+<p>Ce qui n'est pas prêt est évalué tel quel. Le respect des jalons entre dans l'évaluation.</p>
 </div>
 </div>
 
@@ -244,9 +244,9 @@ Pour chaque idée, une fiche de 1 à 2 pages :
 <div class="px-card blue" v-click>
 
 ### Pour vous aider
+- Maquettes, prototypes pour tester une idée
 - Données de test, cas de test, doc
-- Comprendre une erreur
-- Trouver un plugin, une piste
+- Comprendre une erreur, trouver une piste
 - Idées de couleurs, de mise en page
 
 </div>
@@ -255,7 +255,7 @@ Pour chaque idée, une fiche de 1 à 2 pages :
 ### Vous restez aux commandes
 - L'IA propose, vous décidez
 - Vous comprenez votre code
-- En revue, vous devez pouvoir l'expliquer et le modifier en direct
+- Un prototype IA sert à valider une idée : le code de l'app, vous le réimplémentez
 
 </div>
 </div>
