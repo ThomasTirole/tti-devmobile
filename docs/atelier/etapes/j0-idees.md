@@ -6,24 +6,11 @@ Chaque binôme propose **3 idées d'application**. Pour chacune, vous rédigez u
 
 Prenez le temps de bien les réfléchir : plus l'idée est claire maintenant, plus la suite sera simple.
 
-## Déroulement
+## Temps à disposition
 
-### Mercredi 2 décembre
+Vous avez le mercredi entier et le début du jeudi après-midi pour préparer vos 3 idées. C'est le temps qu'il faut pour des fiches complètes et réfléchies : explorez, comparez avec des apps existantes, discutez-en à deux.
 
-| Moment | Ce que vous faites | À montrer |
-| --- | --- | --- |
-| Début de matinée | Présentation de l'atelier, formation des binômes | |
-| Matinée | **Exploration** : chacun installe et teste 3 applications qu'il utilise ou qui l'intéressent, et note ce qu'elles font bien, ce qui manque, et quelles fonctions natives elles utilisent | La liste des apps testées et vos notes |
-| Fin de matinée | **Brainstorming** en binôme : au moins 10 idées en vrac, sans filtre, puis vous en gardez 3 | Les 10 idées et les 3 retenues, au formateur avant midi |
-| Après-midi | Rédaction des **3 fiches** (contenu ci-dessous), croquis compris | |
-| Fin d'après-midi | Point d'étape avec le formateur | Au moins une fiche complète |
-
-### Jeudi 3 décembre après-midi
-
-| Moment | Ce que vous faites |
-| --- | --- |
-| Début d'après-midi | Finalisation des fiches et préparation de la présentation (3 à 4 slides ou les fiches à l'écran) |
-| Ensuite | Présentations : 5 minutes par binôme, puis questions |
+Le mercredi en fin de journée, le formateur fait un point rapide avec chaque binôme.
 
 ## Contenu d'une fiche (1 à 2 pages)
 
