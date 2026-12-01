@@ -42,25 +42,19 @@ jobs:
 
       # Déploiement par rsync en SSH : une seule connexion, et seuls les fichiers
       # dont le contenu a changé sont envoyés (bien plus rapide que le FTP).
-      - name: Configure SSH
-        env:
-          SSH_KEY: ${{ secrets.INFOMANIAK_SSH_KEY }}
-          SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
-        run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
-
       - name: Deploy to Infomaniak via rsync
         env:
-          SSH_HOST: ${{ secrets.INFOMANIAK_SSH_HOST }}
+          SSH_HOST: ${{ secrets.INFOMANIAK_FTP_SERVER }}
           SSH_USER: ${{ secrets.INFOMANIAK_SSH_USER }}
+          SSHPASS: ${{ secrets.INFOMANIAK_SSH_PASSWORD }}
           SSH_PATH: ${{ secrets.INFOMANIAK_SSH_PATH }}
         run: |
-          rsync -rlz --checksum --delete --stats \
+          sudo apt-get install -y -qq sshpass > /dev/null
+          mkdir -p ~/.ssh
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          sshpass -e rsync -rlz --checksum --delete --stats \
             --exclude '.htaccess' \
             --exclude '.well-known/' \
             --exclude '.ftp-deploy-sync-state.json' \
-            -e "ssh -i ~/.ssh/id_ed25519" \
+            -e "ssh" \
             ./docs/.vitepress/dist/ "$SSH_USER@$SSH_HOST:$SSH_PATH/"
