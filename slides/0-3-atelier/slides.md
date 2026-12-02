@@ -76,14 +76,16 @@ La pratique : vous appliquez tout ça sur votre propre projet.
 <div class="grid grid-cols-3 gap-6 mt-8">
 <div class="px-card blue" v-click>
 
-### Ionic + Vue
+### Ionic 8 + Vue
 L'interface et les composants mobiles.
 
 </div>
 <div class="px-card" v-click>
 
-### Capacitor
+### Capacitor 8
 L'accès au téléphone : capteurs, appareil photo, stockage...
+
+<b>8.5 minimum</b> pour l'iPhone.
 
 </div>
 <div class="px-card yellow" v-click>
@@ -95,6 +97,7 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 </div>
 
 <p class="mt-8">Stack imposée : c'est celle qu'on voit en module. Pour Supabase, à vous de creuser la doc.</p>
+<p class="mt-2">Les versions comptent : toujours <b>@8</b> dans vos <b>npm install</b> Capacitor, sinon npm installe la 9.</p>
 
 ---
 
@@ -240,7 +243,7 @@ Pour chaque idée, une fiche de 2 à 3 pages :
 </div>
 <div class="px-card yellow" v-click>
 <b>Sur un vrai téléphone</b>
-<p>Installée, testée et montrée sur un appareil Android.</p>
+<p>Installée, testée et montrée sur un téléphone Android ou un iPhone (Mac de l'atelier).</p>
 </div>
 </div>
 

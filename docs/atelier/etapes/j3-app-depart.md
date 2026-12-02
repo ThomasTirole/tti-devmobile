@@ -17,7 +17,8 @@ Le module aborde Supabase le vendredi 15 janvier. L'exercice [Apprendre Supabase
 
 Mise en place guidée du projet Ionic à partir du **projet de départ** fourni par le formateur :
 
-- Lancer le projet et l'installer sur votre téléphone Android.
+- Lancer le projet et l'installer sur votre téléphone, Android ou iPhone (voir [Générer et installer une APK](../../tips-and-tricks/generate-install-apk.md) ou [Tester son app sur iPhone](../../tips-and-tricks/tester-sur-iphone.md)).
+- Vérifier les versions : Ionic 8, Capacitor 8.5 minimum (`npx cap --version`).
 - Brancher le client Supabase, avec les clés dans un fichier `.env` **non versionné**.
 - Mettre en place la connexion et la déconnexion.
 - Afficher un premier écran avec des données réelles.

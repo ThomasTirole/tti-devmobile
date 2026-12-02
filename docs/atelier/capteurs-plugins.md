@@ -2,7 +2,10 @@
 
 Votre application doit utiliser **au moins 2 plugins Capacitor**, dont **au moins un capteur avancé** (tableau ci-dessous). Le deuxième plugin est libre : un autre capteur ou un plugin de la deuxième liste.
 
-L'atelier utilise **Capacitor 8**. Installez toujours la version de chaque plugin qui correspond à Capacitor 8.
+L'atelier utilise **Capacitor 8** (8.5 minimum). Installez toujours la version de chaque plugin qui correspond à Capacitor 8 : sans version, npm installe celle faite pour Capacitor 9, qui ne fonctionnera pas.
+
+- La plupart des plugins suivent la version de Capacitor : ajoutez `@8`, par exemple `npm install @capacitor/geolocation@8`.
+- Quatre plugins ont leur propre numérotation : `barcode-scanner`, `calendar`, `contacts` et `health-fitness`. Pour eux, ajoutez `@latest-8`, par exemple `npm install @capacitor/contacts@latest-8`.
 
 Cette page sert de catalogue pour choisir. Pour comprendre comment ça marche, voir le module : [Fonctions et capteurs](../module/concevoir-concept-solution/fonctions-capteurs.md) et [APIs Capacitor](../module/programmer-application/api-capacitor.md).
 

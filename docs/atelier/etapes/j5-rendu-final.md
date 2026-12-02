@@ -16,7 +16,8 @@ En vous basant sur le chapitre [Vérifier et tester l'application](../../module/
 
 ### 2. Application installable
 
-- Une **APK** installable (voir [Générer et installer une APK](../../tips-and-tricks/generate-install-apk.md)).
+- **Android** : une **APK** installable (voir [Générer et installer une APK](../../tips-and-tricks/generate-install-apk.md)).
+- **iPhone** : l'application installée depuis le Mac de l'atelier (voir [Tester son app sur iPhone](../../tips-and-tricks/tester-sur-iphone.md)). Avec un compte Apple gratuit, elle expire au bout de 7 jours : réinstallez-la juste avant la présentation.
 - Le code final sur `main`.
 
 ### 3. Fiche store
@@ -48,7 +49,7 @@ Le `README` du repo contient au minimum :
 ## Critères minimaux
 
 - Le plan de tests est exécuté, avec les résultats et les corrections.
-- L'APK s'installe et l'application démarre.
+- L'application s'installe (APK sur Android, depuis Xcode sur iPhone) et démarre.
 - La fiche store est complète.
 - Le README couvre les 5 points.
 - La démo finale tourne sur un vrai téléphone.

@@ -27,13 +27,29 @@ Toutes les infos importantes sur 3 pages : jalons, calendrier, exigences, Git fl
 
 ## La stack
 
-| Outil | Rôle |
-| --- | --- |
-| [Ionic](https://ionicframework.com/docs) (Vue) | L'interface et les composants mobiles |
-| [Capacitor](https://capacitorjs.com/docs) | L'accès au téléphone : capteurs, appareil photo, stockage… |
-| [Supabase](https://supabase.com/docs) | La base de données, l'authentification et le stockage en ligne |
+| Outil | Version | Rôle |
+| --- | --- | --- |
+| [Ionic](https://ionicframework.com/docs) (Vue) | **8.8** (Vue 3.5) | L'interface et les composants mobiles |
+| [Capacitor](https://capacitorjs.com/docs) | **8.6** (8.5 minimum) | L'accès au téléphone : capteurs, appareil photo, stockage… |
+| [Supabase](https://supabase.com/docs) | supabase-js **2.x** | La base de données, l'authentification et le stockage en ligne |
+| [Node.js](https://nodejs.org) | **22** ou plus récent | Faire tourner les outils (npm, Ionic, Capacitor) |
 
 Cette stack est imposée, puisque l'atelier sert à pratiquer ce que vous voyez en module. Pour Supabase, une partie du travail consiste à chercher par vous-mêmes dans la documentation.
+
+Vous testez sur **Android ou sur iPhone**, au choix :
+
+| Plateforme | Outil | Où |
+| --- | --- | --- |
+| Android | Android Studio (Otter ou plus récent) | Votre PC |
+| iPhone | Xcode 26, compte Apple gratuit | Le Mac de l'atelier |
+
+::: warning Les versions comptent
+Ionic 9 et Capacitor 9 sont sortis, mais l'atelier reste en **Ionic 8 et Capacitor 8** : c'est ce que décrit le module, et beaucoup de plugins ne sont pas encore passés en 9.
+
+- Un `npm install @capacitor/...` **sans version** installe la 9, incompatible avec le reste du projet. Précisez toujours la version : `npm install @capacitor/core@8 @capacitor/ios@8 @capacitor/android@8` et `npm install -D @capacitor/cli@8`. Pour les plugins, voir [Capteurs et plugins](capteurs-plugins.md).
+- Sur iPhone, il faut **Capacitor 8.5 minimum** : en dessous, l'application reste sur un écran noir (voir [Tester son app sur iPhone](../tips-and-tricks/tester-sur-iphone.md)).
+- Vérifiez votre version avec `npx cap --version`.
+:::
 
 ## Les étapes
 

@@ -182,6 +182,8 @@
   items:
     - text: 📥 Générer et installer une APK
       link: /tips-and-tricks/generate-install-apk
+    - text: Tester son app sur iPhone
+      link: /tips-and-tricks/tester-sur-iphone
     - text: 🤑 Monétiser une application mobile
       link: /tips-and-tricks/monetiser-app
 #- text: Apprendre le développement mobile
