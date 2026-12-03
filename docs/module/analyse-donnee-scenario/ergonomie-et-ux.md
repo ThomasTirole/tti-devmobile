@@ -216,7 +216,7 @@ Analysez-la selon **trois principes** de la norme **EN ISO 9241-110**.
 
 Choisissez une application présente sur les deux téléphones et ouvrez **le même écran** côte à côte. Pas besoin de compte :
 - **les apps du système** : Réglages / Paramètres, Horloge, Calculatrice, Appareil photo, Météo ;
-- **des apps sans connexion** : Google Maps, MétéoSuisse, SBB Mobile (horaires), YouTube.
+- **des apps sans connexion** : Google Maps, MétéoSuisse, CFF Mobile (horaires), YouTube.
 
 Comparez-les sur ces points :
 

@@ -404,7 +404,7 @@ Choisissez une app que vous utilisez souvent (Instagram, CFF...) et analysez-la 
 
 <p>Par deux : un Android et un iPhone · <b>le même écran</b> côte à côte · <b>20 minutes</b></p>
 
-<p style="font-size:1rem;margin-top:-.4rem">Apps système (Réglages, Horloge, Calculatrice, Appareil photo) ou sans compte (Google Maps, MétéoSuisse, SBB Mobile, YouTube)</p>
+<p style="font-size:1rem;margin-top:-.4rem">Apps système (Réglages, Horloge, Calculatrice, Appareil photo) ou sans compte (Google Maps, MétéoSuisse, CFF Mobile, YouTube)</p>
 
 <div class="grid grid-cols-4 gap-4 mt-4" style="font-size:1rem">
 <div class="px-card blue"><b>Navigation</b><p>Onglets ? Retour ?</p></div>
