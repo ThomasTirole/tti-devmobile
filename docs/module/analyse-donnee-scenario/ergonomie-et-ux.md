@@ -240,6 +240,36 @@ Comparez-les sur ces points :
 Vous avez fini ? Sur un seul téléphone, comparez une app d'Apple et l'app de Google qui fait la même chose : **Mail** et **Gmail**, **Plans** et **Google Maps**, **Calendrier** et **Google Agenda**. Les apps de Google gardent une partie du style Material Design même sur iPhone.
 :::
 
+### 📱 Exercice 3 - Ce que le mobile garde
+*Par deux, avec un ordinateur et un téléphone. 20 minutes, puis 10 minutes de mise en commun.*
+
+🎯 **Objectif :** comprendre que concevoir pour mobile, c'est **trier et hiérarchiser**, pas rapetisser la page.
+
+**1. Choisissez un site** connu, utilisable sans vous connecter, et différent de celui des autres binômes : CFF, MétéoSuisse, RTS Info, Galaxus, Migros, le site de l'école, un club de sport...
+
+**2. Comparez** sa page d'accueil sur l'ordinateur et sur le téléphone, côte à côte, et remplissez la grille :
+
+| | Sur ordinateur | Sur mobile |
+| --- | --- | --- |
+| **En premier** : qu'est-ce qu'on voit sans faire défiler ? | | |
+| **Caché** : qu'est-ce qui part dans un menu, un onglet, un « voir plus » ? | | |
+| **Transformé** : qu'est-ce qui change de forme (menu, colonnes, boutons) ? | | |
+| **Disparu** : qu'est-ce qui n'existe plus du tout ? | | |
+| **Action principale** : où est-elle, et combien de gestes pour l'atteindre ? | | |
+
+**3. Jugez** les choix du site :
+> ➡️ Selon vous, que vient faire un utilisateur sur ce site **depuis son téléphone** ? Est-ce bien ce qui est mis en avant ?
+>
+> ➡️ Quel choix trouvez-vous **réussi**, et lequel **raté** ? Justifiez avec un principe du chapitre (l'essentiel d'abord, un objectif par écran, hiérarchie visuelle, adéquation aux tâches...).
+
+> ➡️ **Rendu :** la grille remplie et les réponses aux deux questions.
+
+**Mise en commun :** chaque binôme montre en une minute le choix le plus réussi et le plus raté de son site.
+
+::: tip Bonus
+Le site a aussi une **app** (CFF, MétéoSuisse, Galaxus...) ? Comparez les trois versions : ordinateur, site mobile et app. Qu'est-ce que l'app fait de plus ? (Lien avec le chapitre 1.1 : web app ou app native.)
+:::
+
 [//]: # (### 🏋️ Exercice 3 - Améliorer une interface)
 
 [//]: # (On vous montre la capture d'écran d'une application mal conçue : texte miniuscule, boutons trop proches, icônes incompréhensibles.)

@@ -381,43 +381,24 @@ Une app météo affiche d'abord la température actuelle, puis les prévisions d
 
 ---
 
-<div class="chap">1.2.6 · Exercice 1</div>
+<div class="chap">1.2.6 · Exercice</div>
 
-# Exercice 1 · Évaluer l'ergonomie d'une app
+# Ce que le mobile garde
 
-<div class="px-card blue mt-6">
+<p>Par deux · un ordinateur et un téléphone · <b>20 minutes</b> + mise en commun</p>
 
-Choisissez une app que vous utilisez souvent (Instagram, CFF...) et analysez-la selon **3 principes** de la norme EN ISO 9241-110.
-
-</div>
-
-<div class="grid grid-cols-2 gap-6 mt-6">
-<div class="px-card"><b>Forces et faiblesses</b><p>Qu'est-ce qui marche bien, qu'est-ce qui gêne ?</p></div>
-<div class="px-card"><b>Deux principes à vérifier</b><p>Conformité aux attentes et robustesse face aux erreurs.</p></div>
-</div>
-
----
-
-<div class="chap">1.2.6 · Exercice 2</div>
-
-# Exercice 2 · Même app, iOS vs Android
-
-<p>Par deux : un Android et un iPhone · <b>le même écran</b> côte à côte · <b>20 minutes</b></p>
-
-<p style="font-size:1rem;margin-top:-.4rem">Apps du système, sans compte : Réglages, Horloge, Calculatrice, Appareil photo, Météo, Contacts</p>
-
-<div class="grid grid-cols-4 gap-4 mt-4" style="font-size:1rem">
-<div class="px-card blue"><b>Navigation</b><p>Onglets ? Retour ?</p></div>
-<div class="px-card"><b>Composants</b><p>Boutons, menus, bouton flottant</p></div>
-<div class="px-card"><b>Apparence</b><p>Typo, icônes, couleurs</p></div>
-<div class="px-card blue"><b>Gestes</b><p>Même geste, même résultat ?</p></div>
+<div class="grid grid-cols-5 gap-3 mt-4" style="font-size:.95rem">
+<div class="px-card blue"><b>En premier</b><p>Visible sans défiler ?</p></div>
+<div class="px-card"><b>Caché</b><p>Menu, onglet, «&nbsp;voir plus&nbsp;» ?</p></div>
+<div class="px-card"><b>Transformé</b><p>Menu, colonnes, boutons ?</p></div>
+<div class="px-card"><b>Disparu</b><p>Plus là du tout ?</p></div>
+<div class="px-card blue"><b>Action principale</b><p>Où ? Combien de gestes ?</p></div>
 </div>
 
 <div class="px-card yellow mt-5">
 
-Chaque différence vient-elle des **HIG** ou de **Material** ? Quelle version est la plus ergonomique, selon quel principe ISO ?
+Que vient faire l'utilisateur **sur mobile** ? Est-ce bien mis en avant ? Un choix **réussi**, un choix **raté**, justifiés par un principe du chapitre.
 
 </div>
 
-<p class="mt-4" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : le tableau rempli et 2-3 phrases de conclusion</p>
-
+<p class="mt-4" style="font-family:'Jersey 10';font-size:1.6rem">Un site connu, sans connexion, différent par binôme : CFF, MétéoSuisse, RTS, Galaxus...</p>
