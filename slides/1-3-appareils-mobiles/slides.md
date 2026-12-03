@@ -350,12 +350,11 @@ Redessinez le <b>fil d'actualité</b> en paysage.
 </div>
 <div class="px-card">
 
-- Où va la **barre de navigation** ?
-- Que deviennent les **stories** ?
-- Comment afficher une **publication** ?
-- Où placer **J'aime**, **Commenter**, **Partager** pour les pouces ?
+À vous de décider **où placer chaque élément**&nbsp;: menus, boutons, contenus...
+
+**Plusieurs réponses sont valables.** Laissez parler votre imagination, et soyez prêts à expliquer vos choix.
 
 </div>
 </div>
 
-<p class="mt-6" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : la maquette en paysage, avec 2-3 annotations sur vos choix</p>
+<p class="mt-6" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : votre maquette en paysage</p>

@@ -209,17 +209,9 @@ Comparez deux modèles de smartphone récents (ex. iPhone 17 vs Samsung Galaxy S
 
 L'application Instagram ne fonctionne qu'en **portrait**. Imaginez que vous deviez la concevoir en **paysage** : redessinez l'écran principal (le fil d'actualité) dans ce format.
 
-Posez-vous les questions suivantes en dessinant :
+À vous de décider où placer chaque élément de l'interface (menus, boutons, contenus...). **Il n'y a pas une seule bonne réponse** : plusieurs dispositions sont valables, l'idée est de laisser parler votre imagination et de pouvoir justifier vos choix.
 
-> ➡️ Où placez-vous la **barre de navigation** (Accueil, Recherche, Créer, Reels, Profil) : en bas, sur le côté, ailleurs ?
->
-> ➡️ Que deviennent les **stories** en haut de l'écran ?
->
-> ➡️ Comment affichez-vous une **publication** : la photo à gauche et les commentaires à droite ? une seule photo ou plusieurs côte à côte ?
->
-> ➡️ Où vont les boutons **J'aime**, **Commenter** et **Partager** pour rester accessibles avec les pouces ?
-
-> ➡️ **Rendu :** votre maquette en paysage, avec 2-3 annotations qui expliquent vos choix.
+> ➡️ **Rendu :** votre maquette en paysage.
 
 [//]: # (### Exercice 3 - Interactions et capteurs)
 
