@@ -211,15 +211,10 @@ Analysez-la selon **trois principes** de la norme **EN ISO 9241-110**.
 > 
 > ➡️ L'application respecte-t-elle la conformité aux attentes et la robustesse face aux erreurs ?
 
-### ⚖️ Exercice 2 - Apple ou Google ?
-*Par deux, avec votre propre téléphone. 20 minutes.*
+### ⚖️ Exercice 2 - Comparaison iOS / Android
+*Par deux : un téléphone Android et un iPhone par binôme. 20 minutes.*
 
-Les apps de Google gardent une bonne partie du style **Material Design**, même sur iPhone. On peut donc comparer les règles d'Apple et de Google sur un seul téléphone.
-
-Choisissez **une paire d'apps qui font la même chose**, l'une d'Apple, l'autre de Google :
-- **Mail** et **Gmail**
-- **Plans** et **Google Maps**
-- **Calendrier** et **Google Agenda**
+Choisissez une application installée sur les deux téléphones (WhatsApp, Instagram, SBB Mobile, Spotify, Gmail, Google Maps...) et comparez-la sur ces points :
 
 | À observer | Questions |
 | --- | --- |
@@ -228,15 +223,15 @@ Choisissez **une paire d'apps qui font la même chose**, l'une d'Apple, l'autre 
 | **Apparence** | Typographie, icônes, couleurs : qu'est-ce qui change ? |
 | **Gestes** | Les mêmes gestes donnent-ils le même résultat ? |
 
-::: tip Vous êtes sur Android ?
-Faites la même comparaison avec l'app Google sur votre téléphone et les captures d'écran de l'app Apple équivalente (fiche App Store ou site d'Apple), ou comparez la même app avec les captures de sa fiche App Store.
-:::
-
 > ➡️ Pour chaque différence, dites si elle vient des règles d'Apple (HIG) ou de Google (Material Design).
 >
-> ➡️ Selon vous, quelle app est la plus ergonomique, et pourquoi ? Appuyez-vous sur au moins un principe de la norme EN ISO 9241-110.
+> ➡️ Selon vous, quelle version est la plus ergonomique, et pourquoi ? Appuyez-vous sur au moins un principe de la norme EN ISO 9241-110.
 >
 > ➡️ **Rendu :** le tableau rempli et une conclusion de 2-3 phrases.
+
+::: tip Bonus : Apple ou Google ?
+Vous avez fini ? Sur un seul téléphone, comparez une app d'Apple et l'app de Google qui fait la même chose : **Mail** et **Gmail**, **Plans** et **Google Maps**, **Calendrier** et **Google Agenda**. Les apps de Google gardent une partie du style Material Design même sur iPhone.
+:::
 
 [//]: # (### 🏋️ Exercice 3 - Améliorer une interface)
 

@@ -400,27 +400,23 @@ Choisissez une app que vous utilisez souvent (Instagram, CFF...) et analysez-la 
 
 <div class="chap">1.2.6 · Exercice 2</div>
 
-# Exercice 2 · Apple ou Google ?
+# Exercice 2 · Même app, iOS vs Android
 
-<p>Par deux, avec votre propre téléphone · <b>20 minutes</b></p>
+<p>Par deux : un Android et un iPhone · une app installée sur les deux · <b>20 minutes</b></p>
 
-<div class="grid grid-cols-3 gap-4 mt-3" style="font-size:1rem">
-<div class="px-card blue" style="text-align:center"><b>Mail</b> vs <b>Gmail</b></div>
-<div class="px-card" style="text-align:center"><b>Plans</b> vs <b>Google Maps</b></div>
-<div class="px-card" style="text-align:center"><b>Calendrier</b> vs <b>Google Agenda</b></div>
-</div>
-
-<div class="grid grid-cols-4 gap-4 mt-5" style="font-size:.95rem">
-<div class="px-card"><b>Navigation</b><p>Onglets ? Retour ?</p></div>
+<div class="grid grid-cols-4 gap-4 mt-4" style="font-size:1rem">
+<div class="px-card blue"><b>Navigation</b><p>Onglets ? Retour ?</p></div>
 <div class="px-card"><b>Composants</b><p>Boutons, menus, bouton flottant</p></div>
 <div class="px-card"><b>Apparence</b><p>Typo, icônes, couleurs</p></div>
-<div class="px-card"><b>Gestes</b><p>Même geste, même résultat ?</p></div>
+<div class="px-card blue"><b>Gestes</b><p>Même geste, même résultat ?</p></div>
 </div>
 
 <div class="px-card yellow mt-5">
 
-Chaque différence vient-elle des **HIG** ou de **Material** ? Quelle app est la plus ergonomique, selon quel principe ISO ?
+Chaque différence vient-elle des **HIG** ou de **Material** ? Quelle version est la plus ergonomique, selon quel principe ISO ?
 
 </div>
 
-<p class="mt-3" style="font-size:.9rem">Sur Android : l'app Google sur votre téléphone + les captures de l'app Apple (App Store).</p>
+<p class="mt-4" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : le tableau rempli et 2-3 phrases de conclusion</p>
+
+<p style="font-size:.9rem">Bonus : sur un seul téléphone, Mail vs Gmail ou Plans vs Google Maps.</p>
