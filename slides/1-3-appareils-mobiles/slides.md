@@ -116,7 +116,7 @@ Un bouton de 44 points garde à peu près **la même taille réelle** sur tous l
 # Bonnes pratiques d'affichage
 
 <div class="grid grid-cols-3 gap-5 mt-6">
-<div class="px-card blue"><b>Unités relatives</b><p><code>em</code>, <code>dp</code>, <code>sp</code>, <code>%</code> plutôt que des pixels fixes.</p></div>
+<div class="px-card blue"><b>Unités relatives</b><p><b>em</b>, <b>dp</b>, <b>sp</b>, <b>%</b> plutôt que des pixels fixes.</p></div>
 <div class="px-card"><b>Icônes vectorielles</b><p>SVG, Material Symbols : nettes partout.</p></div>
 <div class="px-card"><b>Texte lisible</b><p>16 px minimum pour le texte courant.</p></div>
 <div class="px-card"><b>Espacements</b><p>Trop serré = erreurs de saisie.</p></div>
