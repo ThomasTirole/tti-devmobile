@@ -25,7 +25,7 @@ Un jalon est un **délai à respecter**, avec un contenu minimum à présenter. 
 - Ce qui n'est pas prêt à la date est évalué tel quel. Vous le terminez ensuite, sans bloquer l'étape suivante.
 - Le respect des jalons compte dans l'évaluation.
 - Si une story indispensable s'avère irréalisable, vous la remplacez en accord avec le formateur et vous l'expliquez dans la documentation.
-- Chaque membre porte ses propres fonctionnalités : les stories sont attribuées par nom dans le Kanban, et la contribution de chacun se voit dans les commits et les pull requests.
+- Chaque membre porte ses propres fonctionnalités, selon la répartition faite au [J1](etapes/j1-cadrage.md#_3-repartition-par-fonctionnalites) : les stories sont attribuées par nom dans le Kanban, et la contribution de chacun se voit dans les commits et les pull requests.
 
 ## Kanban
 

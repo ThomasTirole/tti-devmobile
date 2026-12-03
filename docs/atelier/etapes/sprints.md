@@ -12,7 +12,7 @@ Le sprint 2 est coupé par les vacances de la semaine du 15.02.
 
 ## Déroulement d'un sprint
 
-1. **Planification** en début de sprint : vous choisissez les stories du backlog à réaliser et vous vous les répartissez. Le Kanban est mis à jour.
+1. **Planification** en début de sprint : vous partez du planning établi au [J1](j1-cadrage.md#_4-planning-des-sprints), vous l'ajustez si besoin, et vous vous répartissez les stories selon votre répartition par fonctionnalités. Le Kanban est mis à jour.
 2. **Point du matin**, 5 minutes chaque jour : ce que vous avez fait, ce que vous allez faire, ce qui vous bloque.
 3. **Développement**, avec le flux Git décrit plus bas.
 4. **Revue** le mercredi : démo sur téléphone et bilan des stories terminées ou non.
