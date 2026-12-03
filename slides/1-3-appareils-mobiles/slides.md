@@ -339,23 +339,23 @@ Quelles différences techniques (**écran**, **densité**, **capteurs**) influen
 
 <div class="chap">1.3.7 · Exercice 2</div>
 
-# Exercice 2 · Portrait et paysage
+# Exercice 2 · Et si Instagram était en paysage ?
 
 <p>Seul ou par deux · sur papier ou dans Figma / Excalidraw · <b>20 minutes</b></p>
 
-<div class="grid grid-cols-2 gap-6 mt-4">
-<div class="px-card blue">
-
-Choisissez un écran : météo, musique, messages, fiche produit... et dessinez-le **en portrait puis en paysage**.
-
+<div class="grid grid-cols-2 gap-6 mt-4 items-center">
+<div class="px-card blue" style="text-align:center">
+<div style="width:190px;height:110px;border:4px solid var(--ink);margin:.3rem auto .7rem;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10';font-size:4.5rem;line-height:1">?</div>
+Redessinez le <b>fil d'actualité</b> en paysage.
 </div>
 <div class="px-card">
 
-- Qu'est-ce qui **reste**, **bouge**, **grandit**, **disparaît** ?
-- Que devient la navigation en paysage ?
-- Faut-il plutôt **verrouiller** en portrait ?
+- Où va la **barre de navigation** ?
+- Que deviennent les **stories** ?
+- Comment afficher une **publication** ?
+- Où placer **J'aime**, **Commenter**, **Partager** pour les pouces ?
 
 </div>
 </div>
 
-<p class="mt-6" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : les deux croquis annotés</p>
+<p class="mt-6" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : la maquette en paysage, avec 2-3 annotations sur vos choix</p>

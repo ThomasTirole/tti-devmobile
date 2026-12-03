@@ -204,19 +204,22 @@ Les concepteurs doivent anticiper les **situations réelles** dans lesquelles le
 Comparez deux modèles de smartphone récents (ex. iPhone 17 vs Samsung Galaxy S25).
 > ➡️ Quelles différences techniques (écran, densité, capteurs) influencent le design d'une même application ?
 
-### 🎨 Exercice 2 - Orientation et mise en page
+### 🎨 Exercice 2 - Et si Instagram était en paysage ?
 *Individuellement ou par deux. 20 minutes. Sur papier ou avec un outil de maquette (Figma, Excalidraw...).*
 
-Choisissez un écran d'application : météo, lecteur de musique, liste de messages, fiche produit...
-Dessinez-le **deux fois** : en **portrait** puis en **paysage**.
+L'application Instagram ne fonctionne qu'en **portrait**. Imaginez que vous deviez la concevoir en **paysage** : redessinez l'écran principal (le fil d'actualité) dans ce format.
 
-> ➡️ Quels éléments **restent à la même place**, lesquels **se déplacent**, lesquels **s'agrandissent** ou **disparaissent** ?
+Posez-vous les questions suivantes en dessinant :
+
+> ➡️ Où placez-vous la **barre de navigation** (Accueil, Recherche, Créer, Reels, Profil) : en bas, sur le côté, ailleurs ?
 >
-> ➡️ Que faites-vous de la barre de navigation et des boutons principaux en paysage ?
+> ➡️ Que deviennent les **stories** en haut de l'écran ?
 >
-> ➡️ Faut-il vraiment proposer le paysage pour cet écran, ou vaut-il mieux le verrouiller en portrait ? Justifiez.
+> ➡️ Comment affichez-vous une **publication** : la photo à gauche et les commentaires à droite ? une seule photo ou plusieurs côte à côte ?
 >
-> ➡️ **Rendu :** les deux croquis annotés.
+> ➡️ Où vont les boutons **J'aime**, **Commenter** et **Partager** pour rester accessibles avec les pouces ?
+
+> ➡️ **Rendu :** votre maquette en paysage, avec 2-3 annotations qui expliquent vos choix.
 
 [//]: # (### Exercice 3 - Interactions et capteurs)
 
