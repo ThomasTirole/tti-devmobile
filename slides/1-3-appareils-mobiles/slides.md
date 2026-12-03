@@ -25,7 +25,7 @@ layout: default
 
 <div class="chap">1.3 · Objectifs</div>
 
-# À la fin de ce chapitre, vous savez...
+# À la fin de ce chapitre, vous saurez...
 
 <div class="grid grid-cols-3 gap-6 mt-8">
 <div class="px-card blue"><b>01</b><p>Identifier les caractéristiques <b>physiques et logicielles</b> des appareils mobiles.</p></div>

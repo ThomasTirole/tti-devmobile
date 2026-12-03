@@ -25,7 +25,7 @@ layout: default
 
 <div class="chap">1.1 · Objectifs</div>
 
-# À la fin de ce chapitre, vous savez...
+# À la fin de ce chapitre, vous saurez...
 
 <div class="grid grid-cols-3 gap-6 mt-8">
 <div class="px-card blue" v-click>

@@ -25,7 +25,7 @@ layout: default
 
 <div class="chap">1.2 · Objectifs</div>
 
-# À la fin de ce chapitre, vous savez...
+# À la fin de ce chapitre, vous saurez...
 
 <div class="grid grid-cols-2 gap-6 mt-6">
 <div class="px-card blue"><b>01</b><p>Expliquer ce qu'est un <b>standard ergonomique</b> et pourquoi il compte sur mobile.</p></div>
