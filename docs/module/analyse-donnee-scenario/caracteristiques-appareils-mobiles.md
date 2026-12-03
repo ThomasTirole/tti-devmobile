@@ -1,6 +1,8 @@
 # 🧬 1.3 - Caractéristiques des appareils mobiles
 
-<iframe src="https://slides.com/tirtho/1-3-caracteristiques-des-appareils-mobiles/embed" width="576" height="420" title="🧬 1.3 - Caractéristiques des appareils mobiles" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="/slides/1-3-appareils-mobiles/" title="1.3 Caractéristiques des appareils mobiles" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+
+<a href="/slides/1-3-appareils-mobiles/" target="_blank">Ouvrir les slides en plein écran</a>
 
 ## 🎯 Objectif d'apprentissage
 À la fin de ce chapitre, vous serez capables de : 
@@ -9,18 +11,18 @@
 - Adapter vos interfaces aux **modes de saisie et aux contextes d'usages**
 
 ## 🖼️ 1.3.1 Panorama des appareils mobiles
-Les appareils mobiles regroupent l'ensemble des dispositifs **portables** intégrant un **écran**, une **connexion réseau** et une **capacité d'interaction tactile ou vocale**
+Les appareils mobiles regroupent l'ensemble des dispositifs **portables** intégrant un **écran**, une **connexion réseau** et une **capacité d'interaction tactile ou vocale**.
 
 ### 🔍 Typologie des appareils
 - **Smartphones** : appareils les plus courants, orientés vers la communication et la polyvalence.
 - **Tablettes** : écrans plus grands, utilisés pour la lecture, la vidéo, la bureautique et la création.
 - **Montres connectées (smartwatches)** : interactions limitées, orientées vers la santé et les notifications rapides.
 - **Objets connectés (IoT)** : assistants vocaux, capteurs de maison, écrans embarqués, etc.
-- **Appareils hybrides** : pliables ou à double écran(ex. Samsung Galaxy Fold, Microsoft Surface Duo).
+- **Appareils pliables** : un grand écran qui se plie en deux (ex. Samsung Galaxy Z Fold, Google Pixel Fold).
 
 ::: details **💡 Exemples concrets** {open}
 Une application de messagerie n'aura pas le même comportement :
-- Sur une **smartwatch**, elle affiche simplement les notifications. Sur certaines, l'utilisateur peur répondre par message prédéfini, par transcription textuelle via la voix ou par écriture manuscrite.
+- Sur une **smartwatch**, elle affiche simplement les notifications. Sur certaines, l'utilisateur peut répondre par message prédéfini, par transcription textuelle via la voix ou par écriture manuscrite.
 - Sur un **smartphone**, elle permet de rédiger et d'envoyer des messages.
 - Sur une **tablette**, elle affiche la conversation et la liste des contacts en même temps.
 :::
@@ -29,17 +31,17 @@ Une application de messagerie n'aura pas le même comportement :
 La multiplication des formats impose aux concepteurs d'applications de **penser adaptabilité**.
 L'interface doit rester claire et utilisable quel que soit l'appareil.
 C'est ce qu'on appelle le **design adaptatif** ou *responsive design*.
-> 🎯 Objectif : une application bien conçue doit "respirer" sur un grand écran et rester claires sur un petit.
+> 🎯 Objectif : une application bien conçue doit "respirer" sur un grand écran et rester claire sur un petit.
 
 ## 🖥️ 1.3.2 Affichage, tailles et résolutions
-L'un des défis majeurs du développement mobile résisde dans la **variété des écrans**.
+L'un des défis majeurs du développement mobile réside dans la **variété des écrans**.
 Deux téléphones peuvent avoir la même taille physique mais une **densité de pixels** très différente, ce qui modifie la netteté, la lisibilité et la perception visuelle.
 
 ### 📐 Les notions essentielles
-- **Taille d'écran (en pouces)**: distance diagonale de l'affichage (ex. 6.1" --> 15.5 cm).
-- **Résolution (en pixels)** : nombre de points lumineux affichés ( ex. 2532 x 1 170 pixels).
+- **Taille d'écran (en pouces)**: distance diagonale de l'affichage (ex. 6,3" = 16 cm).
+- **Résolution (en pixels)** : nombre de points lumineux affichés (ex. 2622 × 1206 pixels).
 - **Densité (ppi ou dpi)** : nombre de pixels par pouce, influençant la netteté. (ex. 460 ppi).
-- **Pixel ratio** : rapport entre pixels physique et pixels logiques utilisés par le système. (ex. iPhone Retina : 2x ou 3x).
+- **Pixel ratio** : rapport entre pixels physiques et pixels logiques utilisés par le système. (ex. iPhone Retina : 2x ou 3x).
 
 ::: tip **📘 Pourquoi c'est important ?**
 Une interface conçue pour un écran basse densité peut paraître **trop petite** ou **floue** sur un écran Retina ou AMOLED.
@@ -49,18 +51,19 @@ Les développeurs doivent donc concevoir leurs éléments graphiques de manière
 ### 📊 Exemple comparatif
 | Appareil   | Taille écran | Résolution | Densité | Système |
 | ---------- | ------------ | ---------- | ------- | ------- |
-| iPhone 13  | 6.1"         | 2532×1170  | 460 ppi | iOS     |
-| Galaxy S23 | 6.6"         | 2340×1080  | 393 ppi | Android |
-| iPad 10.9" | 10.9"        | 2360×1640  | 264 ppi | iPadOS  |
+| iPhone 17  | 6.3"         | 2622×1206  | 460 ppi | iOS     |
+| Galaxy S25 | 6.2"         | 2340×1080  | 416 ppi | Android |
+| iPad (A16) | 10.9"        | 2360×1640  | 264 ppi | iPadOS  |
 
 **💡 Observation :**
-Le texte et les boutons apparaîtront **plus petits sur un iPhone 13** que sur un Ipad, même avec une taille d'écran plus petite, à cause de la densité plus élevée.
+L'iPhone 17 a presque **deux fois plus de pixels par pouce** que l'iPad. Si on dessinait un bouton de 100 pixels physiques, il serait donc presque deux fois plus petit sur l'iPhone.
+C'est pour ça que les systèmes travaillent en **pixels logiques** (points sur iOS, *dp* sur Android) : un bouton de 44 points garde à peu près la même taille réelle sur tous les appareils, il est juste **plus net** sur un écran à haute densité.
 
 ### 🧠 Bonnes pratiques de conception
 - Utiliser des **valeurs relatives** (ex: `em`, `dp`, `sp`, `%`) plutôt que des pixels fixes.
 - Privilégiez les **icônes vectorielles** (SVG, Material Icons).
 - Tester vos interfaces sur **plusieurs densités d'écran**.
-- Préférez des textes lisibles : minimum **14-16px** sur mobile
+- Préférez des textes lisibles : minimum **16 px** (ou 16 sp) pour le texte courant sur mobile.
 - Vérifiez les **marges et espacements** : trop petits = erreurs de saisie.
 
 > 💬 Conseil : dans Android Studio ou Xcode, utilisez les simulateurs d'appareils pour vérifier la cohérence du rendu.
@@ -105,7 +108,7 @@ Les développeurs peuvent choisir de :
 L'une des grandes particularités des appareils mobiles réside dans la **diversité des modes d'interaction**. Contrairement à un ordinateur, le mobile offre des moyens variés de communiquer avec le système : **toucher**, **voix**, **gestes**, **stylet**, et parfois même **mouvements physiques**.
 
 ### ✋ Le tactile : la norme dominante
-L'écran tactile ets l'interface principale des appareils mobiles.
+L'écran tactile est l'interface principale des appareils mobiles.
 Il permet à l'utilisateur d'interagir directement avec les éléments visuels, sans périphérique intermédiaire.
 
 **Les gestes les plus courants :**
@@ -122,22 +125,22 @@ Dans une application de cartes, le "pinch" permet de zoomer tandis qu'un "swipe"
 :::
 
 ### 🎙️ La saisie vocale et les assistants
-Les interfaces vocales se développent grâce aux **assistants intelligents** comme Siri, Google Assistant ou Alexa.
+Les interfaces vocales se développent grâce aux **assistants intelligents** comme Siri, Gemini (qui remplace Google Assistant) ou Alexa.
 Elles permettent :
 - La **dictée vocale** (ex. écrire un message sans taper).
 - Les **commandes vocales** (ex. "ouvre YouTube", "mets un minuteur").
 - L'**analyse du langage naturel** pour interagir plus naturellement
 
 ::: details **💡 Exemples concrets :** {open}
-Dans google Maps, vous pouvez dire "itinéraire vers la maison" sans toucher l'écran.
+Dans Google Maps, vous pouvez dire "itinéraire vers la maison" sans toucher l'écran.
 :::
 ::: warning ⚠️ Limites
-la voix est utile pour la rapidité, mais moins adapté aux environnements bruyants ou aux interactions nécessitant de la précision.
+La voix est utile pour la rapidité, mais moins adaptée aux environnements bruyants ou aux interactions nécessitant de la précision.
 :::
 
 ### ✒️ Le stylet et les entrées manuscrites
-Certains appareils comme le **Samsung Galaxy Note** ou l'**iPad Pro**, intègrent un stylet.
-Le stylet permet
+Certains appareils comme le **Samsung Galaxy S Ultra** (S Pen) ou l'**iPad** (Apple Pencil) intègrent ou acceptent un stylet.
+Le stylet permet :
 - Une **saisie manuscrite** précise.
 - Le **dessin** et la **retouche photo**.
 - Une **interaction plus fine** (sélection d'un texte, surlignage, annotation).
@@ -147,14 +150,13 @@ Dans une application de prise de notes, le stylet peut transformer une écriture
 :::
 
 ### 🤳 Autres méthodes d'interaction
-- **Gestes aériens :** reconnaissance des mouvements sans contact (utilisé dans certains Samsung). ex : passer la main pour faire défiler.
 - **Capteurs de proximité :** activation automatique d'actions en fonction de la distance (ex. éteindre l'écran lorsqu'on approche le téléphone de l'oreille).
-- **Retour haptique :** vibrations subtile qui confirme une action. (ex. vibration lorsqu'on met le téléphone en mode silencieux via le bouton latéral).
+- **Retour haptique :** vibration subtile qui confirme une action. (ex. vibration lorsqu'on met le téléphone en mode silencieux via le bouton latéral).
 > 💬 Ces interactions rendent l'expérience plus naturelle, mais nécessitent une conception rigoureuse pour éviter les erreurs de manipulation.
 
 
 ## 🚨 1.3.5 Capteurs et contextes d'utilisation
-Les appareils mobiles sont de véritables **boîtes à capteurs*, capables de détecter le mouvement, la lumière, la localisation, et même les signes biométriques.
+Les appareils mobiles sont de véritables **boîtes à capteurs**, capables de détecter le mouvement, la lumière, la localisation, et même les données biométriques.
 Ces capteurs enrichissent les applications et permettent des **expériences contextuelles et personnalisées**.
 
 ### 📍 Capteurs courants
@@ -172,7 +174,7 @@ Ces capteurs enrichissent les applications et permettent des **expériences cont
 Certaines applications utilisent plusieurs capteurs pour offrir une expérience plus riche et plus fluide.
 
 ::: details **💡 Exemple concret :** {open}
-Si on prend l'exemple de **Pokemon Go**, l'application utilise le **GPS** pour **localiser** le joueur, l'**accéléromètre** pour détecter les **mouvements** et s'assurer que le joueur est **en train de marcher**, la **caméra** pour **afficher les Pokémon** en **réalité augmentée** et le **gyroscope** pour **ajuster l'affichage** en fonction de l'**orientation** du téléphone.
+Si on prend l'exemple de **Pokémon GO**, l'application utilise le **GPS** pour **localiser** le joueur, l'**accéléromètre** pour détecter les **mouvements** et s'assurer que le joueur est **en train de marcher**, la **caméra** pour **afficher les Pokémon** en **réalité augmentée** et le **gyroscope** pour **ajuster l'affichage** en fonction de l'**orientation** du téléphone.
 :::
 
 ## 🛑 1.3.6 Contraintes et contextes d'usage
@@ -193,7 +195,7 @@ Les concepteurs doivent anticiper les **situations réelles** dans lesquelles le
 
 ### 🤓 Facteurs humains
 - **Fatigue visuelle** : éviter les interfaces trop lumineuses et surchargées
-- **Taille et précision du doigt** : prévoir de grandes zones tactiles (minimum 48x48 pixels).
+- **Taille et précision du doigt** : prévoir de grandes zones tactiles (minimum **44 × 44 pt** sur iOS, **48 × 48 dp** sur Android).
 - **Interruptions fréquentes** : prévoir la sauvegarde automatique de l'état de l'application.
 > **🥇 Règle d'or** : une application mobile doit s'adapter à l'utilisateur, pas l'inverse.
 
@@ -203,8 +205,18 @@ Comparez deux modèles de smartphone récents (ex. iPhone 17 vs Samsung Galaxy S
 > ➡️ Quelles différences techniques (écran, densité, capteurs) influencent le design d'une même application ?
 
 ### 🎨 Exercice 2 - Orientation et mise en page
-Créer une maquette simple d'un écran d'application
-> ➡️ Comment les éléments se réorganisent-ils entre **portrait** et **paysage** ?
+*Individuellement ou par deux. 20 minutes. Sur papier ou avec un outil de maquette (Figma, Excalidraw...).*
+
+Choisissez un écran d'application : météo, lecteur de musique, liste de messages, fiche produit...
+Dessinez-le **deux fois** : en **portrait** puis en **paysage**.
+
+> ➡️ Quels éléments **restent à la même place**, lesquels **se déplacent**, lesquels **s'agrandissent** ou **disparaissent** ?
+>
+> ➡️ Que faites-vous de la barre de navigation et des boutons principaux en paysage ?
+>
+> ➡️ Faut-il vraiment proposer le paysage pour cet écran, ou vaut-il mieux le verrouiller en portrait ? Justifiez.
+>
+> ➡️ **Rendu :** les deux croquis annotés.
 
 [//]: # (### Exercice 3 - Interactions et capteurs)
 
@@ -222,6 +234,7 @@ https://uxdesign.cc/three-simple-rules-of-good-touch-design-4590e0dd1979
 :::
 
 
+- [Apple Human Interface Guidelines - Accessibility (tailles minimales)](https://developer.apple.com/design/human-interface-guidelines/accessibility)
 - [Google Developers - Responsive Layouts](https://developer.android.com/develop/ui/views/layout/responsive-adaptive-design-with-views?hl=fr)
 - [Apple Human Interface Guidelines - Device Adaptivity and Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
 - [W3C - Device and Sensors APIs](https://www.w3.org/TR/generic-sensor/)
