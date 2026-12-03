@@ -215,8 +215,11 @@ Analysez-la selon **trois principes** de la norme **EN ISO 9241-110**.
 *Par deux : un téléphone Android et un iPhone par binôme. 20 minutes.*
 
 Choisissez une application présente sur les deux téléphones et ouvrez **le même écran** côte à côte. Pas besoin de compte :
-- **les apps du système** : Réglages / Paramètres, Horloge, Calculatrice, Appareil photo, Météo ;
-- **des apps sans connexion** : Google Maps, MétéoSuisse, CFF Mobile (horaires), YouTube.
+- **les apps du système** : Réglages / Paramètres, Horloge, Calculatrice, Appareil photo, Météo, Contacts. C'est là que les règles d'Apple et de Google se voient le mieux.
+
+::: info Et les autres apps ?
+Beaucoup d'apps (CFF Mobile, Instagram, Spotify...) ont presque le même look sur iOS et Android : elles suivent leur propre charte graphique plutôt que celle du système. C'est un choix de design intéressant à mentionner, mais pour cet exercice, les apps du système montrent mieux les différences.
+:::
 
 Comparez-les sur ces points :
 
