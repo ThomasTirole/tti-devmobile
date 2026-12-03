@@ -402,7 +402,9 @@ Choisissez une app que vous utilisez souvent (Instagram, CFF...) et analysez-la 
 
 # Exercice 2 · Même app, iOS vs Android
 
-<p>Par deux : un Android et un iPhone · une app installée sur les deux · <b>20 minutes</b></p>
+<p>Par deux : un Android et un iPhone · <b>le même écran</b> côte à côte · <b>20 minutes</b></p>
+
+<p style="font-size:1rem;margin-top:-.4rem">Apps système (Réglages, Horloge, Calculatrice, Appareil photo) ou sans compte (Google Maps, MétéoSuisse, SBB Mobile, YouTube)</p>
 
 <div class="grid grid-cols-4 gap-4 mt-4" style="font-size:1rem">
 <div class="px-card blue"><b>Navigation</b><p>Onglets ? Retour ?</p></div>
@@ -419,4 +421,3 @@ Chaque différence vient-elle des **HIG** ou de **Material** ? Quelle version es
 
 <p class="mt-4" style="font-family:'Jersey 10';font-size:1.6rem">Rendu : le tableau rempli et 2-3 phrases de conclusion</p>
 
-<p style="font-size:.9rem">Bonus : sur un seul téléphone, Mail vs Gmail ou Plans vs Google Maps.</p>

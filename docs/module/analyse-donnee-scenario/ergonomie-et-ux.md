@@ -214,7 +214,11 @@ Analysez-la selon **trois principes** de la norme **EN ISO 9241-110**.
 ### ⚖️ Exercice 2 - Comparaison iOS / Android
 *Par deux : un téléphone Android et un iPhone par binôme. 20 minutes.*
 
-Choisissez une application installée sur les deux téléphones (WhatsApp, Instagram, SBB Mobile, Spotify, Gmail, Google Maps...) et comparez-la sur ces points :
+Choisissez une application présente sur les deux téléphones et ouvrez **le même écran** côte à côte. Pas besoin de compte :
+- **les apps du système** : Réglages / Paramètres, Horloge, Calculatrice, Appareil photo, Météo ;
+- **des apps sans connexion** : Google Maps, MétéoSuisse, SBB Mobile (horaires), YouTube.
+
+Comparez-les sur ces points :
 
 | À observer | Questions |
 | --- | --- |
