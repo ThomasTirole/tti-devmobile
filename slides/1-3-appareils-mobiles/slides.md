@@ -346,7 +346,7 @@ Quelles différences techniques (**écran**, **densité**, **capteurs**) influen
 <div class="grid grid-cols-2 gap-6 mt-4 items-center">
 <div class="px-card blue" style="text-align:center">
 <div style="width:190px;height:110px;border:4px solid var(--ink);margin:.3rem auto .7rem;background:#fff;display:flex;align-items:center;justify-content:center;font-family:'Jersey 10';font-size:4.5rem;line-height:1">?</div>
-Redessinez le <b>fil d'actualité</b> en paysage.
+Redessinez un écran principal en paysage : le <b>fil d'actualité</b> ou la <b>messagerie</b>.
 </div>
 <div class="px-card">
 

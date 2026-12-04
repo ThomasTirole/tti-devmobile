@@ -207,7 +207,7 @@ Comparez deux modèles de smartphone récents (ex. iPhone 17 vs Samsung Galaxy S
 ### 🎨 Exercice 2 - Et si Instagram était en paysage ?
 *Individuellement ou par deux. 20 minutes. Sur papier ou avec un outil de maquette (Figma, Excalidraw...).*
 
-L'application Instagram ne fonctionne qu'en **portrait**. Imaginez que vous deviez la concevoir en **paysage** : redessinez l'écran principal (le fil d'actualité) dans ce format.
+L'application Instagram ne fonctionne qu'en **portrait**. Imaginez que vous deviez la concevoir en **paysage** : redessinez un écran principal dans ce format, par exemple le **fil d'actualité** ou la **messagerie**.
 
 À vous de décider où placer chaque élément de l'interface (menus, boutons, contenus...). **Il n'y a pas une seule bonne réponse** : plusieurs dispositions sont valables, l'idée est de laisser parler votre imagination et de pouvoir justifier vos choix.
 
