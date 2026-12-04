@@ -44,7 +44,7 @@ layout: default
 <div class="px-card"><b>Tablette</b><p>Lecture, vidéo, bureautique, création</p></div>
 <div class="px-card"><b>Montre</b><p>Santé, notifications rapides</p></div>
 <div class="px-card"><b>Objets connectés</b><p>Assistants vocaux, maison, voiture</p></div>
-<div class="px-card yellow"><b>Pliable</b><p>Un grand écran qui se plie (Galaxy Z Fold)</p></div>
+<div class="px-card yellow"><b>Pliable</b><p>Un grand écran qui se plie (Galaxy Z Fold, iPhone Duo)</p></div>
 </div>
 
 ---

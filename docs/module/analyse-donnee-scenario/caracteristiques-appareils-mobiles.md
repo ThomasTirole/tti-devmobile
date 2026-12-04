@@ -18,7 +18,7 @@ Les appareils mobiles regroupent l'ensemble des dispositifs **portables** intég
 - **Tablettes** : écrans plus grands, utilisés pour la lecture, la vidéo, la bureautique et la création.
 - **Montres connectées (smartwatches)** : interactions limitées, orientées vers la santé et les notifications rapides.
 - **Objets connectés (IoT)** : assistants vocaux, capteurs de maison, écrans embarqués, etc.
-- **Appareils pliables** : un grand écran qui se plie en deux (ex. Samsung Galaxy Z Fold, Google Pixel Fold).
+- **Appareils pliables** : un grand écran qui se plie en deux (ex. Samsung Galaxy Z Fold, Google Pixel Fold, iPhone Duo, le premier iPhone pliable sorti en 2026).
 
 ::: details **💡 Exemples concrets** {open}
 Une application de messagerie n'aura pas le même comportement :
