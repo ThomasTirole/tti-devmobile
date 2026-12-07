@@ -51,6 +51,12 @@ Commencez par les wireframes de tous les écrans, reliez-les avec des flèches p
 
 Partagez le lien du fichier Figma avec le formateur.
 
+### Partir des composants Ionic
+
+Avant de dessiner un écran, regardez dans la [documentation des composants Ionic](https://ionicframework.com/docs/components) ce qui existe déjà : listes, cartes, onglets, boutons, champs, modales, barres d'outils… Chaque page de la documentation montre le rendu et le code.
+
+Ne réinventez pas la roue : vos maquettes doivent utiliser ces composants tels quels. Commencez simple, avec le style de base d'Ionic. Une fois l'app fonctionnelle, vous pourrez retravailler le thème et le CSS pour lui donner plus de personnalité.
+
 ### Charte graphique et thème Ionic
 
 Vos couleurs serviront directement dans l'app : Ionic définit le thème avec des variables `primary`, `secondary`, `success`, `danger`, etc. Le **[générateur de couleurs Ionic](https://ionicframework.com/docs/theming/color-generator)** vous donne le code à copier dans votre projet.
