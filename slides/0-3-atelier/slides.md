@@ -125,7 +125,7 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 | --- | --- | --- | --- |
 | J0 Idées | jeudi 03.12 | **Fixe** | 3 fiches idées, présentées à l'oral |
 | J1 Cadrage | mercredi 09.12 | Avec marge | Backlog, répartition, planning, plugins |
-| J2 Conception | mercredi 16.12 | Avec marge | Wireframes, charte, maquettes, données |
+| J2 Conception | mercredi 16.12 | Avec marge | Wireframes et maquettes Figma, charte, données |
 | Pitch | mercredi 23.12 | **Fixe** | 5 minutes par binôme |
 | J3 App de départ | mercredi 20.01 | Avec marge | App sur téléphone, connectée à Supabase |
 | Revues de sprint | mer. 03.02 et 24.02 | Avec marge | Démo sur téléphone |

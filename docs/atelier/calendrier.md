@@ -24,10 +24,10 @@ Les jalons tombent le **mercredi**, jour où le formateur est présent pour vali
 | --- | --- | --- |
 | 30.11 (dès mercredi 02.12) | Idées de projet → **J0 jeudi 03.12** | Ergonomie, UX, appareils (04.12) |
 | 07.12 | Cadrage → **J1 mercredi 09.12**, puis début de la conception | Types d'apps, capteurs (11.12) |
-| 14.12 | Conception → **J2 mercredi 16.12**, puis mise en place (repo, Kanban, projet Supabase) | Architecture, persistance, authentification (18.12) |
+| 14.12 | Conception → **J2 mercredi 16.12**, puis mise en place (repo, Kanban, projet Supabase) | Architecture, persistance hors ligne, authentification (18.12) |
 | 21.12 (lundi à mercredi) | Préparation du pitch → **Pitch mercredi 23.12** | |
 | 28.12 et 04.01 | *Vacances* | |
-| 11.01 | Supabase : tables, RLS, authentification, données de test | Supabase, TypeScript, environnement (15.01) |
+| 11.01 | Supabase : tables, RLS, authentification, données de test | Persistance cloud (Supabase), TypeScript, environnement (15.01) |
 | 18.01 | Mise en place guidée du projet Ionic → **J3 mercredi 20.01** | Hors ligne, synchronisation (22.01) |
 | 25.01 | Sprint 1 | Intro Ionic, composants UI (29.01) |
 | 01.02 | Sprint 1 → **revue mercredi 03.02**, puis sprint 2 | APIs Capacitor, navigation, tests (05.02) |
