@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Les quatre types d'applications : ce qui se trouve entre votre code et le système</title>
+  <rect width="1000" height="560" fill="#f4f1ea"/>
+
+  <!-- Titres des colonnes -->
+  <g font-size="22" font-weight="700" fill="#141414" text-anchor="middle">
+    <text x="130" y="42">Native</text>
+    <text x="375" y="42">Web / PWA</text>
+    <text x="625" y="42">Hybride</text>
+    <text x="870" y="42">Cross-plateforme</text>
+  </g>
+  <g font-size="14" fill="#444" text-anchor="middle">
+    <text x="130" y="64">2 codes, 2 langages</text>
+    <text x="375" y="64">1 code, sans store</text>
+    <text x="625" y="64">1 code web, dans les stores</text>
+    <text x="870" y="64">1 code, rendu natif</text>
+  </g>
+
+  <!-- Couche 1 : votre code -->
+  <g stroke="#141414" stroke-width="3">
+    <rect x="30" y="90" width="95" height="90" fill="#8fc8f7"/>
+    <rect x="135" y="90" width="95" height="90" fill="#8fc8f7"/>
+    <rect x="280" y="90" width="190" height="90" fill="#8fc8f7"/>
+    <rect x="530" y="90" width="190" height="90" fill="#8fc8f7"/>
+    <rect x="775" y="90" width="190" height="90" fill="#8fc8f7"/>
+  </g>
+  <g font-size="15" fill="#141414" text-anchor="middle">
+    <text x="77" y="128" font-weight="700">Swift</text><text x="77" y="150" font-size="13">pour iOS</text>
+    <text x="182" y="128" font-weight="700">Kotlin</text><text x="182" y="150" font-size="13">pour Android</text>
+    <text x="375" y="128" font-weight="700">HTML, CSS, JS</text><text x="375" y="150">votre code</text>
+    <text x="625" y="128" font-weight="700">HTML, CSS, JS</text><text x="625" y="150">Ionic, Vue...</text>
+    <text x="870" y="122" font-weight="700">Dart, JS/TS, Kotlin, C#</text><text x="870" y="144">Flutter, React Native,</text><text x="870" y="164">KMP, .NET MAUI</text>
+  </g>
+
+  <!-- Flèches -->
+  <g stroke="#141414" stroke-width="3" fill="#141414">
+    <line x1="77" y1="180" x2="77" y2="212"/><polygon points="69,208 85,208 77,220"/>
+    <line x1="182" y1="180" x2="182" y2="212"/><polygon points="174,208 190,208 182,220"/>
+    <line x1="375" y1="180" x2="375" y2="212"/><polygon points="367,208 383,208 375,220"/>
+    <line x1="625" y1="180" x2="625" y2="212"/><polygon points="617,208 633,208 625,220"/>
+    <line x1="870" y1="180" x2="870" y2="212"/><polygon points="862,208 878,208 870,220"/>
+  </g>
+
+  <!-- Couche 2 : ce qui affiche l'interface -->
+  <g stroke="#141414" stroke-width="3">
+    <rect x="30" y="222" width="200" height="110" fill="#ffffff"/>
+    <rect x="280" y="222" width="190" height="110" fill="#ffffff"/>
+    <rect x="530" y="222" width="190" height="110" fill="#f2b33d"/>
+    <rect x="775" y="222" width="190" height="110" fill="#ffffff"/>
+  </g>
+  <g font-size="15" fill="#141414" text-anchor="middle">
+    <text x="130" y="262" font-weight="700">Composants natifs</text><text x="130" y="284">de l'OS</text><text x="130" y="306">(UIKit, SwiftUI, Compose)</text>
+    <text x="375" y="262" font-weight="700">Navigateur</text><text x="375" y="284">Safari, Chrome...</text><text x="375" y="306">(onglet ou web app)</text>
+    <text x="625" y="256" font-weight="700">WebView</text><text x="625" y="278">navigateur intégré</text><text x="625" y="300">dans une coquille native</text><text x="625" y="320">(Capacitor)</text>
+    <text x="870" y="256" font-weight="700">Moteur du framework</text><text x="870" y="278">composants natifs</text><text x="870" y="300">ou dessin propre</text><text x="870" y="320">(pas de WebView)</text>
+  </g>
+
+  <!-- Flèches -->
+  <g stroke="#141414" stroke-width="3" fill="#141414">
+    <line x1="130" y1="332" x2="130" y2="364"/><polygon points="122,360 138,360 130,372"/>
+    <line x1="375" y1="332" x2="375" y2="364"/><polygon points="367,360 383,360 375,372"/>
+    <line x1="625" y1="332" x2="625" y2="364"/><polygon points="617,360 633,360 625,372"/>
+    <line x1="870" y1="332" x2="870" y2="364"/><polygon points="862,360 878,360 870,372"/>
+  </g>
+
+  <!-- Couche 3 : accès au téléphone -->
+  <g stroke="#141414" stroke-width="3">
+    <rect x="30" y="374" width="200" height="70" fill="#ffffff"/>
+    <rect x="280" y="374" width="190" height="70" fill="#ffffff" stroke-dasharray="8 6"/>
+    <rect x="530" y="374" width="190" height="70" fill="#ffffff"/>
+    <rect x="775" y="374" width="190" height="70" fill="#ffffff"/>
+  </g>
+  <g font-size="15" fill="#141414" text-anchor="middle">
+    <text x="130" y="404" font-weight="700">Accès direct</text><text x="130" y="426">à toutes les API</text>
+    <text x="375" y="404" font-weight="700">API web</text><text x="375" y="426">accès limité</text>
+    <text x="625" y="404" font-weight="700">Plugins</text><text x="625" y="426">pont vers le natif</text>
+    <text x="870" y="404" font-weight="700">Modules natifs</text><text x="870" y="426">du framework</text>
+  </g>
+
+  <!-- Socle : le système -->
+  <rect x="30" y="470" width="935" height="56" fill="#141414"/>
+  <text x="497" y="505" font-size="18" font-weight="700" fill="#f4f1ea" text-anchor="middle">iOS et Android : écran, capteurs, caméra, GPS, notifications, stockage</text>
+
+  <!-- Légende WebView -->
+  <rect x="30" y="536" width="16" height="16" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+  <text x="54" y="549" font-size="13" fill="#141414">La WebView est la différence entre hybride et cross-plateforme.</text>
+</svg>

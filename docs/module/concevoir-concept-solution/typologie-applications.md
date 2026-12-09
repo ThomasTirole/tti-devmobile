@@ -1,366 +1,368 @@
 # 🪪 2.1 Typologie des applications mobiles
 
-<iframe src="https://slides.com/tirtho/2-1-typologie-des-applications-mobiles/embed" width="576" height="420" title="🪪 2.1 Typologie des applications mobiles" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="/slides/2-1-typologie-applications/" title="2.1 Typologie des applications mobiles" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
 
-## 🎯 Objectif d’apprentissage
+<a href="/slides/2-1-typologie-applications/" target="_blank">Ouvrir les slides en plein écran</a>
+
+## 🎯 Objectif d'apprentissage
 À la fin de ce chapitre, vous serez capables de :
-- Comprendre pourquoi il existe plusieurs **types d’applications mobiles**.
-- Distinguer les approches **natives**, **web**, **hybrides** et **cross-plateformes**.
-- Identifier les **forces**, **limites** et **contextes d’usage** de chacune.
-- Expliquer comment le choix d’une technologie influence la **performance**, la **maintenance** et le **coût** d’un projet mobile.
+- Expliquer, pour chacun des quatre types d'applications (**native**, **web/PWA**, **hybride**, **cross-plateforme**), son **principe de fonctionnement**, une **force** et une **limite**.
+- Analyser les **besoins d'un client** en vue du choix d'un type d'application.
+- **Recommander** un type d'application pour ce client, en le justifiant par au moins **trois critères** et en nommant au moins **un compromis** accepté.
 
 ::: details INFO
-Selon le référentiel du module, il existe **quatre grands types d’applications** :
-1. **Natives** – développées spécifiquement pour Android ou iOS.
-2. **Web** – accessibles via un navigateur, sans installation.
-3. **Hybrides** – des applications web encapsulées dans un conteneur natif (WebView).
-4. **Cross-plateformes** – un seul code source compilé pour plusieurs systèmes (ex. Flutter, React Native).
-
-💡 Les approches hybrides ont servi de **transition historique** vers les solutions cross-plateformes modernes.  
-Aujourd’hui, des frameworks comme **Ionic** utilisent encore des bases web (héritées du modèle hybride), tout en intégrant des outils natifs grâce à **Capacitor**.
+Le module distingue **quatre grands types d'applications** :
+1. **Natives** : développées spécifiquement pour Android ou pour iOS, avec les outils de chaque plateforme.
+2. **Web et PWA** : des sites utilisés dans le navigateur, que l'on peut aussi installer sur l'écran d'accueil (PWA).
+3. **Hybrides** : une application web placée dans une coquille native et affichée par une **WebView** (ex. Ionic + Capacitor).
+4. **Cross-plateformes** : un seul code, dans un langage propre au framework, qui produit une vraie application pour chaque système, **sans WebView** (ex. Flutter, React Native).
 :::
-
 
 ## 🤔 2.1.1 Pourquoi plusieurs types d'applications ?
-L’univers mobile ne repose pas sur un seul système d’exploitation, mais sur plusieurs plateformes majeures : **iOS**, **Android**, et dans une moindre mesure, le **Web mobile**.  
-Chaque **environnement** possède ses propres **outils**, **langages**, **règles de sécurité** et **méthodes de publication**.
+Imaginez que votre chef vous dise demain : « On veut une app mobile pour nos clients, vous partez sur quoi ? »
 
-Face à cette diversité, les entreprises et les développeurs se posent une question essentielle :
+Avant de choisir, il faut se souvenir de ce qu'on a vu au chapitre 1.1 : le monde mobile repose sur **deux systèmes**, **iOS** et **Android**, qui ont chacun leurs **outils**, leurs **langages**, leurs **règles** et leur **store**. À cela s'ajoute le **web mobile**, accessible depuis n'importe quel navigateur.
 
-> _Comment développer une application qui atteigne tous les utilisateurs sans multiplier les coûts, les efforts et les délais ?_
+Les entreprises se posent donc toujours la même question :
 
-C’est cette recherche d’équilibre entre **performance**, **coût** et **accessibilité** qui a conduit à l’émergence de **plusieurs approches techniques**, chacune répondant à un besoin spécifique :
+> _Comment atteindre tous nos utilisateurs sans multiplier les coûts, les efforts et les délais ?_
 
-- Le **développement natif**, pour des performances et une intégration système optimales.
-- Le **développement web**, pour une compatibilité universelle et des mises à jour instantanées.
-- Les **applications hybrides**, qui encapsulent une application web dans un conteneur natif.
-- Les **solutions cross-plateformes**, qui permettent de compiler une même base de code pour plusieurs systèmes d’exploitation.
+Il n'y a pas de réponse unique. Chaque approche cherche un **équilibre différent** entre trois choses :
+- la **performance** et l'accès au téléphone (capteurs, notifications, fluidité) ;
+- le **coût** (une ou deux bases de code, une ou deux équipes) ;
+- l'**accessibilité** (store ou simple lien, installation ou non).
+
+C'est pour cela que quatre grandes approches existent :
+- le **développement natif**, pour des performances et une intégration au système maximales ;
+- le **développement web** et les **PWA**, pour une application accessible partout, sans store ;
+- les **applications hybrides**, qui placent une application web dans une coquille native ;
+- les **solutions cross-plateformes**, qui produisent de vraies applications natives à partir d'un seul code.
 
 ::: warning 💡 À retenir
-Il n’existe pas de “meilleure” approche universelle : le bon choix dépend toujours du **contexte du projet**, des **objectifs**, du **budget** et du **public cible**.
+Il n'existe pas de « meilleure » approche universelle : le bon choix dépend toujours du **besoin du client** et de son **contexte** (public, fonctionnalités, budget, équipe, maintenance).
 :::
+
+![Les quatre types d'applications : ce qui se trouve entre votre code et le système](/2.1/architectures.svg)
 
 ## 📱 2.1.2 Les applications natives
-Les **applications natives** sont développées spécifiquement pour un **système d’exploitation donné**.  
-Elles utilisent les **langages officiels** et les **outils fournis par les créateurs de la plateforme** :
+Les **applications natives** sont développées spécifiquement pour **un système d'exploitation**, avec les **langages** et les **outils officiels** de la plateforme :
 
-- Pour **Android**, le développement se fait en **Java** et **Kotlin**, à l’aide d’**Android Studio**.
-- Pour **iOS**, il se fait en **Swift** ou **Objective-C**, dans **Xcode**.
+- pour **Android** : **Kotlin** (ou Java), dans **Android Studio** ;
+- pour **iOS** : **Swift** (ou Objective-C), dans **Xcode**, sur un Mac.
 
-Les applications natives sont **compilées pour chaque système d’exploitation** et publiées sur les **stores officiels** (Google Play, App Store).  
-Elles interagissent directement avec les **API du système** et exploitent pleinement les **capacités matérielles** du téléphone : appareil photo, GPS, Bluetooth, gyroscope, notifications, biométrie, etc.
+Elles sont compilées pour chaque système et publiées sur les **stores officiels** (Google Play, App Store).
+Elles utilisent directement les **API du système** et ont accès à **tout le matériel** du téléphone : caméra, GPS, Bluetooth, capteurs, notifications, biométrie, widgets, montre connectée...
 
-Grâce à cette intégration complète, elles offrent une **performance maximale**, une **fluidité irréprochable** et une **expérience utilisateur parfaitement cohérente** avec le reste du système.
+**Force** : la meilleure **performance**, la meilleure **fluidité** et une intégration parfaite avec le système. Les nouveautés d'Apple et de Google sont disponibles **dès leur sortie**.
 
-::: details **💡 Exemples concrets** : {open}
-Des applications telles que **WhatsApp**, **TikTok** ou **Instagram** sont développées en natif.  
-Elles ont besoin d’un accès complet aux capteurs (caméra, micro, stockage) et doivent gérer des animations complexes avec une grande réactivité.
+**Limite** : pour être sur Android **et** sur iOS, il faut **deux bases de code** dans deux langages différents. Cela signifie souvent deux équipes, des tests séparés et des coûts plus élevés.
+
+::: details **💡 Exemples concrets** {open}
+- **WhatsApp** et **TikTok** sont développées en natif : elles ont besoin d'un accès complet à la caméra, au micro et au stockage, et doivent rester très fluides.
+- Les applications intégrées au téléphone (Réglages, Appareil photo, Messages) sont toutes natives.
 :::
 
-Cependant, cette qualité a un prix : développer une application native pour Android **et** iOS signifie maintenir **deux bases de code distinctes**, écrites dans des langages différents.  
-Cela implique deux équipes de développement, des tests séparés et des coûts plus élevés.
+> 💬 En résumé, le natif est le choix privilégié quand la **performance**, la **sécurité** et l'**intégration au système** comptent plus que le **budget** et le **délai**.
 
-> 💬 En résumé, le développement natif reste le choix privilégié lorsque la **performance**, la **stabilité** et la **qualité d’intégration** priment sur le **budget** et le **temps de développement**.
+## 🌐 2.1.3 Les applications web et les PWA
+### Les applications web mobiles
+Une **application web mobile** ne s'installe pas depuis un store : elle s'ouvre dans le **navigateur** (Safari, Chrome, Firefox...). Elle est développée avec les langages du web : **HTML**, **CSS** et **JavaScript**.
 
-## 🌐 2.1.3 Les applications web mobiles
-Les **applications web mobiles** ne s’installent pas depuis un store : elles s’exécutent directement dans le **navigateur** (Chrome, Safari, Firefox, Edge, etc.).  
-Elles sont développées avec les langages standards du web : **HTML**, **CSS** et **JavaScript**.
+**Force** : l'**universalité**. Un seul code fonctionne sur tous les appareils, sans installation, et chaque mise à jour est disponible **immédiatement** pour tout le monde.
 
-Leur principal atout réside dans leur **universalité** : un seul site peut être consulté depuis n’importe quel appareil, quelle que soit sa marque ou son système d’exploitation.  
-Il suffit d’une **connexion Internet** et d’un navigateur moderne.
+**Limite** : l'accès au téléphone reste **limité**. Le navigateur propose des API web (géolocalisation, caméra, partage...), mais pas tout ce que permet le natif (Bluetooth, widgets, NFC sur iPhone, etc.), et le support varie selon le navigateur.
 
-Les applications web offrent plusieurs avantages :
-- un **développement rapide**, avec des coûts réduits ;
-- des **mises à jour instantanées**, sans téléchargement ;
-- une **compatibilité multi-appareils** (ordinateur, tablette, smartphone).
-
-Mais elles présentent aussi certaines limites :
-- elles dépendent d’une **connexion stable** ;
-- leur **accès aux capteurs** (appareil photo, GPS, stockage local) reste **limité**, même si des APIs web modernes (*Web Bluetooth, WebUSB, WebRTC, Geolocation API*) élargissent peu à peu les possibilités ;
-- leur performance est généralement **inférieure** à celle des applications natives.
-
-::: details **💡 Exemples concrets** : {open}
-Des plateformes comme **Twitter Web**, **Wikipedia Mobile** ou certaines **applications bancaires consultables via navigateur** illustrent ce type d’approche.  
-Elles offrent une expérience fluide pour la consultation d’informations, mais moins adaptée aux interactions complexes ou aux jeux.
+::: details **💡 Exemples concrets** {open}
+**Wikipédia**, la version mobile de **X** ou la plupart des **e-banking consultables dans le navigateur** sont des applications web : parfaites pour consulter de l'information, moins adaptées aux jeux ou aux interactions complexes.
 :::
 
----
+### Focus : les Progressive Web Apps (PWA)
+Une **Progressive Web App (PWA)** est une application web qui va plus loin. Grâce à un **manifeste** (nom, icône, couleurs) et à un **service worker** (un script qui gère le cache), elle peut :
+- être **installée** sur l'écran d'accueil comme une application ;
+- s'ouvrir **en plein écran**, sans barre d'adresse ;
+- fonctionner **hors ligne** grâce au cache ;
+- envoyer des **notifications push**. Sur iPhone, c'est possible depuis iOS 16.4, mais **uniquement** si la PWA a été ajoutée à l'écran d'accueil.
 
-### 🚀 Focus : les Progressive Web Apps (PWA)
+Depuis **iOS 26**, tout site ajouté à l'écran d'accueil depuis Safari s'ouvre par défaut comme une web app, sans barre d'adresse. Sur Android, Chrome propose directement « Installer l'application » quand le site est une PWA.
 
-Pour dépasser les limites des applications web classiques, les **Progressive Web Apps (PWA)** combinent les avantages du web et ceux du mobile.  
-Elles utilisent les mêmes technologies (HTML, CSS, JavaScript), mais s’enrichissent de fonctionnalités natives grâce à des APIs modernes et à un cache local géré par le navigateur.
-
-Une PWA peut :
-- être **installée** sur l’écran d’accueil comme une application classique ;
-- fonctionner **hors ligne** grâce au cache local (*Service Worker*) ;
-- envoyer des **notifications push** ;
-- s’exécuter **en plein écran**, sans barre d’adresse.
-
-> 💬 Les PWA comblent le fossé entre le web et le mobile, tout en restant économiques à développer et faciles à maintenir.
-
-::: details **💡 Exemple concret** : {open}
-**Starbucks** propose une PWA permettant de consulter le menu, passer des commandes et accumuler des points de fidélité, même avec une connexion intermittente.  
-Cette version PWA pèse **99 % de moins** que l’application native, tout en offrant une expérience très similaire.
+::: details **💡 Exemple concret** {open}
+**Starbucks** propose une PWA pour consulter le menu, composer sa commande et la payer, même avec une connexion intermittente. Lors de son lancement, la PWA pesait **233 Ko**, contre **148 Mo** pour l'application iOS de l'époque : **99,84 % plus légère**.
 :::
 
 ::: tip 🕹️ Essayez par vous-même !
-1. Ouvrez le navigateur natif de votre smartphone.
-2. Allez sur le site de Starbucks : [https://www.starbucks.com](https://www.starbucks.com)
-3. Cliquez sur “Partager” puis “Ajouter à l’écran d’accueil”.
-4. Lancez l’application depuis votre écran d’accueil : vous venez d’installer une PWA !  
+1. Sur votre téléphone, ouvrez [app.starbucks.com](https://app.starbucks.com).
+2. **iPhone** (Safari) : touchez **Partager**, puis **Ajouter à l'écran d'accueil**. Laissez « Ouvrir en tant qu'app web » activé.
+3. **Android** (Chrome) : touchez le menu **⋮**, puis **Installer l'application** (ou **Ajouter à l'écran d'accueil**).
+4. Lancez l'application depuis votre écran d'accueil : vous venez d'installer une PWA, sans passer par un store.
 :::
+
+> 💬 Les PWA sont une bonne réponse quand le budget est limité et que l'application sert surtout à **consulter** et à **commander**, sans besoin poussé du matériel.
 
 ## 💻 2.1.4 Les applications hybrides
-Les **applications hybrides** cherchent à combiner les avantages des applications web et des applications natives.  
-Elles reposent sur une **base de code web** (HTML, CSS, JavaScript) mais sont **encapsulées** dans un conteneur natif qui leur permet d’être installées depuis un store (Google Play ou App Store).
+Une **application hybride** est une **application web** (HTML, CSS, JavaScript) placée dans une **coquille native**. Elle s'installe depuis les stores comme une application classique.
 
-Techniquement, une application hybride fonctionne comme une page web affichée à l’intérieur d’un “navigateur embarqué”, appelé **_WebView_**.  
-Ce composant fait office de passerelle entre le code web et le système d’exploitation.  
-Des **ponts natifs** (plugins) permettent d’accéder à certaines fonctionnalités du téléphone — par exemple la caméra, le GPS ou les notifications — sans avoir à écrire du code natif.
+Techniquement, l'interface est affichée par une **WebView** : un navigateur intégré à l'application, sans barre d'adresse. Pour accéder au téléphone, l'application passe par des **plugins** qui font le **pont** entre le JavaScript et le code natif (caméra, GPS, notifications, stockage...).
 
-::: tip 💬 Exemple avec **Ionic**
-Le framework **Ionic**, associé à **Capacitor**, illustre bien ce modèle.  
-Il permet de créer une seule application à base de technologies web, puis de la déployer sur **Android**, **iOS**, ou même sur le **web** via un navigateur.  
-Grâce à Capacitor, Ionic peut aujourd’hui accéder directement aux capteurs de l’appareil, tout en conservant la souplesse du développement web.
+::: tip 💬 Ionic + Capacitor : ce que vous utilisez dans ce module
+**Ionic** fournit les composants d'interface (boutons, listes, onglets) qui imitent le style iOS et Android. **Capacitor** est la coquille native : il crée les projets Android et iOS, contient la WebView et fournit les plugins (`@capacitor/camera`, `@capacitor/geolocation`...).
+Votre application Vue tourne donc dans une WebView, et chaque plugin vous donne accès à une fonction du téléphone. C'est exactement ce que vous ferez à l'atelier.
 :::
 
-### 👍 Avantages
-- **Gain de temps** : un seul code pour plusieurs plateformes.
-- **Réutilisation des compétences web** déjà acquises.
-- **Publication simplifiée** sur les stores, comme une application native.
+**Force** : on **réutilise les compétences web** et souvent du code existant. Un seul code produit une application Android, iOS et même web, publiée sur les stores.
 
-### ⚠️ Limites
-- **Performance parfois inférieure** : les animations ou les rendus 3D peuvent manquer de fluidité.
-- **Expérience utilisateur moins homogène** : certaines différences visuelles persistent selon les systèmes.
-- **Dépendance aux plugins** : pour accéder aux capteurs, il faut des extensions spécifiques (et souvent tierces).
+**Limite** : l'interface passe par une WebView. Les animations lourdes, la 3D ou les très longues listes peuvent manquer de fluidité, et chaque fonction du téléphone dépend de l'existence d'un **plugin** (officiel ou communautaire).
 
-> 💬 En résumé : l’approche hybride n’est pas dépréciée, elle a simplement évolué.  
-> C’est un bon compromis pour des projets légers ou à budget limité, mais elle montre ses limites dans des applications à forte intensité graphique ou à haut volume d’utilisateurs.
-
-::: details **💡 Exemple concret** : {open}
-Les premières versions d’**Instagram**, d’**Uber** et de **Twitter** étaient hybrides avant de migrer vers du natif pour gagner en performance.  
-Aujourd’hui encore, de nombreuses **applications métiers** ou **outils internes/éducatifs** utilisent l’approche hybride pour rester **efficaces**, **modernes** et **économiques**.
+::: details **💡 Exemples concrets** {open}
+- En 2012, l'application **Facebook** était hybride (HTML5 dans une coquille native). Elle était lente, et Mark Zuckerberg a déclaré que miser autant sur HTML5 plutôt que sur le natif avait été la plus grande erreur stratégique de l'entreprise. Facebook est passé au natif la même année.
+- Aujourd'hui, les WebView sont bien plus rapides. Ionic cite parmi ses clients des banques comme **Société Générale** ou **BNY Mellon**, et beaucoup d'**applications internes** d'entreprise, de **commerces** ou d'**écoles** sont hybrides : elles n'ont pas besoin d'animations complexes, mais doivent coûter peu et être vite disponibles.
 :::
 
-![hybrid-architecture.png](/2.1/hybrid-architecture.png)
+> 💬 En résumé : l'hybride est un très bon compromis quand l'équipe vient du web et que l'application ne demande pas de performances graphiques élevées.
 
 ## ⚛️ 2.1.5 Les applications cross-plateformes
-Les **applications cross-plateformes** (ou multiplateformes) représentes aujourd'hui une des approches les plus répandues du développement mobile.
-Elles visent à combiner la **performance des applications natives** avec la **productivité d'un code unique** partagé entre plusieurs systèmes d'exploitation.
-
-Le principe est simple : écrire une seule base de code, dans un langage ou un framework spécifique, puis **compiler** cette base pour générer de véritables applications **Android** et **iOS**.
-Contrairement aux applications hybrides, les solutions cross-plateformes modernes **ne reposent pas sur une WebView** : elles utilisent des moteurs de rendu capables d'afficher des **composants natifs** ou **quasi-natifs**.
-
-> 💬 En clair : une application cross-plateforme utilise un seul code source, mais son rendu et ses interactions sont résolument natifs, offrant ainsi une expérience fluide et performante à l'utilisateur.
-
-### Principaux frameworks cross-plateformes
-| Framework                | Langage principal       | Moteur / Principe                                        | Points forts                                            | Exemples d’applications    |
-| ------------------------ | ----------------------- | -------------------------------------------------------- | ------------------------------------------------------- | -------------------------- |
-| **Flutter**              | Dart                    | Moteur graphique **Skia** : rend lui-même les composants | Très performant, interface cohérente sur tous les OS    | Google Ads, BMW App        |
-| **React Native**         | JavaScript / TypeScript | Utilise les **composants natifs** via un pont JS ↔ Natif | Large communauté, proche du web, bonne performance      | Facebook, Discord, Shopify |
-| **.NET MAUI**            | C# / XAML               | Compilation native basée sur l’écosystème .NET           | Idéal pour les projets d’entreprise, compatible Windows | Microsoft Teams, Skype     |
-| **Kotlin Multiplatform** | Kotlin                  | Partage la logique métier, interface propre à chaque OS  | Flexible, interopérable avec le natif                   | Netflix, CashApp           |
-
-### 👍 Avantages
-- **Un seul code source** pour plusieurs plateformes.
-- **Performance proche du natif** grâce à la compilation et au rendu natif.
-- **Expérience utilisateur fluide et cohérente** quel que soit l'appareil.
-- **Maintenance simplifiée** : une seule base de code à mettre à jour.
-- **Communautés et documentation très actives**, notamment pour Flutter et React Native.
-
-### ⚠️ Limites
-- **Dépendance au framework** : si Flutter ou React Native évoluent, il faut suivre leurs mises à jour.
-- **Taille de l'application** parfois plus importante qu'en natif pur.
-- **Accès partiel à certaines API récentes**, parfois nécessitant du code natif complémentaire.
-- **Courbe d'apprentissage** : chaque framework introduit sa propre logique (Dart, C#, JSX, etc.).
-
-> 💬 En résumé : les frameworks cross-plateformes modernes consistuent aujourd'hui **le meilleur compromis entre performance, rapidité et coût**. 
-> Ils permettent de créer des applications **multisystèmes performantes**, tout en réduisant la duplication du travail et les coûts de maintenance.
-
-![hybrid-native.png](/2.1/hybrid-native.png)
-
-## 🧮 2.1.6 Comparatif global
-Pour mieux visualiser les différences entre les quatre grandes approches de développement mobile, le tableau ci-dessous résume leurs principales caractéristiques :
-
-| Type d’application   | Langages principaux      | Performance   | Accès matériel             | Publication            | Maintenance         | Coût estimé | Cas d’usage idéal                                                        |
-| -------------------- |--------------------------| ------------- | -------------------------- | ---------------------- | ------------------- | ----------- | ------------------------------------------------------------------------ |
-| **Native**           | Kotlin / Swift           | 🔥 Excellente | ✅ Complet                  | App Store / Play Store | Difficile (2 codes) | 💰💰💰      | Applications exigeant performance et stabilité (banque, réseaux sociaux) |
-| **Web**              | HTML / CSS / JS          | ⚠️ Moyenne    | ❌ Limitée                  | Navigateur             | Très facile         | 💰          | Sites vitrines, services accessibles sans installation                   |
-| **Hybride**          | HTML / JS + Plugins | ⚙️ Bonne      | ⚠️ Partielle (via plugins) | Store                  | Moyenne             | 💰💰        | Apps métiers, outils éducatifs, prototypes                               |
-| **Cross-plateforme** | Dart / JS / C#           | 💪 Très bonne | ✅ Large                    | Store                  | Facile              | 💰💰        | Startups, projets multisystèmes performants                              |
-
-### 🔬 Analyse et interprétation
-Chaque approche répond à un **équilibre différent** entre **coût**, **performance** et **portée d'accès**.
-
-- **Native** ➡️ meilleure performance, mais développement plus long et coûteux.
-- **Web** ➡️ universalité, rapide, mais accès limité au matériel.
-- **Hybride** ➡️ compromis pratique pour des projets légers ou internes.
-- **Cross-plateforme** ➡️ solution moderne pour projets ambitieux à budget modéré.
-
-> 💬 Le choix de la technologie dépend toujours du **contexte** : besoins métier, public cible, délais et ressources disponibles.
-
-## 🤔 2.1.7 Comment choisir la bonne approche ?
-Le choix du type d'application dépend de plusieurs critères essentiels :
-1. **Public cible**
-   - Si les utilisateurs sont uniquement sur un système (ex. iOS en entreprise), une app native suffit
-   - Si le public est mixte, une solution cross-plateforme est souvent plus rentable
-2. **Objectifs du projet**
-   - Priorité à la **performance** &rarr; optez pour du natif
-   - Priorité à la **rapidité de déploiement** &rarr; Web ou Hybride
-   - Priorité à la compatibilité multi-OS &rarr; Cross-plateforme
-3. **Budget et délais**
-   - Les projets natifs coûtent plus cher (deux bases de code).
-   - Les frameworks cross-plateformes et hybrides mutualisent les coûts.
-4. **Compétences disponibles**
-   - Équipe issue du **web** &rarr; Hybride ou PWA
-   - Équipe issue du **développement logiciel** &rarr; Natif ou Cross-plateforme.
-5. **Maintenance à long terme**
-   - Une seule base de code = mise à jour plus rapides et moins de risques d'incohérences.
-
-::: details **💡 Exemple concret** : {open}
-Une **application de covoiturage locale** à budget limité pourrait être développée en **Flutter** : un seul code source, un rendu natif fluide et une maintenance simplifiée.
+::: info 🤔 Hybride ou cross-plateforme : quelle différence ?
+Les deux permettent d'avoir **un seul code** pour Android et iOS. Alors, qu'est-ce qui les distingue ? Réfléchissez avant de lire la suite.
 :::
 
-![how-to-choose.png](/2.1/how-to-choose.png)
+Une **application cross-plateforme** (ou multiplateforme) est écrite **une seule fois**, dans le langage propre au framework, puis **compilée** en une vraie application pour chaque système.
+
+La différence avec l'hybride : **il n'y a pas de WebView**. L'interface est affichée :
+- soit avec les **composants natifs** du système (React Native, .NET MAUI) ;
+- soit par le **moteur graphique du framework**, qui dessine lui-même chaque pixel (Flutter).
+
+On obtient ainsi une application **plus fluide** qu'en hybride, presque comme en natif, avec un seul code.
+
+### Principaux frameworks cross-plateformes
+| Framework | Langage | Principe | Exemples d'applications |
+| --- | --- | --- | --- |
+| **Flutter** (Google) | Dart | Dessine sa propre interface avec son moteur **Impeller** | Google Pay, Nubank, Crédit Agricole (Pologne) |
+| **React Native** (Meta) | JavaScript / TypeScript | Utilise les **composants natifs** du système, pilotés en JavaScript | Shopify, Discord, Coinbase |
+| **Kotlin Multiplatform** (JetBrains) | Kotlin | Partage la **logique** (et l'interface avec Compose Multiplatform) | McDonald's, Duolingo, Netflix (apps de tournage) |
+| **.NET MAUI** (Microsoft) | C# | Compile vers des applications natives depuis l'écosystème .NET | Applications d'entreprise (ex. Demant, appareils auditifs) |
+
+**Force** : un seul code, des **performances proches du natif** et une interface fluide sur les deux systèmes.
+
+**Limite** : il faut apprendre un **langage** et un **framework** spécifiques (Dart, React, Kotlin, C#), on **dépend** de ce framework et de ses mises à jour, et les toutes dernières nouveautés d'Apple ou de Google demandent parfois d'écrire du code natif en plus.
+
+::: details **💡 Pourquoi si peu d'applications connues sont 100 % cross-plateformes ?**
+On a l'impression que les grandes applications sont presque toutes natives. Il y a plusieurs raisons :
+- **Elles existaient avant.** Instagram, Spotify ou WhatsApp sont nées vers 2010, avant React Native (2015) et Flutter (2017). Elles ont été codées en natif, et tout réécrire coûterait trop cher. Elles migrent donc écran par écran : Instagram utilise par exemple React Native pour une partie de ses écrans. Le résultat est un mélange.
+- **Elles ont les moyens du natif.** Le cross-plateforme sert surtout à économiser. Un géant qui a déjà deux grosses équipes iPhone et Android n'a pas ce problème, et il préfère la performance maximale et les nouveautés d'Apple et de Google dès leur sortie.
+- **Les applications 100 % cross-plateformes sont souvent petites** : l'app d'un club, d'un commerce, d'une start-up, une application interne d'entreprise. Ce sont exactement les cas où le budget compte, et donc des applications que personne ne connaît.
+- **Les entreprises le disent rarement.** Rien n'oblige à publier avec quoi une application est faite, donc beaucoup ne sont pas vérifiables.
+
+En résumé, le cross-plateforme est le choix logique pour une **nouvelle** application avec un **budget limité**, et c'est pour cela qu'on le voit surtout là où on ne regarde pas.
+:::
+
+> 💬 En résumé : le cross-plateforme est le meilleur compromis entre **performance** et **coût** pour une nouvelle application, à condition d'avoir (ou d'accepter de former) une équipe qui maîtrise le framework.
+
+## 🧮 2.1.6 Comparatif global
+| | **Native** | **Web / PWA** | **Hybride** | **Cross-plateforme** |
+| --- | --- | --- | --- | --- |
+| **Code** | 2 codes (Swift + Kotlin) | 1 code web | 1 code web | 1 code (Dart, JS/TS, Kotlin, C#) |
+| **Interface affichée par** | Composants natifs | Navigateur | WebView | Composants natifs ou moteur propre |
+| **Performance** | Excellente | Moyenne | Bonne | Très bonne |
+| **Accès au téléphone** | Complet | Limité (API web) | Large, via plugins | Large, via modules natifs |
+| **Distribution** | Stores | Lien, sans store | Stores (et web) | Stores |
+| **Maintenance** | Lourde (2 codes) | Très simple | Simple | Simple |
+| **Coût** | Élevé | Faible | Moyen | Moyen |
+| **Cas d'usage typique** | Banque, réseau social, jeu | Information, commande simple | App métier, équipe web | Nouvelle app grand public à budget maîtrisé |
+
+### 🔬 Analyse et interprétation
+- **Native** : la meilleure qualité, mais le développement le plus long et le plus cher.
+- **Web / PWA** : la plus accessible et la moins chère, mais l'accès au matériel est limité.
+- **Hybride** : un compromis pratique pour une équipe web et une application sans graphisme lourd.
+- **Cross-plateforme** : une solution moderne pour une application performante à budget modéré.
+
+> 💬 Le tableau donne des tendances, pas des règles : c'est le **contexte du client** qui décide.
+
+## 🧭 2.1.7 Comment choisir la bonne approche ?
+Pour recommander un type d'application, on analyse le besoin du client avec **cinq critères**. Ce sont les critères que vous utiliserez dans l'exercice 3.
+
+1. **Public cible et distribution**
+   - Qui va utiliser l'application, sur quels téléphones (iOS, Android, les deux) ?
+   - Doit-elle être sur les **stores**, ou un **lien** suffit-il ? Est-ce une application **publique** ou **interne** ?
+2. **Fonctionnalités et accès au téléphone**
+   - Quels capteurs et fonctions sont indispensables (caméra, GPS, biométrie, notifications, hors ligne, Bluetooth) ?
+   - Faut-il des **performances** élevées (animations, 3D, temps réel) ?
+3. **Budget et délais**
+   - Combien le client peut-il investir, et pour quand l'application doit-elle être prête ?
+   - Deux codes natifs coûtent plus cher qu'un code partagé.
+4. **Compétences de l'équipe**
+   - Équipe issue du **web** : PWA ou hybride.
+   - Équipe **iOS et Android** existante : natif, ou cross-plateforme si elle accepte un nouveau framework.
+5. **Maintenance à long terme**
+   - Qui va maintenir l'application, pendant combien de temps, et à quel rythme de mises à jour ?
+   - Une seule base de code limite les écarts entre Android et iOS.
+
+::: warning 💡 Un choix = des compromis
+Aucune solution ne coche toutes les cases. Recommander un type d'application, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, une présence sans store... Un bon argumentaire nomme toujours ses compromis.
+:::
+
+::: details **💡 Exemple concret** {open}
+Une **application de covoiturage locale** à budget limité pourrait être développée en **Flutter** : un seul code pour Android et iOS, un rendu fluide et une maintenance simple.
+Compromis accepté : l'équipe doit apprendre Dart, et l'application dépend des mises à jour de Flutter.
+:::
 
 ## 🧩 2.1.8 Activités pédagogiques
 ### 🧠 Exercice 1 - Identifier les types d'applications
-Choisissez trois applications connues (par exemple : **Duolingo**, **YouTube**, **Instagram**).
-> ➡️ Déterminez leur type : native, web, hybride ou cross-plateforme.
-> 
-> ➡️ Justifiez votre choix en observant leur comportement : installation, fluidité, accès hors-ligne, compatibilité multi-appareils, etc.
+Pour chacune de ces applications, retrouvez son type (native, web/PWA, hybride ou cross-plateforme) grâce au chapitre ou à une recherche : **Starbucks (app.starbucks.com)**, **Shopify**, **Nubank**, **WhatsApp**.
+> ➡️ Pour chacune, notez votre source.
+>
+> ➡️ Pourquoi est-il si difficile de deviner le type d'une application **seulement en l'utilisant** ?
 
 ### ⚖️ Exercice 2 - Comparatif de solutions
-Vous devrez créer une application pour un **festival de musique** : agenda, billetterie et carte interactive.
-> ➡️ Comparez les avantages et inconvénients d'une app **native**, **web**, et **cross-plateforme**.
-> 
+Vous devez créer une application pour un **festival de musique** : programme, billetterie et carte interactive du site.
+> ➡️ Comparez les avantages et inconvénients d'une application **native**, **web/PWA** et **cross-plateforme** pour ce festival.
+>
 > ➡️ Recommandez la solution la plus pertinente selon les objectifs et le budget, en justifiant votre choix.
 
-### Exercice 3 - Études de cas clients
-Vous êtes en charge d'étudier l'un de ces trois cas clients. Pour chacun, déterminez la meilleure approche technique (native, web, hybride, cross-plateforme) en justifiant votre choix. Répondez aussi aux questions à la fin du cas.
+### 🏢 Exercice 3 - Études de cas clients
+*Par groupes de 3. 20 minutes d'analyse, puis 3 minutes de présentation par groupe.*
+
+Chaque groupe reçoit **un cas client**. Votre mission : analyser le besoin du client et lui **recommander un type d'application** (native, web/PWA, hybride ou cross-plateforme).
+
+Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parfois **contradictoires**, et plusieurs choix peuvent se défendre. Ce qui compte, c'est la **qualité de votre argumentation** : des **faits tirés du cas**, pas des opinions.
+
+<a href="/2.1/fiche-groupe-cas-clients.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir la fiche de groupe</a>
+<a href="/2.1/fiche-groupe-cas-clients.pdf" download="Fiche-groupe-cas-clients.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche de groupe</a>
+
+**Ce que votre fiche de groupe doit contenir** (c'est aussi le plan de votre présentation) :
+1. **Le contexte** : qui est le client et que veut-il, en 2 ou 3 phrases.
+2. **Les critères décisionnels** : au moins **3 besoins ou contraintes** déterminants, chacun relié à un **passage précis du cas**.
+3. **Les informations importantes** : ce qui pourrait faire changer le choix (une contrainte cachée, une demande contradictoire...).
+4. **Votre recommandation** : le type d'application (et un framework si vous en proposez un).
+5. **Votre justification** : au moins **3 critères** parmi les cinq du 2.1.7.
+6. **Le compromis accepté** : au moins **un** point que votre solution fait moins bien, et pourquoi vous l'acceptez.
 
 ::: details **🧩 Étude de cas 1 – HelvBank Mobile**
-Une grande banque suisse veut moderniser son application mobile « HelvBank Mobile ».
-Les fonctionnalités prévues sont :
+<a href="/2.1/cas-1-helvbank.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-1-helvbank.pdf" download="Cas-1-HelvBank.pdf">Télécharger</a>
 
-* Consultation des comptes, virements, paiements de factures (QR-facture, eBill, etc.).
-* Connexion via **biométrie** (Face ID, Touch ID, reconnaissance d’empreinte Android).
-* Gestion des cartes (blocage/déblocage, modification des limites).
-* Notifications **push** en temps réel pour chaque transaction importante.
-* Intégration avec d’autres services de l’écosystème de l’OS :
+**Le client**
+HelvBank est une banque suisse de taille moyenne : **1,2 million de clients**, dont **800 000** utilisent déjà l'application mobile actuelle. Les clients se répartissent presque à parts égales entre **iPhone (52 %)** et **Android (48 %)**.
 
-    * Raccourcis Siri / Google Assistant.
-    * Intégration avec le portefeuille natif (Apple Wallet / Google Wallet).
-* Exigences très strictes de **sécurité**, de **fiabilité** et de **performance**.
+**La situation actuelle**
+L'application actuelle a **10 ans**. Il en existe deux versions natives, développées par deux équipes séparées : **6 développeurs iOS** (Swift) et **5 développeurs Android** (Kotlin). Les deux versions ont pris des chemins différents : les nouveautés arrivent sur iPhone, puis sur Android **trois mois plus tard**, et les deux applications n'ont plus tout à fait le même aspect. La banque emploie aussi **20 développeurs web** pour son e-banking.
 
-Contexte et contraintes :
+**Ce que veut la banque**
+- Consultation des comptes, virements, paiement des **QR-factures** et des **eBill**.
+- Connexion par **biométrie** (Face ID, empreinte digitale).
+- Gestion des cartes : blocage, déblocage, limites.
+- **Notifications push** pour chaque transaction importante.
+- Ajout des cartes au **portefeuille du téléphone** (Apple Wallet, Google Wallet) et raccourcis vocaux (Siri, Google Assistant).
+- Sortie de la nouvelle application dans **18 mois**, sur les deux systèmes **le même jour**.
 
-* Les client·e·s ciblés sont répartis à parts égales entre **Android** et **iOS**.
-* L’application doit être disponible sur les **stores** et inspirer une **grande confiance**.
-* Le moindre bug d’affichage ou ralentissement risque d’être perçu comme un problème de sécurité.
-* Le budget est **confortable**, mais les équipes de développement doivent respecter des normes très strictes (audit de code, certification, etc.).
+**Contexte et contraintes**
+- Budget : **4 millions de francs** sur 2 ans.
+- Chaque composant externe (framework, bibliothèque) doit passer un **audit de sécurité** interne, qui prend environ **2 mois**.
+- Le moindre ralentissement ou bug d'affichage est perçu par les clients comme un problème de sécurité.
 
-> **🔎 Questions :**
+**Ce qu'on a entendu en réunion**
+- *La directrice générale* : « Je ne veux plus que nos clients Android attendent trois mois. Une fonction sort le même jour pour tout le monde. »
+- *Le responsable de la sécurité* : « Moins on dépend de code externe, mieux je dors. »
+- *Le chef de l'équipe iOS* : « Mes développeurs sont des experts Swift. Si on change de technologie, certains partiront. »
+- *Le directeur financier* : « Payer deux équipes pour développer deux fois la même chose, je ne le comprends plus. »
+
+> **🔎 Questions**
 >
-> * Quel type d’application privilégieriez-vous (native, web/PWA, hybride, cross-plateforme) ?
-> * Quels sont les **arguments principaux** qui motivent ce choix ?
-> * Quels compromis acceptez-vous (coût, temps de développement, complexité) ?
-
+> * Quel type d'application recommandez-vous (native, web/PWA, hybride, cross-plateforme), et avec quel framework éventuel ?
+> * Quels sont les **arguments principaux** de votre choix ? Reliez chacun à un passage du cas.
+> * Que faites-vous des **deux équipes natives** actuelles ?
+> * Quels **compromis** acceptez-vous (coût, délai, dépendance, ressenti des équipes) ?
 :::
 
 ::: details **🧩 Étude de cas 2 – AgendaCulturel**
-Une association culturelle romande regroupe plusieurs théâtres, cinémas indépendants et salles de concert.
-Elle souhaite une solution numérique pour :
+<a href="/2.1/cas-2-agendaculturel.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-2-agendaculturel.pdf" download="Cas-2-AgendaCulturel.pdf">Télécharger</a>
 
-* Afficher le **programme** des événements (par date, lieu, type de spectacle).
-* Permettre la **réservation** ou redirection vers les systèmes de billetterie existants.
-* Envoyer des **informations pratiques** (horaires, accès en transports publics, contacts).
-* Mettre en avant des **articles éditoriaux** (interviews, critiques, recommandations).
+**Le client**
+AgendaCulturel est une **association romande** qui regroupe une trentaine de théâtres, de cinémas indépendants et de salles de concert. Elle publie le programme de toutes ces salles sur un site web, qui reçoit **40 000 visites par mois**, dont **70 % depuis un téléphone**. L'association envoie aussi une **newsletter** à 12 000 abonnés.
 
-Contexte et contraintes :
+**Ce que veut l'association**
+- Afficher le **programme** des événements, filtrable par date, lieu et type de spectacle.
+- Montrer les **événements proches** de l'utilisateur, grâce à sa **position**.
+- Rediriger vers la **billetterie** de chaque salle (l'association ne vend pas de billets elle-même).
+- Enregistrer des **favoris** et recevoir une **notification** quand un spectacle favori n'a plus que quelques places ou est annulé.
+- Consulter le programme **sans connexion**, par exemple dans le train ou dans une salle sans réseau.
+- Publier des **articles** (interviews, critiques, recommandations).
 
-* Le budget est **très limité** : l’association vit principalement de subventions et de bénévolat.
-* Le public est **large** et varié : jeunes, familles, personnes âgées, parfois peu à l’aise avec la technologie.
-* L’objectif principal est la **visibilité** : que les gens trouvent facilement l’information ou via une newsletter.
-* L’association ne dispose que d’une petite de personnes ayant fait du développement web (HTML/CSS/JS) et un peu de **compétences natives**.
-* L'application doit pouvoir être :
+**Contexte et contraintes**
+- Budget : **15 000 francs** pour le développement, puis **3 000 francs par an** pour la maintenance. L'association vit de **subventions** et de **bénévolat**.
+- Équipe : **un webmaster à 40 %**, qui maîtrise HTML, CSS et JavaScript et gère le site actuel. Personne ne connaît Swift, Kotlin ou un autre framework mobile.
+- Public : très **large**, des étudiants aux retraités, dont une partie est peu à l'aise avec la technologie et n'installe jamais d'application.
+- L'application doit être prête pour la **prochaine saison**, dans **6 mois**.
 
-    * Elle est facilement accessible sur smartphone.
-    * On peut l'_installer_ sur l’écran d’accueil.
-* L'application nécessite l'accès au capteur de géolocalisation pour montrer des événements proches de l'utilisateur.
+**Ce qu'on a entendu en réunion**
+- *Le président* : « Les grandes salles ont toutes leur application sur l'App Store. Si on n'y est pas, on n'existe pas. »
+- *La responsable de la communication* : « La moitié de notre public ne sait pas ce qu'est un store. Ils cliquent sur le lien de la newsletter, c'est tout. »
+- *Le webmaster* : « Je veux bien apprendre, mais je n'ai que deux jours par semaine. »
+- *La trésorière* : « Un compte développeur Apple, c'est 99 dollars par an ? Il faut aussi compter ça. »
 
-> 🔎 Questions pour les étudiant·e·s
+> 🔎 Questions
 >
-> * Quelle approche technique vous semble la plus adaptée (native, web/PWA, hybride, cross-plateforme) ?
-> * Quels sont les **arguments principaux** qui motivent ce choix ?
-> * Quels compromis êtes-vous prêt·e à accepter ?
-
+> * Quelle approche technique recommandez-vous (native, web/PWA, hybride, cross-plateforme) ?
+> * Quels sont les **arguments principaux** de votre choix ? Reliez chacun à un passage du cas.
+> * Comment votre solution gère-t-elle les **notifications** sur iPhone et sur Android ?
+> * Quels **compromis** acceptez-vous ? Que répondez-vous au **président** ?
 :::
 
 ::: details **🧩 Étude de cas 3 – TechServ Mobile**
-Une entreprise de maintenance industrielle emploie une soixantaine de techniciens qui interviennent sur des machines dans des usines partout en Suisse.
+<a href="/2.1/cas-3-techserv.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-3-techserv.pdf" download="Cas-3-TechServ.pdf">Télécharger</a>
 
-Aujourd’hui, les techniciens utilisent :
+**Le client**
+TechServ est une entreprise de **maintenance industrielle**. Ses **60 techniciens** interviennent sur des machines dans des usines partout en Suisse.
 
-* Un **intranet web** sur ordinateur au bureau pour :
+**La situation actuelle**
+Au bureau, les techniciens utilisent un **intranet web** (développé en **Vue.js** avec une **API REST**) pour consulter leurs interventions et encoder leurs rapports. Sur le terrain, ils remplissent des **feuilles papier**, qu'ils ressaisissent au retour. Environ **10 % des rapports** contiennent des erreurs de recopie.
 
-    * Consulter la liste des interventions.
-    * Encoder leurs rapports (pannes, pièces changées, temps passé).
-* Des **feuilles papier** sur le terrain, qu’ils ressaisissent ensuite à leur retour.
+**Ce que veut l'entreprise**
+- Voir la **liste des interventions du jour**, issue du système existant.
+- Consulter la **fiche d'une machine** : historique et documentation (PDF parfois lourds).
+- **Scanner le QR code** collé sur chaque machine pour l'identifier.
+- Prendre **5 à 10 photos** par intervention (pièce cassée, installation finale).
+- Encoder le **rapport** sur place et faire **signer le client** sur l'écran.
+- **Travailler sans réseau** : beaucoup d'interventions ont lieu dans des sous-sols ou des halles sans connexion. Tout doit se synchroniser au retour du réseau.
 
-L’entreprise souhaite créer une application mobile « TechServ Mobile » pour les techniciens afin de :
+**Contexte et contraintes**
+- Les techniciens ont des **téléphones Android Samsung** fournis et gérés par l'entreprise. Les **8 cadres** utilisent leur **iPhone** pour consulter les rapports.
+- L'application est **strictement interne** : elle ne doit pas apparaître sur les stores publics.
+- L'entreprise a une **équipe de 4 développeurs web** (Vue.js), formés aux frameworks modernes (par un certain M. Tirole, aux modules 293 et 294), qui maintient l'intranet.
+- Budget : **120 000 francs**, pour une mise en service dans **6 mois**.
 
-* Voir la **liste des interventions du jour** (issue du système existant).
-* Consulter les **détails d’une machine** (historique, documentation PDF).
-* Scanner un **QR code** ou un **code-barres** sur la machine pour l’identifier.
-* Ajouter des **photos** (pièce cassée, installation finale).
-* Encoder le **rapport d’intervention** directement sur place.
-* Synchroniser les données quand une connexion est disponible (certaines usines ont un réseau très mauvais, voire inexistant).
+**Ce qu'on a entendu en réunion**
+- *Le directeur* : « On a déjà une équipe et une API qui marchent. Je ne veux pas payer une formation à une nouvelle technologie. »
+- *Un technicien* : « La dernière fois qu'on nous a donné un site web pour le terrain, il plantait dans les sous-sols et on perdait tout. »
+- *Le chef des développeurs* : « Pourquoi pas une simple PWA ? On l'aurait en trois mois. »
+- *Le responsable informatique* : « Les iPhone des cadres, on s'en occupe aussi, mais ce n'est pas la priorité. »
 
-Contexte et contraintes :
-
-* La majorité des techniciens sont équipés de **smartphones Android fournis par l’entreprise**, quelques cadres utilisent des iPhones.
-* L’application est **strictement interne** : pas de besoin d’être visible sur le store public.
-* L’entreprise dispose déjà d’une **équipe de développeurs** (magnifiquement formés par M. Tirole au module 293 et 294 et aux frameworks modernes) qui maintient l’intranet actuel.
-* La direction insiste pour :
-
-    * **Réutiliser au maximum** l’existant (API, logique métier, composants UI).
-    * Limiter les coûts de formation à de nouvelles techno.
-* Les besoins en performance sont importants pour certaines parties (scan de code, prise de photo), mais l’application n’a pas vocation à gérer des animations complexes ou des millions d’utilisateurs.
-
-> 🔎 Questions pour les étudiant·e·s
-> 
-> * Quelle approche technique vous semble la plus adaptée (native, web/PWA, hybride, cross-plateforme) ?
-> * Quels sont les **arguments principaux** qui motivent ce choix ?
-> * Quels compromis êtes-vous prêt·e à accepter ?
-> * Comment gérer le **mode hors-ligne** dans votre solution ?
+> 🔎 Questions
+>
+> * Quelle approche technique recommandez-vous (native, web/PWA, hybride, cross-plateforme) ?
+> * Quels sont les **arguments principaux** de votre choix ? Reliez chacun à un passage du cas.
+> * Comment gérez-vous le **mode hors ligne** (rapports, photos, signatures) ?
+> * Comment distribuez-vous l'application **sans store public** ?
+> * Quels **compromis** acceptez-vous ? Que répondez-vous au **chef des développeurs** ?
 :::
 
-::: tip **💬 Info**
-Vous serez amenés à débattre en petits groupes, puis présenter votre justification à l'oral en fin d'exercice.
+::: tip **💬 Présentation**
+Chaque groupe présente son cas en **3 minutes** : contexte, critères décisionnels, recommandation, justification et compromis. L'enseignant pose ensuite une question au groupe sur sa décision.
 :::
 
 ## 🔗 2.1.9 Références et ressources
-
-- [Google Developers – Android Studio](https://developer.android.com/studio)
-
-- [Apple Developer – Xcode & Swift](https://developer.apple.com/xcode/)
-
+- [Android Developers – Android Studio](https://developer.android.com/studio)
+- [Apple Developer – Xcode et Swift](https://developer.apple.com/xcode/)
 - [Ionic Framework (v8)](https://ionicframework.com/docs)
-
-- [Capacitor (v7)](https://capacitorjs.com/docs)
-
-- [Flutter (Google)](https://flutter.dev)
-
-- [React Native (Meta)](https://reactnative.dev)
-
-- [.NET MAUI (Microsoft)](https://learn.microsoft.com/en-us/dotnet/maui/)
-
-- [Mozilla MDN – Progressive Web Apps](https://developer.mozilla.org/docs/Web/Progressive_web_apps)
+- [Capacitor (v8)](https://capacitorjs.com/docs)
+- [Flutter (Google)](https://flutter.dev) et [le moteur Impeller](https://docs.flutter.dev/perf/impeller)
+- [React Native (Meta)](https://reactnative.dev) et [sa vitrine d'applications](https://reactnative.dev/showcase)
+- [Kotlin Multiplatform (JetBrains)](https://kotlinlang.org/docs/multiplatform/case-studies.html)
+- [.NET MAUI (Microsoft)](https://learn.microsoft.com/dotnet/maui/)
+- [MDN – Progressive Web Apps](https://developer.mozilla.org/docs/Web/Progressive_web_apps)
+- [WebKit – Web Push pour les web apps sur iOS (16.4)](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/)
+- [WebKit – Nouveautés de Safari 26 : tout site peut devenir une web app](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/)
+- [Starbucks PWA – étude de cas (Nearform, ex-Formidable)](https://commerce.nearform.com/work/starbucks-progressive-web-app)
+- [TechCrunch (2012) – Zuckerberg et le pari HTML5 de Facebook](https://techcrunch.com/2012/09/11/mark-zuckerberg-our-biggest-mistake-with-mobile-was-betting-too-much-on-html5/)
 
 ## 📔 TL;DR
 ::: details Récapitulatif du chapitre {open}
-Ce chapitre compare les applications natives, web, hybrides et cross‑platform, avec leurs avantages, limites et cas d’usage. Il introduit les PWA et les principaux frameworks modernes. Il propose une grille de choix selon le public, la performance, le budget et la maintenance.
+Il existe quatre types d'applications mobiles. Les **natives** (Swift, Kotlin) offrent la meilleure performance mais demandent deux codes. Les **applications web et PWA** fonctionnent partout et s'installent sans store, avec un accès limité au téléphone. Les **hybrides** (Ionic + Capacitor) placent une application web dans une **WebView** et accèdent au téléphone par des plugins. Les **cross-plateformes** (Flutter, React Native, KMP, .NET MAUI) produisent une vraie application native à partir d'un seul code, **sans WebView**. Le choix se fait selon cinq critères : public et distribution, fonctionnalités, budget et délais, compétences, maintenance. Il n'y a pas de meilleure approche, seulement une approche adaptée au client, avec ses compromis.
 :::
-
