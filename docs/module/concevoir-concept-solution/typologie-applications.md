@@ -90,11 +90,14 @@ Depuis **iOS 26**, tout site ajouté à l'écran d'accueil depuis Safari s'ouvre
 :::
 
 ::: tip 🕹️ Essayez par vous-même !
-1. Sur votre téléphone, ouvrez [app.starbucks.com](https://app.starbucks.com).
-2. **iPhone** (Safari) : touchez **Partager**, puis **Ajouter à l'écran d'accueil**. Laissez « Ouvrir en tant qu'app web » activé.
-3. **Android** (Chrome) : touchez le menu **⋮**, puis **Installer l'application** (ou **Ajouter à l'écran d'accueil**).
-4. Lancez l'application depuis votre écran d'accueil : vous venez d'installer une PWA, sans passer par un store.
+Installez la PWA de Starbucks sur votre téléphone, sans passer par un store :
+- **iPhone (Safari)** : ouvrez [starbucks.com](https://www.starbucks.com), touchez **···** à côté de la barre d'adresse, puis **Partager** et **Ajouter à l'écran d'accueil**. Laissez **Ouvrir comme web app** activé et touchez **Ajouter**.
+- **Android (Chrome)** : ouvrez [starbucks.com](https://www.starbucks.com), touchez **⋮** en haut à droite, puis **Installer et créer un raccourci** et **Installer**.
+
+Lancez ensuite l'application depuis votre écran d'accueil : vous venez d'installer une PWA.
 :::
+
+![Installer une PWA en 5 étapes, sur iPhone et sur Android](/2.1/installer-pwa.svg)
 
 > 💬 Les PWA sont une bonne réponse quand le budget est limité et que l'application sert surtout à **consulter** et à **commander**, sans besoin poussé du matériel.
 
@@ -206,7 +209,7 @@ Compromis accepté : l'équipe doit apprendre Dart, et l'application dépend des
 
 ## 🧩 2.1.8 Activités pédagogiques
 ### 🧠 Exercice 1 - Identifier les types d'applications
-Pour chacune de ces applications, retrouvez son type (native, web/PWA, hybride ou cross-plateforme) grâce au chapitre ou à une recherche : **Starbucks (app.starbucks.com)**, **Shopify**, **Nubank**, **WhatsApp**.
+Pour chacune de ces applications, retrouvez son type (native, web/PWA, hybride ou cross-plateforme) grâce au chapitre ou à une recherche : **Starbucks (starbucks.com)**, **Shopify**, **Nubank**, **WhatsApp**.
 > ➡️ Pour chacune, notez votre source.
 >
 > ➡️ Pourquoi est-il si difficile de deviner le type d'une application **seulement en l'utilisant** ?

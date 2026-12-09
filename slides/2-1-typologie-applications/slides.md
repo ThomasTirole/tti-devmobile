@@ -120,25 +120,15 @@ Toutes les idées sont bonnes à prendre. **Et pourquoi ce choix ?**
 <div class="px-card yellow"><b>Notifications</b><p>Sur iPhone depuis iOS 16.4, seulement si la PWA est sur l'écran d'accueil.</p></div>
 </div>
 
-<p class="mt-6">Depuis <b>iOS 26</b>, tout site ajouté à l'écran d'accueil s'ouvre comme une web app.</p>
+<p class="mt-6">Depuis <b>iOS 26</b>, tout site ajouté à l'écran d'accueil s'ouvre comme une web app. La PWA de Starbucks pesait <b>233 Ko</b> à son lancement, contre <b>148 Mo</b> pour l'app iOS.</p>
 
 ---
 
 <div class="chap">2.1.3 · Applications web · À vous</div>
 
-# Installez la PWA de Starbucks
+# Installez la PWA de Starbucks : starbucks.com
 
-<div class="grid grid-cols-2 gap-8 mt-4 items-start">
-<div>
-<div class="px-card blue"><b>iPhone (Safari)</b><p>Partager, puis <b>Ajouter à l'écran d'accueil</b>.</p></div>
-<div class="px-card mt-4"><b>Android (Chrome)</b><p>Menu ⋮, puis <b>Installer l'application</b>.</p></div>
-</div>
-<div class="px-card yellow" style="text-align:center">
-<p style="font-family:'Jersey 10';font-size:2.2rem;margin:.2rem 0">app.starbucks.com</p>
-<p>Au lancement : <b>233 Ko</b>, contre <b>148 Mo</b> pour l'app iOS.</p>
-<p class="big-num" style="font-size:3.6rem !important;margin:.4rem 0 0">-99,84 %</p>
-</div>
-</div>
+<img src="/installer-pwa.svg" alt="Installer une PWA en 5 étapes" style="width:64%;margin:-.8rem auto 0;display:block;border:4px solid var(--ink)" />
 
 ---
 

@@ -43,11 +43,11 @@
 .chap {
   display: inline-block;
   font-family: 'Jersey 10', monospace;
-  font-size: 1.05rem;
+  font-size: 1.5rem;
   background: var(--ink);
   color: var(--screen);
-  padding: .15rem .6rem;
-  margin-bottom: .8rem;
+  padding: .2rem .75rem;
+  margin-bottom: .55rem;
 }
 
 /* carte "pixel" : contour noir épais + ombre décalée en escalier */
@@ -80,6 +80,8 @@
 .slidev-layout th { font-family: 'Jersey 10', monospace; background: var(--ink); color: var(--screen); text-align: left; }
 .slidev-layout th, .slidev-layout td { border: 2px solid var(--ink); padding: .4rem .7rem; }
 .slidev-layout tr:nth-child(even) td { background: #fff; }
+/* première colonne = libellés des lignes (critères) : anthracite, moins fort que l'en-tête */
+.slidev-layout td:first-child { background: #3a3a3a !important; color: #f4f1ea; font-family: 'Jersey 10', monospace; font-size: 1.15rem; }
 
 /* frise */
 .timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; margin-top: 1.4rem; }
