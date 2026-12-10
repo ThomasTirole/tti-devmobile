@@ -264,7 +264,7 @@ Vous devez créer une application pour un **festival de musique** : programme, b
 ### 🏢 Exercice 3 - Études de cas clients
 *Par groupes de 3. 20 minutes d'analyse, puis 3 minutes de présentation par groupe.*
 
-Chaque groupe reçoit **un cas client** : un vrai document de client (procès-verbal, e-mail, brief), avec des informations utiles, d'autres qui ne le sont pas, et parfois une contrainte cachée. À vous de faire le tri.
+Chaque groupe reçoit **un cas client** : un vrai document de client (procès-verbal, e-mail), avec des informations utiles, d'autres qui ne le sont pas, et parfois une contrainte cachée. À vous de faire le tri.
 
 Votre mission : analyser le besoin du client et lui **recommander un type d'application** (native, web/PWA, hybride ou cross-plateforme).
 
@@ -295,7 +295,7 @@ Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parf
 <a href="/2.1/cas-2-techserv.pdf" download="Cas-2-TechServ.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger</a>
 
 #### 🧩 Cas 3 – TrailJura
-*Le document : un brief de projet, puis un message transféré.*
+*Le document : un e-mail du cofondateur, avec un message transféré.*
 
 <a href="/2.1/cas-3-trailjura.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir le cas 3</a>
 <a href="/2.1/cas-3-trailjura.pdf" download="Cas-3-TrailJura.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger</a>

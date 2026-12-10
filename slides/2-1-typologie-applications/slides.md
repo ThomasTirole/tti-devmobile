@@ -347,7 +347,7 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 <div class="grid grid-cols-3 gap-6 mt-6">
 <div class="px-card blue"><b>Cas 1 · Val-Combe</b><p>Une commune et son procès-verbal du conseil communal.</p></div>
 <div class="px-card"><b>Cas 2 · TechServ</b><p>Un e-mail du responsable des opérations.</p></div>
-<div class="px-card yellow"><b>Cas 3 · TrailJura</b><p>Un brief de projet, puis un message transféré.</p></div>
+<div class="px-card yellow"><b>Cas 3 · TrailJura</b><p>Un e-mail du cofondateur, avec un message transféré.</p></div>
 </div>
 
 <p class="mt-6">De vrais documents de clients : à vous de <b>trier</b> l'utile du reste. Argumentez avec des <b>faits tirés du document</b>.</p>
