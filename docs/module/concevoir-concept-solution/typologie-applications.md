@@ -268,6 +268,10 @@ Chaque groupe reçoit **un cas client** : un vrai document de client (procès-ve
 
 Votre mission : analyser le besoin du client et lui **recommander un type d'application** (native, web/PWA, hybride ou cross-plateforme).
 
+::: warning **✍️ Sans IA**
+Essayez de faire cet exercice sans IA : c'est typiquement le genre de question que vous aurez à l'examen, et l'examen se fait sur papier.
+:::
+
 Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parfois **contradictoires**, et plusieurs choix peuvent se défendre. Ce qui compte, c'est la **qualité de votre argumentation** : des **faits tirés du cas**, pas des opinions.
 
 <a href="/2.1/fiche-groupe-cas-clients.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir la fiche de groupe</a>

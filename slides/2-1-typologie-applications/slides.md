@@ -352,7 +352,7 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 
 <p class="mt-6">De vrais documents de clients : à vous de <b>trier</b> l'utile du reste. Argumentez avec des <b>faits tirés du document</b>.</p>
 
-<p>Cas et fiche de groupe (PDF ou Word) : <b>support en ligne, chapitre 2.1.8</b>.</p>
+<p>Cas sur le support (2.1.8), fiche de groupe sur papier. <b>Sans IA</b> : c'est le genre de question de l'examen, sur papier.</p>
 
 ---
 
