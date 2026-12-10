@@ -1,62 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 690" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 640" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
 <title>Choisir une approche</title>
-<rect width="1060" height="690" fill="#f4f1ea"/>
-<text x="40" y="48" font-size="28" font-weight="700" fill="#141414" text-anchor="start">Choisir une approche : une piste de départ</text>
-<text x="40" y="76" font-size="16" fill="#444" text-anchor="start">Trois questions pour dégrossir. Les 5 critères du 2.1.7 tranchent ensuite.</text>
-<rect x="40" y="110" width="360" height="84" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
-<text x="220.0" y="146" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">Un simple lien suffit-il ?</text>
-<text x="220.0" y="170" font-size="14" fill="#141414" text-anchor="middle">pas de store, peu d'accès au téléphone</text>
-<line x1="220" y1="194" x2="220" y2="292" stroke="#141414" stroke-width="3"/>
-<polygon points="213,290 227,290 220,300" fill="#141414"/>
-<rect x="196" y="233" width="48" height="24" fill="#141414"/>
-<text x="220" y="250" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
-<rect x="110" y="302" width="220" height="72" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
-<rect x="116" y="308" width="220" height="72" fill="none" stroke="#141414" stroke-width="0"/>
-<text x="220.0" y="334" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Web / PWA</text>
-<text x="220.0" y="358" font-size="13.5" fill="#141414" text-anchor="middle">un site installable</text>
-<line x1="408" y1="152" x2="462" y2="152" stroke="#141414" stroke-width="3"/>
-<polygon points="460,145 460,159 470,152" fill="#141414"/>
-<rect x="411" y="115" width="48" height="24" fill="#141414"/>
-<text x="435" y="132" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
-<rect x="470" y="110" width="380" height="84" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
-<text x="660.0" y="146" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">L'équipe vient du web ?</text>
-<text x="660.0" y="170" font-size="14" fill="#141414" text-anchor="middle">et l'app n'a pas de graphisme lourd</text>
-<line x1="660" y1="194" x2="660" y2="292" stroke="#141414" stroke-width="3"/>
-<polygon points="653,290 667,290 660,300" fill="#141414"/>
-<rect x="636" y="233" width="48" height="24" fill="#141414"/>
-<text x="660" y="250" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
-<rect x="550" y="302" width="220" height="72" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
-<rect x="556" y="308" width="220" height="72" fill="none" stroke="#141414" stroke-width="0"/>
-<text x="660.0" y="334" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Hybride</text>
-<text x="660.0" y="358" font-size="13.5" fill="#141414" text-anchor="middle">Ionic + Capacitor</text>
-<line x1="858" y1="152" x2="892" y2="152" stroke="#141414" stroke-width="3"/>
-<polygon points="890,145 890,159 900,152" fill="#141414"/>
-<line x1="900" y1="152" x2="900" y2="462" stroke="#141414" stroke-width="3"/>
-<line x1="900" y1="462" x2="870" y2="462" stroke="#141414" stroke-width="3"/>
-<polygon points="878,455 878,469 866,462" fill="#141414"/>
-<rect x="906" y="283" width="48" height="24" fill="#141414"/>
-<text x="930" y="300" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
-<rect x="440" y="420" width="420" height="84" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
-<text x="650.0" y="456" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">Deux équipes et la performance max ?</text>
-<text x="650.0" y="480" font-size="14" fill="#141414" text-anchor="middle">budget pour Swift et Kotlin, nouveautés dès leur sortie</text>
-<line x1="560" y1="504" x2="560" y2="572" stroke="#141414" stroke-width="3"/>
-<polygon points="553,570 567,570 560,580" fill="#141414"/>
-<rect x="536" y="529" width="48" height="24" fill="#141414"/>
-<text x="560" y="546" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
-<rect x="450" y="582" width="220" height="72" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
-<rect x="456" y="588" width="220" height="72" fill="none" stroke="#141414" stroke-width="0"/>
-<text x="560.0" y="614" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Natif</text>
-<text x="560.0" y="638" font-size="13.5" fill="#141414" text-anchor="middle">Swift + Kotlin</text>
-<line x1="760" y1="504" x2="760" y2="572" stroke="#141414" stroke-width="3"/>
-<polygon points="753,570 767,570 760,582" fill="#141414"/>
-<rect x="766" y="529" width="48" height="24" fill="#141414"/>
-<text x="790" y="546" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
-<rect x="690" y="582" width="300" height="72" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
-<rect x="696" y="588" width="300" height="72" fill="none" stroke="#141414" stroke-width="0"/>
-<text x="840.0" y="614" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Cross-plateforme</text>
-<text x="840.0" y="638" font-size="13.5" fill="#141414" text-anchor="middle">Flutter, React Native, KMP, .NET MAUI</text>
-<text x="40" y="520" font-size="15" font-weight="700" fill="#141414" text-anchor="start">Aucune réponse n'est définitive :</text>
-<text x="40" y="544" font-size="15" fill="#141414" text-anchor="start">on recommande un type, on le justifie</text>
-<text x="40" y="566" font-size="15" fill="#141414" text-anchor="start">par des critères et on nomme</text>
-<text x="40" y="588" font-size="15" fill="#141414" text-anchor="start">le compromis accepté.</text>
+<rect width="1060" height="640" fill="#f4f1ea"/>
+<text x="40" y="46" font-size="28" font-weight="700" fill="#141414" text-anchor="start">Choisir une approche pour son app mobile</text>
+<text x="40" y="74" font-size="16" fill="#444" text-anchor="start">Une question à la fois. Le chemin donne une piste de départ ; les 5 critères tranchent ensuite.</text>
+<rect x="40" y="100" width="270" height="96" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="175.0" y="143.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">L'app doit-elle coûter</text>
+<text x="175.0" y="163.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">le moins cher possible ?</text>
+<rect x="395" y="100" width="270" height="96" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="530.0" y="133.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">Accepte-t-on des performances</text>
+<text x="530.0" y="153.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">un peu limitées</text>
+<text x="530.0" y="173.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">pour sortir plus vite ?</text>
+<rect x="750" y="100" width="270" height="96" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="885.0" y="133.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">Êtes-vous prêts à payer</text>
+<text x="885.0" y="153.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">deux équipes,</text>
+<text x="885.0" y="173.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">une par système ?</text>
+<polyline points="310,148 395,148" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="384,141 384,155 395,148" fill="#141414"/>
+<rect x="328" y="123" width="48" height="24" fill="#141414"/>
+<text x="352" y="140" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
+<polyline points="665,148 750,148" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="739,141 739,155 750,148" fill="#141414"/>
+<rect x="683" y="123" width="48" height="24" fill="#141414"/>
+<text x="707" y="140" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
+<rect x="40" y="290" width="270" height="96" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="175.0" y="323.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">Le matériel du téléphone</text>
+<text x="175.0" y="343.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">est-il indispensable ?</text>
+<text x="175.0" y="363.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">(caméra, GPS, notifications)</text>
+<rect x="395" y="290" width="270" height="110" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="530.0" y="330.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">Les utilisateurs arrivent-ils</text>
+<text x="530.0" y="350.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">par un lien ou une recherche,</text>
+<text x="530.0" y="370.0" font-size="15.5" font-weight="700" fill="#141414" text-anchor="middle">sans vouloir installer d'app ?</text>
+<text x="530" y="390" font-size="12.5" fill="#333" text-anchor="middle">ex. une boutique en ligne</text>
+<polyline points="175,196 175,290" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="168,279 182,279 175,290" fill="#141414"/>
+<rect x="151" y="231" width="48" height="24" fill="#141414"/>
+<text x="175" y="248" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
+<polyline points="530,196 530,290" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="523,279 537,279 530,290" fill="#141414"/>
+<rect x="506" y="231" width="48" height="24" fill="#141414"/>
+<text x="530" y="248" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
+<rect x="46" y="526" width="200" height="70" fill="#141414"/>
+<rect x="40" y="520" width="200" height="70" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
+<text x="140.0" y="551" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Web / PWA</text>
+<text x="140.0" y="574" font-size="13.5" fill="#141414" text-anchor="middle">un site installable</text>
+<rect x="291" y="526" width="200" height="70" fill="#141414"/>
+<rect x="285" y="520" width="200" height="70" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
+<text x="385.0" y="551" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Hybride</text>
+<text x="385.0" y="574" font-size="13.5" fill="#141414" text-anchor="middle">Ionic + Capacitor</text>
+<rect x="536" y="526" width="230" height="70" fill="#141414"/>
+<rect x="530" y="520" width="230" height="70" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
+<text x="645.0" y="551" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Cross-plateforme</text>
+<text x="645.0" y="574" font-size="13.5" fill="#141414" text-anchor="middle">Flutter, React Native, KMP</text>
+<rect x="811" y="526" width="200" height="70" fill="#141414"/>
+<rect x="805" y="520" width="200" height="70" fill="#f2b33d" stroke="#141414" stroke-width="4"/>
+<text x="905.0" y="551" font-size="19" font-weight="700" fill="#141414" text-anchor="middle">Natif</text>
+<text x="905.0" y="574" font-size="13.5" fill="#141414" text-anchor="middle">Swift + Kotlin</text>
+<polyline points="100,386 100,520" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="93,509 107,509 100,520" fill="#141414"/>
+<rect x="76" y="439" width="48" height="24" fill="#141414"/>
+<text x="100" y="456" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
+<polyline points="295,386 295,520" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="288,509 302,509 295,520" fill="#141414"/>
+<rect x="271" y="413" width="48" height="24" fill="#141414"/>
+<text x="295" y="430" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
+<polyline points="450,400 450,492 180,492 180,520" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="173,509 187,509 180,520" fill="#141414"/>
+<rect x="426" y="423" width="48" height="24" fill="#141414"/>
+<text x="450" y="440" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
+<rect x="287" y="484" width="16" height="16" fill="#f4f1ea"/>
+<line x1="287" y1="492" x2="303" y2="492" stroke="#141414" stroke-width="3"/>
+<polyline points="620,400 620,470 420,470 420,520" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="413,509 427,509 420,520" fill="#141414"/>
+<rect x="596" y="423" width="48" height="24" fill="#141414"/>
+<text x="620" y="440" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
+<polyline points="820,196 820,250 700,250 700,520" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="693,509 707,509 700,520" fill="#141414"/>
+<rect x="736" y="225" width="48" height="24" fill="#141414"/>
+<text x="760" y="242" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Non</text>
+<polyline points="950,196 950,520" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="943,509 957,509 950,520" fill="#141414"/>
+<rect x="926" y="231" width="48" height="24" fill="#141414"/>
+<text x="950" y="248" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Oui</text>
 </svg>

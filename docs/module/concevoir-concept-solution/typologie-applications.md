@@ -226,7 +226,7 @@ Pour recommander un type d'application, on analyse le besoin du client avec **ci
    - Qui va maintenir l'application, pendant combien de temps, et à quel rythme de mises à jour ?
    - Tendance : une seule base de code = des mises à jour plus rapides et moins d'écarts entre Android et iOS.
 
-![Choisir une approche : trois questions pour une piste de départ](/2.1/choisir-approche.svg)
+![Choisir une approche : une question à la fois pour une piste de départ](/2.1/choisir-approche.svg)
 
 ::: warning 💡 Un choix = des compromis
 Aucune solution ne coche toutes les cases. Recommander un type d'application, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, une présence sans store... Un bon argumentaire nomme toujours ses compromis, et **qui les paie** :

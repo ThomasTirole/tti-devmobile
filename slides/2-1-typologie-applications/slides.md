@@ -305,7 +305,7 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 
 <div class="chap">2.1.7 · Comment choisir · Une piste de départ</div>
 
-# Trois questions pour dégrossir
+# Une question à la fois
 
 <img src="/choisir-approche.svg" alt="Choisir une approche" style="width:64%;margin:-.6rem auto 0;display:block;border:4px solid var(--ink)" />
 
