@@ -280,7 +280,8 @@ Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parf
 3. **Les informations importantes** : ce qui pourrait faire changer le choix (une contrainte cachée, une demande contradictoire...).
 4. **Votre recommandation** : le type d'application (et un framework si vous en proposez un).
 5. **Votre justification** : au moins **3 critères** parmi les cinq du 2.1.7.
-6. **Le compromis accepté** : au moins **un** point que votre solution fait moins bien, **qui le paie** (le client, les utilisateurs ou l'équipe) et pourquoi vous l'acceptez.
+6. **Ce que vous écartez** : au moins **un** type d'application écarté, pourquoi, et le passage du document qui le montre.
+7. **Le compromis accepté** : au moins **un** point que votre solution fait moins bien, **qui le paie** (le client, les utilisateurs ou l'équipe) et pourquoi vous l'acceptez.
 
 #### 🧩 Cas 1 – Commune de Val-Combe
 *Le document : un extrait du procès-verbal du conseil communal.*
@@ -301,7 +302,7 @@ Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parf
 <a href="/2.1/cas-3-trailjura.pdf" download="Cas-3-TrailJura.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger</a>
 
 ::: tip **💬 Présentation**
-Chaque groupe présente son cas en **3 minutes** : contexte, critères décisionnels, recommandation, justification et compromis. L'enseignant pose ensuite une question au groupe sur sa décision.
+Chaque groupe présente son cas en **3 minutes** : contexte, critères décisionnels, recommandation, justification, ce que vous écartez et compromis. L'enseignant pose ensuite une question au groupe sur sa décision.
 :::
 
 ## 🔗 2.1.9 Références et ressources

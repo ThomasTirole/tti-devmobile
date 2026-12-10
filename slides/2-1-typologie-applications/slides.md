@@ -360,12 +360,13 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 
 # Votre fiche de groupe, votre présentation
 
-<div class="steps">
+<div class="steps" style="grid-template-columns:repeat(3,1fr)">
 <div class="px-card"><span class="n">1</span><p><b>Contexte</b><br>Le client et son besoin, en 2-3 phrases.</p></div>
 <div class="px-card blue"><span class="n">2</span><p><b>Critères</b><br>Au moins 3, chacun relié à un passage du cas.</p></div>
 <div class="px-card"><span class="n">3</span><p><b>Infos clés</b><br>Ce qui pourrait changer le choix.</p></div>
 <div class="px-card blue"><span class="n">4</span><p><b>Choix</b><br>Le type d'app, et pourquoi (3 critères).</p></div>
-<div class="px-card yellow"><span class="n">5</span><p><b>Compromis</b><br>Au moins un, qui le paie, et pourquoi vous l'acceptez.</p></div>
+<div class="px-card"><span class="n">5</span><p><b>Écarté</b><br>Au moins un type, et pourquoi.</p></div>
+<div class="px-card yellow"><span class="n">6</span><p><b>Compromis</b><br>Au moins un, qui le paie, et pourquoi vous l'acceptez.</p></div>
 </div>
 
 <p class="mt-8">Ensuite, une question de l'enseignant sur votre décision.</p>
