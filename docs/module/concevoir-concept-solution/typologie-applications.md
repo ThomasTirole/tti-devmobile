@@ -269,7 +269,8 @@ Chaque groupe reçoit **un cas client**. Votre mission : analyser le besoin du c
 Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parfois **contradictoires**, et plusieurs choix peuvent se défendre. Ce qui compte, c'est la **qualité de votre argumentation** : des **faits tirés du cas**, pas des opinions.
 
 <a href="/2.1/fiche-groupe-cas-clients.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir la fiche de groupe</a>
-<a href="/2.1/fiche-groupe-cas-clients.pdf" download="Fiche-groupe-cas-clients.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche de groupe</a>
+<a href="/2.1/fiche-groupe-cas-clients.pdf" download="Fiche-groupe-cas-clients.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche (PDF)</a>
+<a href="/2.1/fiche-groupe-cas-clients.docx" download="Fiche-groupe-cas-clients.docx" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche à remplir (Word)</a>
 
 **Ce que votre fiche de groupe doit contenir** (c'est aussi le plan de votre présentation) :
 1. **Le contexte** : qui est le client et que veut-il, en 2 ou 3 phrases.
