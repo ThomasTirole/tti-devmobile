@@ -101,6 +101,10 @@ Lancez ensuite l'application depuis votre écran d'accueil : vous venez d'instal
 
 > 💬 Les PWA sont une bonne réponse quand le budget est limité et que l'application sert surtout à **consulter** et à **commander**, sans besoin poussé du matériel.
 
+::: tip 🛠️ Créer votre propre PWA
+Si créer une PWA vous intéresse, la section Trucs et astuces explique ce qu'il faut ajouter à un site (manifeste, service worker) et comment le faire dans un projet Vue : [Transformer un site en PWA](../../tips-and-tricks/creer-une-pwa.md).
+:::
+
 ## 💻 2.1.4 Les applications hybrides
 Une **application hybride** est une **application web** (HTML, CSS, JavaScript) placée dans une **coquille native**. Elle s'installe depuis les stores comme une application classique.
 
@@ -173,16 +177,11 @@ On a l'impression que les grandes applications sont presque toutes natives. Il y
 En résumé, le cross-plateforme est le choix logique pour une **nouvelle** application avec un **budget limité**, et c'est pour cela qu'on le voit surtout là où on ne regarde pas.
 :::
 
-### Peut-on mélanger les approches ?
-Oui, et c'est très courant. Toutes ces approches finissent dans un **vrai projet Android** (ouvert dans Android Studio) et un **vrai projet iOS** (ouvert dans Xcode), où l'on peut ajouter du code natif :
-- **Dans un projet hybride** : les dossiers `android/` et `ios/` créés par Capacitor sont de vrais projets natifs. Si aucun plugin n'existe pour une fonction, on écrit **son propre plugin**, en Kotlin et en Swift, et on l'appelle depuis le JavaScript.
-- **Dans un projet cross-plateforme** : on ajoute des fichiers Swift ou Kotlin pour ce que le framework ne sait pas faire. React Native appelle cela des **modules natifs**, Flutter des **platform channels**.
-- **Dans une app native existante** : on peut écrire seulement quelques écrans en React Native ou en Flutter. C'est ce qu'ont fait Instagram et Microsoft Teams. Kotlin Multiplatform va plus loin : on partage seulement la **logique** (données, réseau, calculs) et on garde une interface 100 % native.
-- **Une WebView dans une app native** : beaucoup d'apps natives affichent certaines pages (aide, conditions d'utilisation, paiement) dans une WebView.
+::: details **💡 Pour aller plus loin : peut-on mélanger les approches ?**
+Oui. Toutes ces approches finissent dans un vrai projet Android et un vrai projet iOS, où l'on peut ajouter du code natif (Swift, Kotlin) quand c'est nécessaire. Certaines grandes apps natives contiennent aussi quelques écrans en React Native ou en Flutter.
 
-En pratique, la question n'est donc pas toujours « l'un ou l'autre », mais **quelle partie** de l'application on fait avec quelle approche.
-
-> 💬 En résumé : le cross-plateforme est le meilleur compromis entre **performance** et **coût** pour une nouvelle application, à condition d'avoir (ou d'accepter de former) une équipe qui maîtrise le framework.
+Dans ce module et à l'atelier, on s'en tient à **une seule approche, 100 % hybride** (Ionic + Capacitor), pour ne pas tout compliquer.
+:::
 
 ## 🧮 2.1.6 Comparatif global
 Le schéma montre ce qui se trouve entre votre code et le téléphone pour chaque type ; le tableau compare leurs forces et leurs limites.
@@ -212,28 +211,28 @@ Le schéma montre ce qui se trouve entre votre code et le téléphone pour chaqu
 Pour recommander un type d'application, on analyse le besoin du client avec **cinq critères**. Ce sont les critères que vous utiliserez dans l'exercice 3.
 
 1. **Public cible et distribution**
-   - Qui va utiliser l'application, sur quels téléphones (iOS, Android, les deux) ?
-   - Doit-elle être sur les **stores**, ou un **lien** suffit-il ? Est-ce une application **publique** ou **interne** ?
-2. **Fonctionnalités et accès au téléphone**
-   - Quels capteurs et fonctions sont indispensables (caméra, GPS, biométrie, notifications, hors ligne, Bluetooth) ?
-   - Faut-il des **performances** élevées (animations, 3D, temps réel) ?
+   - Qui va utiliser l'application, sur quels téléphones (iOS, Android, les deux) ? Doit-elle être sur les **stores**, ou un **lien** suffit-il ? Est-ce une application **publique** ou **interne** ?
+   - Tendance : un seul système (par ex. une flotte de téléphones d'entreprise) → le natif reste abordable ; un public mixte → un code partagé (cross-plateforme ou hybride) est plus rentable ; un simple lien suffit → web ou PWA.
+2. **Fonctionnalités et performance**
+   - Quels capteurs et fonctions sont indispensables (caméra, GPS, biométrie, notifications, hors ligne, Bluetooth) ? Faut-il des animations, de la 3D, du temps réel ?
+   - Tendance : priorité à la **performance** → natif ou cross-plateforme ; besoin limité du matériel et **rapidité de mise en ligne** → web ou hybride.
 3. **Budget et délais**
    - Combien le client peut-il investir, et pour quand l'application doit-elle être prête ?
-   - Deux codes natifs coûtent plus cher qu'un code partagé.
+   - Tendance : deux codes natifs coûtent le plus cher ; le cross-plateforme et l'hybride **mutualisent** les coûts ; le web est le moins cher.
 4. **Compétences de l'équipe**
-   - Équipe issue du **web** : PWA ou hybride.
-   - Équipe **iOS et Android** existante : natif, ou cross-plateforme si elle accepte un nouveau framework.
+   - Qui va développer l'application, et avec quelles compétences ?
+   - Tendance : équipe issue du **web** → hybride ou PWA ; équipes **iOS et Android** déjà en place → natif, ou cross-plateforme si elles acceptent un nouveau framework.
 5. **Maintenance à long terme**
    - Qui va maintenir l'application, pendant combien de temps, et à quel rythme de mises à jour ?
-   - Une seule base de code limite les écarts entre Android et iOS.
+   - Tendance : une seule base de code = des mises à jour plus rapides et moins d'écarts entre Android et iOS.
 
 ![Choisir une approche : trois questions pour une piste de départ](/2.1/choisir-approche.svg)
 
 ::: warning 💡 Un choix = des compromis
 Aucune solution ne coche toutes les cases. Recommander un type d'application, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, une présence sans store... Un bon argumentaire nomme toujours ses compromis, et **qui les paie** :
-- **le client** : moins de performance, pas de store, un coût plus élevé ;
-- **les utilisateurs** : installer l'app eux-mêmes, des notifications limitées ;
-- **l'équipe de développement** : apprendre un nouveau langage, maintenir deux codes.
+- **le client** (celui qui commande et paie l'app) : un coût plus élevé, un délai plus long, moins de visibilité s'il n'est pas sur les stores, une dépendance à un framework ;
+- **les utilisateurs** : une app moins fluide, une installation moins simple (une PWA s'ajoute à la main à l'écran d'accueil, personne ne la leur propose dans un store), des notifications limitées sur iPhone ;
+- **l'équipe de développement** : apprendre un nouveau langage, maintenir deux codes, écrire un plugin natif quand il n'en existe pas.
 
 N'oubliez pas ce qu'on a vu au chapitre 1.2 : on fait une application qui s'adapte à ses **utilisateurs**, pas l'inverse. Un compromis payé par l'équipe est souvent plus acceptable qu'un compromis payé par les utilisateurs.
 :::

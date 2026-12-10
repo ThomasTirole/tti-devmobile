@@ -263,18 +263,6 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 
 ---
 
-<div class="chap">2.1.5 · Cross-plateforme · Mélanger les approches</div>
-
-# Peut-on mélanger ? Oui, souvent
-
-<div class="grid grid-cols-2 gap-5 mt-4">
-<div class="px-card"><b>Projet hybride</b><p>Les dossiers android/ et ios/ de Capacitor sont de vrais projets natifs : on y écrit son propre plugin en Kotlin et Swift.</p></div>
-<div class="px-card blue"><b>Projet cross-plateforme</b><p>Des fichiers Swift ou Kotlin pour ce que le framework ne sait pas faire (modules natifs, platform channels).</p></div>
-<div class="px-card"><b>App native existante</b><p>Quelques écrans en React Native ou Flutter (Instagram, Teams). KMP : seulement la logique partagée.</p></div>
-<div class="px-card yellow"><b>WebView dans le natif</b><p>Pages d'aide, conditions, paiement affichées dans une WebView.</p></div>
-</div>
-
----
 
 <div class="chap">2.1.6 · Comparatif global · Les architectures</div>
 
@@ -328,8 +316,8 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 # Un choix = des compromis. Qui les paie ?
 
 <div class="grid grid-cols-3 gap-6 mt-6">
-<div class="px-card"><b>Le client</b><p>Moins de performance, pas de store, un coût plus élevé.</p></div>
-<div class="px-card blue"><b>Les utilisateurs</b><p>Installer l'app eux-mêmes, des notifications limitées.</p></div>
+<div class="px-card"><b>Le client</b><p>Coût plus élevé, délai plus long, moins de visibilité sans les stores.</p></div>
+<div class="px-card blue"><b>Les utilisateurs</b><p>App moins fluide, installation moins simple, notifications limitées.</p></div>
 <div class="px-card yellow"><b>L'équipe</b><p>Apprendre un nouveau langage, maintenir deux codes.</p></div>
 </div>
 

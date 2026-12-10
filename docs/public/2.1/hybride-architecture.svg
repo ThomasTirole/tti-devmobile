@@ -19,7 +19,7 @@
 <line x1="180" y1="260" x2="180" y2="308" stroke="#141414" stroke-width="3"/>
 <polygon points="173,306 187,306 180,316" fill="#141414"/>
 <polygon points="173,270 187,270 180,260" fill="#141414"/>
-<text x="196" y="294" font-size="12.5" fill="#141414" text-anchor="start">API web</text>
+<text x="196" y="294" font-size="12.5" fill="#141414" text-anchor="start">affiché par</text>
 <line x1="180" y1="400" x2="180" y2="448" stroke="#141414" stroke-width="3"/>
 <polygon points="173,446 187,446 180,456" fill="#141414"/>
 <polygon points="173,410 187,410 180,400" fill="#141414"/>
@@ -28,11 +28,11 @@
 <polygon points="430,488 430,502 440,495" fill="#141414"/>
 <polygon points="340,488 340,502 330,495" fill="#141414"/>
 <text x="385" y="482" font-size="13" fill="#141414" text-anchor="middle">appels natifs</text>
-<line x1="338" y1="225" x2="432" y2="225" stroke="#141414" stroke-width="3"/>
-<polygon points="430,218 430,232 440,225" fill="#141414"/>
-<polygon points="340,218 340,232 330,225" fill="#141414"/>
-<text x="385" y="212" font-size="13" fill="#141414" text-anchor="middle">API web</text>
-<text x="385" y="250" font-size="12" fill="#555" text-anchor="middle">(limitées)</text>
+<line x1="338" y1="365" x2="432" y2="365" stroke="#141414" stroke-width="3"/>
+<polygon points="430,358 430,372 440,365" fill="#141414"/>
+<polygon points="340,358 340,372 330,365" fill="#141414"/>
+<text x="385" y="352" font-size="13" fill="#141414" text-anchor="middle">API web</text>
+<text x="385" y="390" font-size="12" fill="#555" text-anchor="middle">(limitées)</text>
 <rect x="450" y="100" width="260" height="470" rx="26" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
 <rect x="464" y="134" width="232" height="412" rx="8" fill="#141414" stroke="#141414" stroke-width="2"/>
 <rect x="552.0" y="114" width="56" height="8" rx="4" fill="#141414"/>

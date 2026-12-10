@@ -184,6 +184,8 @@
       link: /tips-and-tricks/generate-install-apk
     - text: Tester son app sur iPhone
       link: /tips-and-tricks/tester-sur-iphone
+    - text: Transformer un site en PWA
+      link: /tips-and-tricks/creer-une-pwa
     - text: 🤑 Monétiser une application mobile
       link: /tips-and-tricks/monetiser-app
 #- text: Apprendre le développement mobile
