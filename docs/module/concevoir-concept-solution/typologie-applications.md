@@ -228,6 +228,12 @@ Pour recommander un type d'application, on analyse le besoin du client avec **ci
 
 ![Choisir une approche : une question à la fois pour une piste de départ](/2.1/choisir-approche.svg)
 
+::: details 💡 Pourquoi « boutique en ligne » mène-t-il à une PWA ?
+Dans une boutique en ligne, les clients arrivent surtout depuis Google, une publicité ou un lien partagé. Leur demander d'installer une app avant d'acheter, c'est perdre des clients en route. Une PWA s'ouvre directement depuis le lien, reste trouvable sur Google et n'a besoin que d'un catalogue et d'un paiement, pas des capteurs du téléphone.
+
+C'est une tendance, pas une règle : les grandes boutiques (Galaxus, Amazon...) ont aussi une app native pour leurs clients fidèles.
+:::
+
 ::: warning 💡 Un choix = des compromis
 Aucune solution ne coche toutes les cases. Recommander un type d'application, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, une présence sans store... Un bon argumentaire nomme toujours ses compromis, et **qui les paie** :
 - **le client** (celui qui commande et paie l'app) : un coût plus élevé, un délai plus long, moins de visibilité s'il n'est pas sur les stores, une dépendance à un framework ;
