@@ -281,14 +281,15 @@ layout: default
 
 <p>Loi fédérale sur la protection des données, en vigueur depuis le <b>1er septembre 2023</b>. Le <b>RGPD</b> s'ajoute si l'app vise l'Union européenne.</p>
 
-<div class="grid grid-cols-4 gap-4 mt-6">
-<div class="px-card blue"><b>Proportionnalité</b><p>Ne collecter que le nécessaire.</p></div>
-<div class="px-card blue"><b>Transparence</b><p>Dire quoi et pourquoi.</p></div>
-<div class="px-card blue"><b>Finalité</b><p>Seulement pour le but annoncé.</p></div>
-<div class="px-card blue"><b>Sécurité</b><p>Protéger les données.</p></div>
+<div class="grid grid-cols-4 gap-3 mt-4">
+<div class="px-card"><b>Licéité</b><p>Rien d'illégal : pas de données récupérées en douce.</p></div>
+<div class="px-card"><b>Bonne foi</b><p>Pas de traitement caché : une lampe de poche qui lit les contacts, non.</p></div>
+<div class="px-card blue"><b>Proportionnalité</b><p>Le minimum, le temps nécessaire : météo = position approximative.</p></div>
+<div class="px-card blue"><b>Finalité</b><p>Le but annoncé : la position sert à livrer, pas à être revendue.</p></div>
+<div class="px-card blue"><b>Transparence</b><p>Dire quoi, pourquoi, à qui : déclaration de confidentialité.</p></div>
+<div class="px-card"><b>Exactitude</b><p>Des données justes, que l'on peut corriger dans l'app.</p></div>
+<div class="px-card yellow"><b>Sécurité</b><p>HTTPS, mots de passe jamais en clair, RLS Supabase.</p></div>
 </div>
-
-<p class="mt-6">Et aussi : licéité, bonne foi, exactitude.</p>
 
 ---
 
@@ -316,7 +317,7 @@ layout: default
 </div>
 <div class="col-span-4">
 
-- **Chute libre** : que vaut l'accélération pendant la chute ? (au-dessus d'un coussin !)
+- **Chute libre** (au-dessus d'un coussin) : que vaut l'accélération ?
 - **Qui claque des doigts le plus fort ?** Sonomètre.
 - **Générateur de son** : jusqu'où entendez-vous ?
 - **Boussole affolée** près d'un objet en métal.
@@ -324,7 +325,7 @@ layout: default
 - **Flash** sur le capteur de lumière d'un camarade.
 - **Toupie** : le gyroscope.
 
-<p class="mt-2">iPhone et Android voient-ils <b>les mêmes capteurs</b> ?</p>
+<p class="mt-2">iPhone et Android voient-ils <b>les mêmes capteurs</b> ? Les capteurs peuvent varier d'un appareil à l'autre.</p>
 </div>
 </div>
 

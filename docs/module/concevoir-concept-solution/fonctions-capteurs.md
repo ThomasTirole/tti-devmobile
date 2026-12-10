@@ -290,7 +290,17 @@ Sur Android, si l'utilisateur refuse deux fois la même permission, le système 
 ### 📘 Cadre légal : nLPD et RGPD
 En Suisse, c'est la **loi fédérale sur la protection des données (nLPD)** qui s'applique, en vigueur depuis le 1er septembre 2023. Si l'app vise aussi des utilisateurs dans l'Union européenne, le **RGPD** s'applique en plus.
 
-La nLPD repose sur des **principes** que l'entreprise doit respecter : licéité, bonne foi, **proportionnalité** (ne collecter que ce qui est nécessaire), **transparence** (dire ce qu'on collecte et pourquoi), exactitude, **finalité** (n'utiliser les données que pour le but annoncé) et sécurité.
+La nLPD repose sur des **principes** que toute entreprise qui traite des données personnelles doit respecter :
+
+| Principe | Ce que ça veut dire | Exemple dans une app mobile |
+| --- | --- | --- |
+| **Licéité** | Le traitement ne doit pas violer la loi | Pas de données récupérées en douce ou achetées à un site qui les a volées |
+| **Bonne foi** | Ne pas tromper l'utilisateur, pas de traitement caché | Une app « lampe de poche » qui lit les contacts sans raison ni explication : non |
+| **Proportionnalité** | Collecter le minimum, et le garder le temps nécessaire seulement | Une app météo demande une position approximative, pas les contacts. Un compte supprimé, ses données aussi |
+| **Finalité** | Utiliser les données pour le but annoncé, pas pour autre chose | La position sert à livrer le repas, pas à être revendue à des annonceurs sans le dire |
+| **Transparence** | Dire qui collecte quoi, pourquoi, et à qui c'est transmis | Une déclaration de confidentialité claire, et un texte qui explique la demande de permission |
+| **Exactitude** | Des données justes, que l'on peut corriger | L'utilisateur peut modifier son adresse ou son profil depuis l'app |
+| **Sécurité** | Protéger les données contre les fuites et les accès non autorisés | Connexion en HTTPS, mots de passe jamais stockés en clair, règles d'accès (par ex. les RLS de Supabase) |
 
 ::: tip **🤔 Permission ou consentement ?**
 La fenêtre « Autoriser l'accès à la position ? » est une **permission du système**. Ce n'est pas la même chose que le **consentement** au sens de la loi. En Suisse, une entreprise n'a pas besoin du consentement pour chaque traitement de données : elle doit surtout **respecter les principes** ci-dessus. Le RGPD est plus strict : chaque traitement doit avoir une base légale, et le consentement n'est qu'une des six possibles (les autres sont par exemple le contrat ou l'obligation légale).
@@ -317,6 +327,10 @@ Puis relevez un maximum de défis :
 - **Toupie** : faites tourner le téléphone à plat sur la table. Que mesure le gyroscope ?
 
 > ➡️ Comparez un iPhone et un Android : voyez-vous **les mêmes capteurs** dans l'app ? Pourquoi, à votre avis ?
+
+::: info **ℹ️ Pas les mêmes capteurs partout**
+Les capteurs disponibles peuvent varier d'un appareil à l'autre : certains modèles n'ont pas de baromètre, d'autres calculent la proximité par logiciel, et iOS ne laisse pas les apps lire tous les capteurs. Si un défi ne marche pas sur votre téléphone, essayez avec celui d'un camarade.
+:::
 
 ## 🔗 2.2.11 Références et ressources
 - [Android Developers – Vue d'ensemble des capteurs](https://developer.android.com/guide/topics/sensors/sensors_overview)
