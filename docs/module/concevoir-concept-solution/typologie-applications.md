@@ -264,7 +264,9 @@ Vous devez créer une application pour un **festival de musique** : programme, b
 ### 🏢 Exercice 3 - Études de cas clients
 *Par groupes de 3. 20 minutes d'analyse, puis 3 minutes de présentation par groupe.*
 
-Chaque groupe reçoit **un cas client**. Votre mission : analyser le besoin du client et lui **recommander un type d'application** (native, web/PWA, hybride ou cross-plateforme).
+Chaque groupe reçoit **un cas client** : un vrai document de client (procès-verbal, e-mail, brief), avec des informations utiles, d'autres qui ne le sont pas, et parfois une contrainte cachée. À vous de faire le tri.
+
+Votre mission : analyser le besoin du client et lui **recommander un type d'application** (native, web/PWA, hybride ou cross-plateforme).
 
 Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parfois **contradictoires**, et plusieurs choix peuvent se défendre. Ce qui compte, c'est la **qualité de votre argumentation** : des **faits tirés du cas**, pas des opinions.
 
@@ -280,113 +282,23 @@ Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parf
 5. **Votre justification** : au moins **3 critères** parmi les cinq du 2.1.7.
 6. **Le compromis accepté** : au moins **un** point que votre solution fait moins bien, **qui le paie** (le client, les utilisateurs ou l'équipe) et pourquoi vous l'acceptez.
 
-::: details **🧩 Étude de cas 1 – HelvBank Mobile**
-<a href="/2.1/cas-1-helvbank.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-1-helvbank.pdf" download="Cas-1-HelvBank.pdf">Télécharger</a>
+#### 🧩 Cas 1 – Commune de Val-Combe
+*Le document : un extrait du procès-verbal du conseil communal.*
 
-**Le client**
-HelvBank est une banque suisse de taille moyenne : **1,2 million de clients**, dont **800 000** utilisent déjà l'application mobile actuelle. Les clients se répartissent presque à parts égales entre **iPhone (52 %)** et **Android (48 %)**.
+<a href="/2.1/cas-1-val-combe.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir le cas 1</a>
+<a href="/2.1/cas-1-val-combe.pdf" download="Cas-1-Val-Combe.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger</a>
 
-**La situation actuelle**
-L'application actuelle a **10 ans**. Il en existe deux versions natives, développées par deux équipes séparées : **6 développeurs iOS** (Swift) et **5 développeurs Android** (Kotlin). Les deux versions ont pris des chemins différents : les nouveautés arrivent sur iPhone, puis sur Android **trois mois plus tard**, et les deux applications n'ont plus tout à fait le même aspect. La banque emploie aussi **20 développeurs web** pour son e-banking.
+#### 🧩 Cas 2 – TechServ
+*Le document : un e-mail du responsable des opérations.*
 
-**Ce que veut la banque**
-- Consultation des comptes, virements, paiement des **QR-factures** et des **eBill**.
-- Connexion par **biométrie** (Face ID, empreinte digitale).
-- Gestion des cartes : blocage, déblocage, limites.
-- **Notifications push** pour chaque transaction importante.
-- Ajout des cartes au **portefeuille du téléphone** (Apple Wallet, Google Wallet) et raccourcis vocaux (Siri, Google Assistant).
-- Sortie de la nouvelle application dans **18 mois**, sur les deux systèmes **le même jour**.
+<a href="/2.1/cas-2-techserv.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir le cas 2</a>
+<a href="/2.1/cas-2-techserv.pdf" download="Cas-2-TechServ.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger</a>
 
-**Contexte et contraintes**
-- Budget : **4 millions de francs** sur 2 ans.
-- Chaque composant externe (framework, bibliothèque) doit passer un **audit de sécurité** interne, qui prend environ **2 mois**.
-- Le moindre ralentissement ou bug d'affichage est perçu par les clients comme un problème de sécurité.
+#### 🧩 Cas 3 – TrailJura
+*Le document : un brief de projet, puis un message transféré.*
 
-**Ce qu'on a entendu en réunion**
-- *La directrice générale* : « Je ne veux plus que nos clients Android attendent trois mois. Une fonction sort le même jour pour tout le monde. »
-- *Le responsable de la sécurité* : « Moins on dépend de code externe, mieux je dors. »
-- *Le chef de l'équipe iOS* : « Mes développeurs sont des experts Swift. Si on change de technologie, certains partiront. »
-- *Le directeur financier* : « Payer deux équipes pour développer deux fois la même chose, je ne le comprends plus. »
-
-> **🔎 Questions**
->
-> * Quel type d'application recommandez-vous (native, web/PWA, hybride, cross-plateforme), et avec quel framework éventuel ?
-> * Quels sont les **arguments principaux** de votre choix ? Reliez chacun à un passage du cas.
-> * Que faites-vous des **deux équipes natives** actuelles ?
-> * Quels **compromis** acceptez-vous (coût, délai, dépendance, ressenti des équipes) ?
-:::
-
-::: details **🧩 Étude de cas 2 – AgendaCulturel**
-<a href="/2.1/cas-2-agendaculturel.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-2-agendaculturel.pdf" download="Cas-2-AgendaCulturel.pdf">Télécharger</a>
-
-**Le client**
-AgendaCulturel est une **association romande** qui regroupe une trentaine de théâtres, de cinémas indépendants et de salles de concert. Elle publie le programme de toutes ces salles sur un site web, qui reçoit **40 000 visites par mois**, dont **70 % depuis un téléphone**. L'association envoie aussi une **newsletter** à 12 000 abonnés.
-
-**Ce que veut l'association**
-- Afficher le **programme** des événements, filtrable par date, lieu et type de spectacle.
-- Montrer les **événements proches** de l'utilisateur, grâce à sa **position**.
-- Rediriger vers la **billetterie** de chaque salle (l'association ne vend pas de billets elle-même).
-- Enregistrer des **favoris** et recevoir une **notification** quand un spectacle favori n'a plus que quelques places ou est annulé.
-- Consulter le programme **sans connexion**, par exemple dans le train ou dans une salle sans réseau.
-- Publier des **articles** (interviews, critiques, recommandations).
-
-**Contexte et contraintes**
-- Budget : **15 000 francs** pour le développement, puis **3 000 francs par an** pour la maintenance. L'association vit de **subventions** et de **bénévolat**.
-- Équipe : **un webmaster à 40 %**, qui maîtrise HTML, CSS et JavaScript et gère le site actuel. Personne ne connaît Swift, Kotlin ou un autre framework mobile.
-- Public : très **large**, des étudiants aux retraités, dont une partie est peu à l'aise avec la technologie et n'installe jamais d'application.
-- L'application doit être prête pour la **prochaine saison**, dans **6 mois**.
-
-**Ce qu'on a entendu en réunion**
-- *Le président* : « Les grandes salles ont toutes leur application sur l'App Store. Si on n'y est pas, on n'existe pas. »
-- *La responsable de la communication* : « La moitié de notre public ne sait pas ce qu'est un store. Ils cliquent sur le lien de la newsletter, c'est tout. »
-- *Le webmaster* : « Je veux bien apprendre, mais je n'ai que deux jours par semaine. »
-- *La trésorière* : « Un compte développeur Apple, c'est 99 dollars par an ? Il faut aussi compter ça. »
-
-> 🔎 Questions
->
-> * Quelle approche technique recommandez-vous (native, web/PWA, hybride, cross-plateforme) ?
-> * Quels sont les **arguments principaux** de votre choix ? Reliez chacun à un passage du cas.
-> * Comment votre solution gère-t-elle les **notifications** sur iPhone et sur Android ?
-> * Quels **compromis** acceptez-vous ? Que répondez-vous au **président** ?
-:::
-
-::: details **🧩 Étude de cas 3 – TechServ Mobile**
-<a href="/2.1/cas-3-techserv.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-3-techserv.pdf" download="Cas-3-TechServ.pdf">Télécharger</a>
-
-**Le client**
-TechServ est une entreprise de **maintenance industrielle**. Ses **60 techniciens** interviennent sur des machines dans des usines partout en Suisse.
-
-**La situation actuelle**
-Au bureau, les techniciens utilisent un **intranet web** (développé en **Vue.js** avec une **API REST**) pour consulter leurs interventions et encoder leurs rapports. Sur le terrain, ils remplissent des **feuilles papier**, qu'ils ressaisissent au retour. Environ **10 % des rapports** contiennent des erreurs de recopie.
-
-**Ce que veut l'entreprise**
-- Voir la **liste des interventions du jour**, issue du système existant.
-- Consulter la **fiche d'une machine** : historique et documentation (PDF parfois lourds).
-- **Scanner le QR code** collé sur chaque machine pour l'identifier.
-- Prendre **5 à 10 photos** par intervention (pièce cassée, installation finale).
-- Encoder le **rapport** sur place et faire **signer le client** sur l'écran.
-- **Travailler sans réseau** : beaucoup d'interventions ont lieu dans des sous-sols ou des halles sans connexion. Tout doit se synchroniser au retour du réseau.
-
-**Contexte et contraintes**
-- Les techniciens ont des **téléphones Android Samsung** fournis et gérés par l'entreprise. Les **8 cadres** utilisent leur **iPhone** pour consulter les rapports.
-- L'application est **strictement interne** : elle ne doit pas apparaître sur les stores publics.
-- L'entreprise a une **équipe de 4 développeurs web** (Vue.js), formés aux frameworks modernes (par un certain M. Tirole, aux modules 293 et 294), qui maintient l'intranet.
-- Budget : **120 000 francs**, pour une mise en service dans **6 mois**.
-
-**Ce qu'on a entendu en réunion**
-- *Le directeur* : « On a déjà une équipe et une API qui marchent. Je ne veux pas payer une formation à une nouvelle technologie. »
-- *Un technicien* : « La dernière fois qu'on nous a donné un site web pour le terrain, il plantait dans les sous-sols et on perdait tout. »
-- *Le chef des développeurs* : « Pourquoi pas une simple PWA ? On l'aurait en trois mois. »
-- *Le responsable informatique* : « Les iPhone des cadres, on s'en occupe aussi, mais ce n'est pas la priorité. »
-
-> 🔎 Questions
->
-> * Quelle approche technique recommandez-vous (native, web/PWA, hybride, cross-plateforme) ?
-> * Quels sont les **arguments principaux** de votre choix ? Reliez chacun à un passage du cas.
-> * Comment gérez-vous le **mode hors ligne** (rapports, photos, signatures) ?
-> * Comment distribuez-vous l'application **sans store public** ?
-> * Quels **compromis** acceptez-vous ? Que répondez-vous au **chef des développeurs** ?
-:::
+<a href="/2.1/cas-3-trailjura.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir le cas 3</a>
+<a href="/2.1/cas-3-trailjura.pdf" download="Cas-3-TrailJura.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger</a>
 
 ::: tip **💬 Présentation**
 Chaque groupe présente son cas en **3 minutes** : contexte, critères décisionnels, recommandation, justification et compromis. L'enseignant pose ensuite une question au groupe sur sa décision.

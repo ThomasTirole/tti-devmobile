@@ -345,12 +345,14 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 <p>Groupes de 3 · un cas par groupe · <b>20 minutes</b> d'analyse, puis <b>3 minutes</b> de présentation</p>
 
 <div class="grid grid-cols-3 gap-6 mt-6">
-<div class="px-card blue"><b>Cas 1 · HelvBank</b><p>Une banque, deux équipes natives, un délai.</p></div>
-<div class="px-card"><b>Cas 2 · AgendaCulturel</b><p>Une association, un petit budget, un président qui veut l'App Store.</p></div>
-<div class="px-card yellow"><b>Cas 3 · TechServ</b><p>60 techniciens, des sous-sols sans réseau, une équipe web.</p></div>
+<div class="px-card blue"><b>Cas 1 · Val-Combe</b><p>Une commune et son procès-verbal du conseil communal.</p></div>
+<div class="px-card"><b>Cas 2 · TechServ</b><p>Un e-mail du responsable des opérations.</p></div>
+<div class="px-card yellow"><b>Cas 3 · TrailJura</b><p>Un brief de projet, puis un message transféré.</p></div>
 </div>
 
-<p class="mt-6">Aucun cas n'a de réponse évidente : argumentez avec des <b>faits tirés du cas</b>.</p>
+<p class="mt-6">De vrais documents de clients : à vous de <b>trier</b> l'utile du reste. Argumentez avec des <b>faits tirés du document</b>.</p>
+
+<p>Cas et fiche de groupe (PDF ou Word) : <b>support en ligne, chapitre 2.1.8</b>.</p>
 
 ---
 
