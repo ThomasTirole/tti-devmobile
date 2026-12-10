@@ -1,152 +1,145 @@
 # 📡 2.2 Fonctions et capteurs
 
-<iframe src="https://slides.com/tirtho/2-2-fonctions-et-capteurs/embed" width="576" height="420" title="📡 2.2 Fonctions et capteurs" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="/slides/2-2-fonctions-capteurs/" title="2.2 Fonctions et capteurs" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+
+<a href="/slides/2-2-fonctions-capteurs/" target="_blank">Ouvrir les slides en plein écran</a>
 
 ## 🎯 Objectif d'apprentissage
-À la fin de ce chapitre, vous serez capable de :
-- Identifier les **principaux capteurs matériels** d'un appareil mobile.
-- Expliquer comment ces capteurs sont utilisés dans les applications mobiles.
-- Comprendre la **géolocalisation**, la **détection de mouvement** et l'**accès audio/vidéo**.
-- Connaître les bonnes pratiques pour gérer la **sécurité et la consommation d'énergie** liées aux capteurs.
+À la fin de ce chapitre, vous serez capables de :
+- Citer les **principaux capteurs** d'un téléphone et une utilisation de chacun.
+- Distinguer un **capteur** (le téléphone perçoit) d'un **actionneur** (le téléphone agit : vibration, son, flash, notification).
+- Expliquer ce qu'une app peut faire avec la **voix** : reconnaissance vocale et synthèse vocale.
+- Dire quels capteurs sont accessibles selon le **type d'application** (web/PWA, hybride, cross-plateforme, native).
+- Appliquer les bonnes pratiques de **permissions** et de **vie privée** (nLPD en Suisse, RGPD en Europe).
 
-## 🧭 2.2.1 Introduction : les sens du smarpthone
-Les smartphones modernes sont de véritables **concentrés de capteurs**.
-À l'image des sens humains, ils peuvent **voir**, **entendre**, **ressentir**, **se situer** et **interagir** avec leur environnement.
-Ces capteurs permettent à l'appareil de **percevoir le monde réel* et d'enrichir les fonctionnalités des applications : navigation, sport, santé, jeux, photographie, domotique, etc.
+## 🧭 2.2.1 Introduction : les sens du smartphone
+Un smartphone est un **concentré de capteurs**. Comme nous, il peut **voir** (caméra), **entendre** (micro), **sentir ses mouvements** (accéléromètre, gyroscope), **savoir où il est** (GPS) et même **sentir l'altitude** (baromètre).
 
-::: details **💡Exemple concret :** {open}
-Une application de course à pied combine plusieurs capteurs :
-- le **GPS** pour mesurer la distance parcourue,
-- l'**accéléromètre** pour détecter les mouvements,
-- et le **gyroscope** pour connaître l'orientation du téléphone.
-Grâce à  eux, l'app peut calculer la vitesse, afficher le parcours et suivre la performance du coureur.
+Il sait aussi **agir** sur le monde : vibrer, émettre un son, allumer le flash, afficher une notification. Ce sont les **actionneurs**.
+
+::: details **💡 Exemple concret : une app de course à pied** {open}
+Une app de course utilise presque tout ce chapitre en même temps :
+- le **GPS** mesure la distance, la vitesse et dessine le tracé ;
+- l'**accéléromètre** compte les pas et la cadence, et prend le relais quand le GPS décroche (tunnel, forêt dense) ;
+- le **baromètre** mesure le dénivelé ;
+- la **montre** envoie la fréquence cardiaque par **Bluetooth** ;
+- le téléphone **vibre** à chaque kilomètre (un actionneur) ;
+- une **voix** annonce « Kilomètre 5, 5 minutes 12 au kilomètre » (synthèse vocale).
 :::
 
-Les capteurs sont accessibles via les **API natives** (Android ou iOS), ou par des **frameworks** comme **Capacitor** ou **Flutter**, qui offrent des ponts entre le code et le matériel.
-
-> **🎯 Objectif de ce chapitre :**
-> 
-> comprendre comment ces capteurs fonctionnent, dans quels contextes ils sont utilisés, et quelles précautions il faut prendre pour garantir la sécurité et la confidentialité des données.
+Pour lire un capteur, une app passe par les **API du système** (Android ou iOS) ou par un **framework** qui fait le pont : un **plugin Capacitor** pour une app hybride, un **package Flutter** ou **React Native** pour une app cross-plateforme.
 
 ## 📍 2.2.2 Géolocalisation
-La **géolocalisation** est l'une des fonctionnalités les plus utilisées sur mobile.
-Elle permet à l'appareil de **déterminer sa position** géographique en temps réel.
+La **géolocalisation** permet à l'appareil de connaître sa **position** en temps réel. C'est l'une des fonctions les plus utilisées sur mobile.
 
 ### 🔧 Comment ça marche ?
-La localisation repose sur plusieurs sources :
-- **GPS (Global Positioning System)** : satellites pour une précision de quelques mètres.
-- **Triangulation réseau** : repérage via les antennes cellulaires.
-- **Wi-Fi** et **Bluetooth** : localisation approximative en intérieur.
-- **Capteurs de mouvement** : pour améliorer la précision du suivi.
+Le téléphone combine plusieurs sources :
+- **Les satellites** : on dit « GPS », mais le GPS n'est que le système américain. Le téléphone écoute en même temps **Galileo** (Europe), **GLONASS** (Russie) et **BeiDou** (Chine). L'ensemble s'appelle le **GNSS**. Plus il voit de satellites, plus la position est rapide et précise, surtout en ville ou au fond d'une vallée. Précision : quelques mètres, à l'extérieur.
+- **Les antennes du réseau mobile** : une position approximative, même à l'intérieur.
+- **Le Wi-Fi et le Bluetooth** : les réseaux Wi-Fi visibles aident à se situer en intérieur.
+- **Les capteurs de mouvement** : ils lissent le tracé entre deux mesures.
 
-La combinaison de ces technologies permet d'obtenir une position précise tout en économisant la batterie.
+Le système choisit la combinaison selon la précision demandée : plus elle est grande, plus la batterie souffre.
 
 ### 🙋‍♂️ Utilisations courantes
-- Application de **navigation** : Google Maps, Waze.
-- **Livraison** et **transport** : Uber, Deliveroo.
-- **Sport** et **santé** : Strava, Nike Run Club.
-- **Réseaux sociaux** : géolocalisation des publications/stories.
-- **Météo** : affichage automatique des conditions locales.
+- **Navigation** : Google Maps, Waze.
+- **Livraison et transport** : Uber, Uber Eats.
+- **Sport** : Strava, Runna.
+- **Réseaux sociaux** : lieu d'une publication ou d'une story.
+- **Météo** : prévisions de l'endroit où l'on est.
+
 ::: details **📍 Géolocalisation dans Instagram**
 ![insta-geoloc.gif](/2.2/insta-geoloc.gif)
 
-#### Pastille de localisation en utilisant "Plans"
+#### Pastille de localisation en utilisant « Plans »
 ![ios-pastille-loc.png](/2.2/ios-pastille-loc.png)
 :::
 
-### 🧰 APIs et frameworks utilisés
-| Plateforme            | API principale                | Exemple d’utilisation                                    |
-| --------------------- | ----------------------------- | -------------------------------------------------------- |
-| **Android**           | `FusedLocationProviderClient` | Fournit la position précise avec gestion de la batterie. |
-| **iOS**               | `CoreLocation`                | Accès à la localisation et au suivi des déplacements.    |
-| **Capacitor / Ionic** | `Geolocation`                 | Récupère la position GPS via un pont natif.              |
-| **Flutter**           | `geolocator`                  | Plugin permettant d’obtenir la position actuelle.        |
+### 🧰 API et plugins
+| Plateforme | API ou plugin | Rôle |
+| --- | --- | --- |
+| **Android** | `FusedLocationProviderClient` | Combine GNSS, réseau et Wi-Fi en économisant la batterie |
+| **iOS** | Core Location | Position, suivi des déplacements, zones (geofencing) |
+| **Capacitor** | `@capacitor/geolocation` | Position actuelle ou suivie, via un pont natif |
+| **Flutter** | `geolocator` | Position actuelle ou suivie |
+| **Web** | Geolocation API | Position depuis le navigateur, seulement quand la page est ouverte |
 
 ### 👍 Bonnes pratiques
-- Demander l'autorisation uniquement **au moment de l'usage**.
-- Informer clairement l'utilisateur de la **finalité de la collecte**.
-- Adapter la **précision GPS** au besoin réel pour réduire la consommation d'énergie.
-- Désactiver la géolocalisation en arrière-plan quand elle n'est pas nécessaire.
+- Demander la position **au moment où on en a besoin**, pas au lancement de l'app.
+- Demander la **précision dont on a besoin** : une météo se contente d'une position approximative.
+- Arrêter le suivi dès qu'il ne sert plus, et éviter la position **en arrière-plan** quand ce n'est pas indispensable.
 
 > **💬 Exemple**
-> 
-> Une application de météo a besoin de la position une seule fois au lancement, tandis qu'une application de livraison doit la suivre en continu.
+>
+> Une app météo a besoin de la position **une fois**, approximative. Une app de livraison doit suivre le livreur **en continu**, avec précision.
 
-## 🔃 2.2.3 Capteurs de mouvement et orientation
-Les capteurs de mouvement permettent au smartphone de **détecter son orientation et ses déplacements dans l'espace.**
-Ils sont essentiels pour de nombreuses applications interactives et immersives.
+## 🔃 2.2.3 Mouvement et orientation
+Les capteurs de mouvement permettent au téléphone de savoir **comment il bouge** et **dans quel sens il est tenu**.
 
 ### 📡 Les principaux capteurs
-| Capteur           | Fonction                                                 | Exemple d’utilisation                        |
-| ----------------- | -------------------------------------------------------- | -------------------------------------------- |
-| **Accéléromètre** | Mesure les accélérations linéaires (chocs, inclinaisons) | Comptage de pas, rotation d’écran            |
-| **Gyroscope**     | Mesure la rotation autour des axes X, Y, Z               | Jeux, réalité virtuelle, stabilisation photo |
-| **Magnétomètre**  | Détecte le champ magnétique terrestre                    | Boussole, orientation géographique           |
+| Capteur | Ce qu'il mesure | Exemple d'utilisation |
+| --- | --- | --- |
+| **Accéléromètre** | Les accélérations, y compris la pesanteur | Compter les pas, détecter une chute, tourner l'écran |
+| **Gyroscope** | La vitesse de rotation autour des trois axes | Jeux, photos panoramiques, stabilisation vidéo |
+| **Magnétomètre** | Le champ magnétique terrestre | Boussole, orientation de la carte |
+| **Baromètre** | La pression de l'air | Altitude, étages montés, dénivelé |
 
-Ces capteurs fonctionnent souvent **ensemble**, afin d'offrir une mesure complète du mouvement.
+Ces capteurs travaillent **ensemble** : le système les combine pour donner une orientation fiable.
 
-::: details **💡 Exemple concret :** {open}
-- Un jeu mobile où l'on dirige une bille en inclinant le téléphone.
-- Un casque de réalité augmentée qui suit les mouvements de la tête.
-- L'auto-rotation d'un écran entre les modes portait et paysage.
+::: details **💡 Exemples concrets** {open}
+- Un jeu où l'on dirige une bille en inclinant le téléphone.
+- La détection de chute de certaines montres, qui appelle les secours.
+- La rotation automatique de l'écran entre portrait et paysage.
 :::
 
-### 🔧 APIs associées
-| Plateforme  | API / Service       | Description                                                      |
-| ----------- | ------------------- | ---------------------------------------------------------------- |
-| **Android** | `SensorManager`     | Interface centrale pour accéder à tous les capteurs matériels.   |
-| **iOS**     | `CoreMotion`        | Fournit des données sur les mouvements et l’orientation.         |
-| **Web**     | `DeviceMotionEvent` | Permet de lire l’accélération et la rotation dans le navigateur. |
+### 🔧 API et plugins
+| Plateforme | API ou plugin | Rôle |
+| --- | --- | --- |
+| **Android** | `SensorManager` | Accès à tous les capteurs matériels |
+| **iOS** | Core Motion | Mouvements, orientation, podomètre, altimètre |
+| **Capacitor** | `@capacitor/motion` | Accélération et orientation |
+| **Flutter** | `sensors_plus` | Accéléromètre, gyroscope, magnétomètre, baromètre |
+| **Web** | `DeviceMotionEvent`, `DeviceOrientationEvent` | Mouvement et orientation depuis le navigateur |
 
-::: warning **⚠️ À noter**
-Ces capteurs peuvent être très sensibles : un rafraîchissement trop fréquent consomme de l'énergie et peut réduire l'autonomie du téléphone.
-Il est recommandé de **limiter la fréquence de capture** (ex. 30 à 60 Hz selon le besoin).
+::: tip **🌐 Même une page web peut lire le mouvement**
+Une page web peut lire l'accéléromètre et le gyroscope. Sur iPhone, il faut en plus **demander l'autorisation**, et seulement après une action de l'utilisateur, par exemple un appui sur un bouton « Activer les mouvements ».
 :::
-> **👨‍💻 Conseil développeur**
-> 
-> Utilisez la moyenne des mesures plutôt qu'une lecture brute pour éviter les oscillations parasites.
 
-## 🔊 2.2.4 Capteurs audio, photo et vidéo
-Les smartphones disposent également de capteurs multimédias puissants : **caméras**, **microphones** et **haut-parleurs**, voire plusieurs capteurs photo selon les modèles.
-Ces éléments permettent une interaction directe entr el'utilisateur et le monde physique.
+::: warning **⚠️ Batterie**
+Lire un capteur des dizaines de fois par seconde consomme de l'énergie. On choisit la **fréquence** selon le besoin (un podomètre n'a pas besoin de la fréquence d'un jeu) et on **arrête la lecture** quand l'écran concerné n'est plus affiché.
+:::
+
+## 🔊 2.2.4 Caméra et micro
+Les **caméras** et les **micros** sont les capteurs les plus riches du téléphone, et aussi les plus sensibles pour la vie privée.
 
 ### 📸 Caméra
-- Capture photo et vidéo haute définition.
-- Détection de visage, codes-barres, objets.
-- Utilisation en **réalité augmentée** (AR).
+- Photo et vidéo.
+- Lecture de **codes QR** et de codes-barres.
+- Reconnaissance de texte, de visages, d'objets.
+- **Réalité augmentée** : placer un objet virtuel dans la pièce.
 
-#### 🔧 APIs correspondantes
-| Plateforme            | API principale | Exemple d’utilisation                    |
-|-----------------------|----------------|------------------------------------------|
-| **Android**           | `CameraX`      | Accès simplifié à la caméra              |
-| **iOS**               | `AVFoundation` | Gestion avancée de la capture multimédia |
-| **Capacitor / Ionic** | `Camera`       | Prise de photo/vidéo via un pont natif.  |
-| **Flutter**           | `camera`       | Plugin pour accéder à la caméra.         |
+| Plateforme | API ou plugin | Rôle |
+| --- | --- | --- |
+| **Android** | CameraX | Accès simplifié à la caméra |
+| **iOS** | AVFoundation | Capture photo, vidéo et audio |
+| **Capacitor** | `@capacitor/camera`, `@capacitor/barcode-scanner` | Prendre ou choisir une photo, scanner un code |
+| **Flutter** | `camera` | Accès à la caméra |
 
-> **💬 Exemples :** Google Lens, Snapchat, ou les applications de scan de documents (Microsoft Lens, Genius Scan).
+> **💬 Exemples :** Google Lens, Snapchat, les apps de scan de documents.
 
-### 🎤 Microphone
-- Enregistrement vocal, appels, visioconférence.
-- Reconnaissance vocale (Google Voice, Siri).
-- Analyse de bruit ambiant, détection de mots-clés.
+### 🎤 Micro
+- Messages vocaux, appels, visioconférence.
+- Mesure du bruit ambiant.
+- Reconnaissance de musique (Shazam).
 
-#### 🔧 APIs correspondantes
-| Plateforme            | API principale    | Exemple d’utilisation                  |
-|-----------------------|-------------------|----------------------------------------|
-| **Android**           | `MediaRecorder`   | Enregistrement audio de haute qualité. |
-| **iOS**               | `AVAudioRecorder` | Capture audio avec options avancées.   |
-| **Capacitor / Ionic** | `VoiceRecorder`   |                                        | Enregistrement vocal via un pont natif.          |
-| **Flutter**           | `audio_recorder`  | Plugin pour enregistrer de l’audio.    |
+| Plateforme | API ou plugin | Rôle |
+| --- | --- | --- |
+| **Android** | `MediaRecorder` | Enregistrement audio |
+| **iOS** | `AVAudioRecorder` | Enregistrement audio |
+| **Capacitor** | plugin communautaire (ex. `capacitor-voice-recorder`) | Enregistrement audio |
+| **Flutter** | `record` | Enregistrement audio |
 
-> **💬 Exemples :** une application de dictée vocale qui convertie la parole en texte, ou une app de reconnaissance musicale comme Shazam.
-
-### 👍 Bonnes pratiques et accessibilités
-- Toujours demander la **permission explicite** avant d'activer la caméra ou le micro.
-- Fournir un **signal visuel** (icône, vocant, vibration) indiquant que le capteure est en cours d'utilisation.
-- Prévoir des **alternatives accessibles** : sous-titres, commandes vocales, transcriptions automatiques.
-> 🎯 Une app respectueuse de la vie privée est une app à laquelle les utilisateurs font confiance !
-
-::: details **🟢🟠Les "pastilles" de couleurs iPhone lorsqu'on utilise le micro ou la caméra**
+::: details **🟢🟠 Les pastilles de couleur sur iPhone quand le micro ou la caméra sont utilisés**
 #### Caméra en utilisation
 ![ios-camera.png](/2.2/ios-camera.png)
 #### Micro en utilisation
@@ -156,116 +149,175 @@ Ces éléments permettent une interaction directe entr el'utilisateur et le mond
 ![ios-capteurs-used-2.jpg](/2.2/ios-capteurs-used-2.jpg)
 :::
 
-## 🌡️ 2.2.5 Autres capteurs et contexte d'usage
-En plus de la géolocalisation, du mouvement ou du multimédia, les smartphones intègrent de nombreus **capteurs complémentaireS** qui enrichissent les interactions et améliorent l'expérience utilisateur.
+Android affiche lui aussi un indicateur vert en haut de l'écran quand la caméra ou le micro sont utilisés.
 
-### 📱 Exemples de capteurs supplémentaires
-| Capteur                    | Fonction                                          | Exemple d’utilisation                          |
-|----------------------------|---------------------------------------------------|------------------------------------------------|
-| **Proximité**              | Détecte un objet proche de l’écran                | Éteindre l’écran pendant un appel téléphonique |
-| **Lumière ambiante**       | Mesure la luminosité environnante                 | Ajustement automatique de la luminosité        |
-| **Biométrique**            | Reconnaissance d’empreinte ou faciale             | Sécurité et déverrouillage                     |
-| **Baromètre / Pression**   | Mesure la pression atmosphérique                  | Calcul d’altitude, météo locale                |
-| **Température / Humidité** | Capteurs intégrés sur certains modèles ou montres | Météo, confort, santé                          |
-| **Capteurs de santé**      | Rythme cardiaque, SpO₂, nombre de pas             | Suivi sportif, bien-être, alertes santé        |
+## 🗣️ 2.2.5 Reconnaissance et synthèse vocale
+La voix est une fonction à part entière : le téléphone peut **comprendre** ce qu'on dit et **parler**.
 
-::: details **💡 Exemple concret :** {open}
-Une montre connectée envoie les données de fréquence cardiaque au smartphone via Bluetooth. L'application peut ainsi afficher un graphique d'évolution ou envoyer une alerte si le rythme dépasse un seuil critique.
+| Fonction | Ce qu'elle fait | Exemples |
+| --- | --- | --- |
+| **Reconnaissance vocale** (parole vers texte) | Transforme ce que dit l'utilisateur en texte | Dictée d'un message, commandes vocales, sous-titres automatiques |
+| **Synthèse vocale** (texte vers parole) | Lit un texte à voix haute | Annonces d'un GPS, coach de course, lecteur d'écran pour les personnes malvoyantes |
+
+| Plateforme | Reconnaissance vocale | Synthèse vocale |
+| --- | --- | --- |
+| **Android** | `SpeechRecognizer` | `TextToSpeech` |
+| **iOS** | Speech (`SFSpeechRecognizer`) | `AVSpeechSynthesizer` |
+| **Capacitor** | `@capacitor-community/speech-recognition` | `@capacitor-community/text-to-speech` |
+| **Flutter** | `speech_to_text` | `flutter_tts` |
+| **Web** | Web Speech API, prise en charge partielle selon le navigateur | Web Speech API (`speechSynthesis`) |
+
+::: tip **♿ Lien avec l'accessibilité (1.2)**
+La voix rend une app utilisable sans regarder l'écran ou sans taper : en conduisant, en courant, ou pour une personne malvoyante. Les lecteurs d'écran (VoiceOver sur iPhone, TalkBack sur Android) reposent sur la synthèse vocale.
 :::
 
-### ⚙️ Contexte d'usage
+## 📳 2.2.6 Les actionneurs : quand le téléphone agit
+Un **capteur** permet au téléphone de **percevoir**. Un **actionneur** lui permet d'**agir** sur le monde ou sur l'utilisateur.
 
-Ces capteurs jouent un rôle important dans :
-- Les **applications de santé connectée** (Apple Health, Samsung Health).
-- Les **solutions domotiques** (capteurs de présence, température, humidité).
-- Les **systèmes de sécurité** (empreintes, reconnaissance faciale).
-- Les **appareisl portables (wearables)**, tels que montres ou bracelets connectés.
-> 🎯 L'objectif de ces capteurs est de rendre l'expérience plus **personnalisée**, **intelligente** et **contextuelle**.
+| Actionneur | Ce qu'il fait | Exemple d'utilisation |
+| --- | --- | --- |
+| **Moteur de vibration** (retour haptique) | Une vibration courte ou un motif | Confirmer une action, signaler un kilomètre, un « clic » sous le doigt |
+| **Haut-parleur** | Un son ou une voix | Alarme, annonce vocale, sonnerie |
+| **Flash** | De la lumière | Lampe de poche, signal lumineux |
+| **Écran** | Couleur, luminosité, animation | Retour visuel, mode nuit |
+| **Notifications** | Un message, un son, une vibration, même app fermée | Rappel, message reçu, livraison en approche |
 
-## 🔒 2.2.6 Sécurité, permissions et respect de la vie privée
-L'accès aux capteurs d'un appareil implique souvent la manipulation de **données sensibles** : position, son, image, rythme cardiaque, etc.
-Une mauvaise gestion des permissions peut compromettre la **confidentialité** ou la **sécurité** des utilisateurs.
+| Plateforme | Vibration | Notifications |
+| --- | --- | --- |
+| **Android** | `VibratorManager` | `NotificationManager` |
+| **iOS** | Core Haptics, `UIFeedbackGenerator` | User Notifications |
+| **Capacitor** | `@capacitor/haptics` | `@capacitor/local-notifications`, `@capacitor/push-notifications` |
+| **Web** | Vibration API : Chrome sur Android, **pas sur iPhone** | Notifications push : oui, sur iPhone seulement si la PWA est sur l'écran d'accueil |
 
-### ⚠️ Permissions d'accès
-Chaque système d'exploitation (Android, iOS) impose un **modèle d'autorisation** :
-- Les permissions doivent être **déclarées** dans le code.
-- L'utilisateur doit les **valider explicitement** à l'installation ou lors de l'utilisation.
-- Il peut **les révoquer à tout moment** dans les paramètres.
+::: tip **👍 Un bon retour haptique**
+Le retour haptique doit **confirmer** une action (un paiement validé, un objet déplacé), pas déranger. Trop de vibrations fatiguent et vident la batterie. Sur iPhone, l'utilisateur peut couper les vibrations du système : l'app ne doit jamais compter **uniquement** sur elles pour transmettre une information.
+:::
 
-::: details **💡 Exemples concrets :** {open}
-> "Autoriser l'accès à la localisation pendant l'utilisation de l'application ?"
+## 🌡️ 2.2.7 Autres capteurs et fonctions spéciales
+
+### 📱 Capteurs complémentaires
+| Capteur | Ce qu'il mesure | Exemple d'utilisation |
+| --- | --- | --- |
+| **Proximité** | Un objet proche de l'écran | Éteindre l'écran pendant un appel |
+| **Lumière ambiante** | La luminosité autour | Régler automatiquement la luminosité |
+| **Biométrie** | Empreinte digitale, visage (Face ID) | Déverrouiller, se connecter à une app bancaire, valider un paiement |
+| **Capteurs de santé** (souvent sur la montre) | Fréquence cardiaque, oxygène dans le sang, pas | Suivi sportif, alertes santé |
+
+### 📡 Fonctions de communication
+| Fonction | Principe | Exemple d'utilisation |
+| --- | --- | --- |
+| **NFC** | Échange sans contact à quelques centimètres | Payer avec Apple Pay ou Google Wallet, lire une étiquette ou une carte |
+| **Bluetooth** | Connexion sans fil à quelques mètres | Montre, écouteurs, cardiofréquencemètre, objets connectés |
+
+::: details **💡 Exemple concret** {open}
+Une montre connectée mesure la fréquence cardiaque et l'envoie au téléphone par **Bluetooth**. L'app affiche un graphique et **vibre** si le rythme dépasse un seuil. Un capteur, une communication et un actionneur travaillent ensemble.
+:::
+
+::: tip **🧪 Pour votre projet**
+La page [Capteurs et plugins](/atelier/capteurs-plugins) de l'atelier liste les plugins Capacitor que vous pouvez utiliser, avec leur difficulté et les pièges connus (par exemple pour les données santé).
+:::
+
+## 🧱 2.2.8 Ce qu'on peut utiliser selon le type d'app
+Le **type d'application** (chapitre 2.1) décide de ce que l'app peut utiliser. Une app web ou une PWA passe par le navigateur, qui donne un accès limité, surtout sur iPhone. Une app hybride, cross-plateforme ou native passe par les API du système.
+
+| Fonction | Web / PWA | Hybride (Capacitor) | Cross-plateforme et native |
+| --- | --- | --- | --- |
+| Position, écran ouvert | ✅ | ✅ | ✅ |
+| Position en arrière-plan (écran verrouillé) | ❌ | ⚠️ avec un plugin communautaire | ✅ |
+| Caméra, micro | ✅ | ✅ | ✅ |
+| Mouvement (accéléromètre, gyroscope) | ✅ (autorisation sur iPhone) | ✅ | ✅ |
+| Vibration | ⚠️ Android seulement | ✅ | ✅ |
+| Notifications push | ⚠️ sur iPhone, seulement installée sur l'écran d'accueil | ✅ | ✅ |
+| Reconnaissance vocale | ⚠️ selon le navigateur | ✅ avec un plugin | ✅ |
+| Bluetooth | ⚠️ Chrome sur Android, pas sur iPhone | ✅ avec un plugin | ✅ |
+| NFC | ⚠️ Chrome sur Android, pas sur iPhone | ✅ avec un plugin | ✅ |
+| Biométrie (Face ID, empreinte) | ⚠️ seulement pour se connecter (passkeys) | ✅ avec un plugin | ✅ |
+| App de montre | ❌ | ❌ | ✅ en natif (Swift, Kotlin) |
+
+✅ possible · ⚠️ possible avec des limites · ❌ impossible
+
+> **💬 Retour au 2.1**
 >
-> "Autoriser l'accès à la caméra ?"
-:::
+> C'est souvent **une seule fonction** qui décide du type d'app. Une app qui doit suivre un coureur pendant des heures, écran verrouillé, ne peut pas être une PWA.
 
-### 👍 Bonnes pratiques
-1. **Principe de minimisation** : ne demander qu'une personne quand elle est réellement nécessaire.
-2. **Transparence** : expliquer pourquoi la donnée est utilisée ("Nous avons besoin de votre position pour afficher la météo locale").
-3. **Sécurité des données** : chiffrer les informations sensibles (GPS, biométrie, audio).
-4. **Révocation** : prévoir des comportements adaptés si l'utilisateur refuse une autorisation.
-5. **Test utilisateur** : vérifier que l'application reste fonctionnelle avec des permissions limitées.
+## 🔒 2.2.9 Permissions et vie privée
+Les capteurs donnent accès à des **données sensibles** : où l'on est, ce que l'on dit, ce que l'on voit, notre santé. Le système protège ces données par des **permissions**, et la loi encadre ce que l'entreprise en fait.
 
-### 📘 Cadre légal et éthique
-En Europe, le **RGPD (Règlement Général sur la Protection des Données)** encadre la collecte et l'utilisation des données personnelles.
-Les développeurs doivent : 
-- Obtenir le **consentement explicite** avant toute collecte.
-- Garantir la **sécurité** et la **confidentialité** des données.
-- Permettre à l'utilisateur de **supprimer ses données** sur demande.
-::: details **💡 Exemple concret :** {open}
-Une application de météo doit justifier son accès à la position GPS pour obtenir la météo locale, mais cesser de suivre l'utilisateur une fois fermée.
+### ⚠️ Les permissions du système
+- L'app **déclare** dans son code ce dont elle a besoin (par ex. `Info.plist` sur iOS, `AndroidManifest.xml` sur Android).
+- L'utilisateur **accepte ou refuse** au moment où l'app en a besoin, pas à l'installation.
+- Il peut **changer d'avis** à tout moment dans les réglages.
+
+Les systèmes donnent de plus en plus de choix à l'utilisateur :
+
+| Option | Android | iOS |
+| --- | --- | --- |
+| Autoriser **une seule fois** | Depuis Android 11 (position, micro, caméra) | « Autoriser une fois » pour la position |
+| Position **approximative** au lieu de précise | Depuis Android 12 | Interrupteur « Position exacte » |
+| Accès à **quelques photos** seulement | Accès partiel aux photos | Accès limité aux photos |
+| Permission pour les **notifications** | Depuis Android 13 | Depuis toujours |
+
+::: warning **⚠️ Un refus de trop**
+Sur Android, si l'utilisateur refuse deux fois la même permission, le système ne lui repose plus la question : il doit aller lui-même dans les réglages. L'app doit donc **expliquer avant de demander**, et continuer à fonctionner si la réponse est non.
 :::
-> 🥇 **Règle d'or** : toujours traiter la donnée comme si c'était la vôtre.
 
 ::: details **❓ Permissions iOS**
-#### Demande de permissions
+#### Demande de permission
 ![pokemongo-permission.png](/2.2/pokemongo-permission.png)
 
-#### Trouver les applications par services utilisés
+#### Retrouver les apps par service utilisé
 ![ios-confidentiality.gif](/2.2/ios-confidentiality.gif)
 :::
 
-## 🧩 2.2.7 Activités pédagogiques
-### 🧠 Exercice 1 - Identifier les capteurs
-Utilisez les paramètres de votre smartphone ou une application comme _Sensor Box_ pour repérer les capteurs disponibles.
+### 👍 Bonnes pratiques
+1. **Minimisation** : ne demander une permission que si elle est vraiment nécessaire, et au moment où elle sert.
+2. **Transparence** : expliquer pourquoi (« Nous avons besoin de votre position pour afficher la météo de l'endroit où vous êtes »).
+3. **Plan B** : prévoir ce que fait l'app si l'utilisateur refuse (saisir une ville à la main, par exemple).
+4. **Sécurité** : protéger les données sensibles (position, voix, santé) et ne pas les garder plus longtemps que nécessaire.
+5. **Test** : vérifier que l'app reste utilisable avec des permissions refusées ou limitées.
 
-Pour Android :
-- [Physics Toolbox Sensor Suite](https://play.google.com/store/apps/details?id=com.chrystianvieyra.physicstoolboxsuite)
-- [Sensor Box](https://play.google.com/store/apps/details?id=com.nirmallabs.sensorbox&hl=fr_CH)
+### 📘 Cadre légal : nLPD et RGPD
+En Suisse, c'est la **loi fédérale sur la protection des données (nLPD)** qui s'applique, en vigueur depuis le 1er septembre 2023. Si l'app vise aussi des utilisateurs dans l'Union européenne, le **RGPD** s'applique en plus.
 
-Pour iOS :
-- [Physics Toolbox Sensor Suite](https://apps.apple.com/us/app/physics-toolbox-sensor-suite/id1128914250)
+La nLPD repose sur des **principes** que l'entreprise doit respecter : licéité, bonne foi, **proportionnalité** (ne collecter que ce qui est nécessaire), **transparence** (dire ce qu'on collecte et pourquoi), exactitude, **finalité** (n'utiliser les données que pour le but annoncé) et sécurité.
 
-> ➡️ Quels types de données collectent-ils ?
-> 
-> ➡️ Quelles applications de votre téléphone les utilisent ?
-> 
-> ➡️ Quelles autorisations leurs sont demandées ?
+::: tip **🤔 Permission ou consentement ?**
+La fenêtre « Autoriser l'accès à la position ? » est une **permission du système**. Ce n'est pas la même chose que le **consentement** au sens de la loi. En Suisse, une entreprise n'a pas besoin du consentement pour chaque traitement de données : elle doit surtout **respecter les principes** ci-dessus. Le RGPD est plus strict : chaque traitement doit avoir une base légale, et le consentement n'est qu'une des six possibles (les autres sont par exemple le contrat ou l'obligation légale).
 
-### 🗺️ Exercice 2 - Étude de cas : géolocalisation et vie privée
-Cas fictif : une application de sport collecte les déplacements de ses utilisateurs pour améliorer les recommandations d'itinéraires.
-> ➡️ Quels capteurs sont sollicités ?
-> 
-> ➡️ Quels risques de confidentialité identifiez-vous ?
-> 
-> ➡️ Comment pourriez-vous limiter ces risques (anonymisation, consentement, mode hors-ligne) ?
+Exemple : une app de livraison n'a pas besoin de votre consentement pour utiliser votre adresse, puisqu'elle en a besoin pour vous livrer.
+:::
 
-### 🎮 Exercice 3 - Concevoir une app sensorielle
-Imaginez une mini-application utilisant au moins **deux capteurs** (ex. caméra + accéléromètre).
-> ➡️ Décrivez son fonctionnement et ses besoins en permissions.
-> 
-> ➡️ Proposez une idée de retour visuel ou sonor pour rendre l'expérience intuitive.
+> 🥇 **Règle d'or** : traitez les données de vos utilisateurs comme si c'étaient les vôtres.
 
-_💬 Exemple : une app qui fait "vibrer" le téléphone quand un objet est détecté trop proche de la caméra._
+## 🧩 2.2.10 Exercice : la boîte à outils des capteurs
+*En classe, 10 à 15 minutes. Pas de rendu : testez, comparez, amusez-vous.*
 
-## 🔗 2.2.8 Références et ressources
-- **[Android Developers - Sensors Overview](https://developer.android.com/guide/topics/sensors)**
-- **[Apple Developer - Core Motion](https://developer-apple.com/documentation/coremotion)**
-- **[Capacitor Documentation - Geolocation plugin](https://capacitorjs.com/docs/apis/geolocation)**
-- **[Flutter - Sensors and Camera Packages](https://pub.dev/)**
-- **[W3C - Device and Sensors APIs](https://www.w3.org/TR/)**
+Installez **Physics Toolbox Sensor Suite** :
+- [Android (Google Play)](https://play.google.com/store/apps/details?id=com.chrystianvieyra.physicstoolboxsuite)
+- [iPhone (App Store)](https://apps.apple.com/app/id1128914250)
+
+Puis relevez un maximum de défis :
+- **Chute libre** : laissez tomber un téléphone (au-dessus d'un coussin !) et observez l'accéléromètre. Que vaut l'accélération pendant la chute ?
+- **Qui claque des doigts le plus fort ?** Le sonomètre départage la classe.
+- **Générateur de son** : jusqu'à quelle fréquence entendez-vous encore le son ? Et l'enseignant ?
+- **Boussole affolée** : approchez le téléphone d'un objet en métal ou d'un aimant. Que fait le magnétomètre ?
+- **Ascenseur ou escaliers** : le baromètre voit-il la différence entre deux étages ?
+- **Lampe de poche** : éclairez le capteur de lumière d'un camarade avec un flash.
+- **Toupie** : faites tourner le téléphone à plat sur la table. Que mesure le gyroscope ?
+
+> ➡️ Comparez un iPhone et un Android : voyez-vous **les mêmes capteurs** dans l'app ? Pourquoi, à votre avis ?
+
+## 🔗 2.2.11 Références et ressources
+- [Android Developers – Vue d'ensemble des capteurs](https://developer.android.com/guide/topics/sensors/sensors_overview)
+- [Android Developers – Permissions de localisation](https://developer.android.com/develop/sensors-and-location/location/permissions/runtime)
+- [Android Developers – Permission des notifications (Android 13)](https://developer.android.com/develop/ui/views/notifications/notification-permission)
+- [Apple Developer – Core Motion](https://developer.apple.com/documentation/coremotion)
+- [Capacitor – Liste des plugins officiels](https://capacitorjs.com/docs/apis)
+- [MDN – DeviceMotionEvent.requestPermission()](https://developer.mozilla.org/en-US/docs/Web/API/DeviceMotionEvent/requestPermission_static)
+- [Can I use – Vibration API](https://caniuse.com/vibration), [Web Bluetooth](https://caniuse.com/web-bluetooth), [Web NFC](https://caniuse.com/webnfc), [Reconnaissance vocale](https://caniuse.com/speech-recognition)
+- [Office fédéral de la justice – FAQ sur la nouvelle loi sur la protection des données](https://www.bj.admin.ch/dam/bj/fr/data/staat/datenschutz/faq-dsr.pdf.download.pdf/faq-dsr-f.pdf)
 
 ## 📔 TL;DR
 ::: details Récapitulatif du chapitre {open}
-Ce chapitre présente les capteurs mobiles (géolocalisation, mouvement, audio/vidéo, biométrie, etc.) et leurs usages. Il donne les APIs principales et les bonnes pratiques d’optimisation énergie. Il insiste sur les permissions, la sécurité et le respect de la vie privée.
+Un smartphone **perçoit** grâce à ses capteurs (position, mouvement, caméra, micro, baromètre, biométrie) et **agit** grâce à ses actionneurs (vibration, son, flash, notifications). Il peut aussi **comprendre** et **produire** la parole. Le **type d'app** limite ce qu'on peut utiliser : une PWA n'a pas la position en arrière-plan, ni la vibration ou le Bluetooth sur iPhone. Chaque capteur sensible passe par une **permission**, demandée au bon moment et expliquée. Côté loi, la **nLPD** s'applique en Suisse (et le RGPD pour l'Europe) : collecter le minimum, dire pourquoi, protéger les données.
 :::
-
