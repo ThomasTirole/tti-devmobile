@@ -1,193 +1,199 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1150" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
 <title>Installer une PWA sur iPhone et sur Android</title>
-<rect width="1200" height="780" fill="#f4f1ea"/>
-<text x="40" y="52" font-size="30" font-weight="700" fill="#141414">Installer une PWA en 5 étapes</text>
-<text x="40" y="80" font-size="16" fill="#444">Exemple : starbucks.com. Aucune étape ne passe par un store.</text>
-<rect x="40" y="108" width="1120" height="296" fill="none" stroke="#141414" stroke-width="3"/>
-<rect x="40" y="108" width="190" height="34" fill="#141414"/>
-<text x="54" y="131" font-size="17" font-weight="700" fill="#8fc8f7">iPhone · Safari</text>
-<rect x="72" y="148" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="82" y="166" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="122" y="155" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="90" y="172" width="94" height="40" fill="#8fc8f7"/>
-<rect x="90" y="220" width="70" height="8" fill="#ddd"/>
-<rect x="90" y="234" width="84" height="8" fill="#ddd"/>
-<rect x="90" y="248" width="60" height="8" fill="#ddd"/>
-<rect x="88" y="310" width="98" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
-<text x="96" y="324" font-size="10" fill="#141414">starbucks.com</text>
-<rect x="62" y="138" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="79" y="162" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">1</text>
-<text x="137" y="376" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Ouvrir starbucks.com</text>
-<text x="137" y="393" font-size="13" text-anchor="middle" fill="#333">dans Safari</text>
-<polygon points="222,245 262,255 222,265" fill="#141414"/>
-<rect x="297" y="148" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="307" y="166" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="347" y="155" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="315" y="172" width="94" height="40" fill="#8fc8f7"/>
-<rect x="315" y="220" width="70" height="8" fill="#ddd"/>
-<rect x="315" y="234" width="84" height="8" fill="#ddd"/>
-<rect x="315" y="248" width="60" height="8" fill="#ddd"/>
-<rect x="313" y="310" width="98" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
-<text x="321" y="324" font-size="10" fill="#141414">starbucks.com</text>
-<rect x="383" y="312" width="24" height="16" rx="8" fill="#fff" stroke="#141414" stroke-width="1.5"/>
-<text x="395" y="324" font-size="12" text-anchor="middle" fill="#141414">···</text>
-<circle cx="395" cy="320" r="14" fill="none" stroke="#e0412b" stroke-width="3"/>
-<rect x="287" y="138" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="304" y="162" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">2</text>
-<text x="362" y="376" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Toucher ···</text>
-<text x="362" y="393" font-size="13" text-anchor="middle" fill="#333">puis Partager</text>
-<polygon points="447,245 487,255 447,265" fill="#141414"/>
-<rect x="522" y="148" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="532" y="166" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="572" y="155" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="540" y="172" width="94" height="40" fill="#8fc8f7"/>
-<rect x="540" y="220" width="70" height="8" fill="#ddd"/>
-<rect x="540" y="234" width="84" height="8" fill="#ddd"/>
-<rect x="540" y="248" width="60" height="8" fill="#ddd"/>
-<rect x="532" y="216" width="110" height="100" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
-<rect x="537" y="226" width="100" height="18" fill="#ffffff" stroke="#141414" stroke-width="1"/>
-<text x="541" y="239" font-size="7.6" fill="#141414">Copier</text>
-<rect x="537" y="248" width="100" height="18" fill="#ffffff" stroke="#141414" stroke-width="1"/>
-<text x="541" y="261" font-size="7.6" fill="#141414">Ajouter aux signets</text>
-<rect x="537" y="270" width="100" height="18" fill="#f2b33d" stroke="#141414" stroke-width="1"/>
-<text x="541" y="283" font-size="7.6" fill="#141414">Ajouter à l'écran d'accueil</text>
-<rect x="537" y="292" width="100" height="18" fill="#ffffff" stroke="#141414" stroke-width="1"/>
-<text x="541" y="305" font-size="7.6" fill="#141414">Imprimer</text>
-<rect x="512" y="138" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="529" y="162" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">3</text>
-<text x="587" y="376" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Ajouter à l'écran</text>
-<text x="587" y="393" font-size="13" text-anchor="middle" fill="#333">d'accueil</text>
-<polygon points="672,245 712,255 672,265" fill="#141414"/>
-<rect x="747" y="148" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="757" y="166" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="797" y="155" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="765" y="186" width="94" height="94" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
-<rect x="795" y="196" width="34" height="34" rx="8" fill="#00704a" stroke="#141414" stroke-width="2"/>
-<text x="769" y="250" font-size="7.6" fill="#141414">Ouvrir comme web app</text>
-<rect x="827" y="258" width="26" height="14" rx="7" fill="#34c759" stroke="#141414" stroke-width="1.5"/>
-<circle cx="846" cy="265" r="5" fill="#fff"/>
-<rect x="787" y="294" width="50" height="20" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
-<text x="812" y="308" font-size="10" font-weight="700" text-anchor="middle" fill="#141414">Ajouter</text>
-<circle cx="840" cy="265" r="14" fill="none" stroke="#e0412b" stroke-width="3"/>
-<rect x="737" y="138" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="754" y="162" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">4</text>
-<text x="812" y="376" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">« Ouvrir comme web app »</text>
-<text x="812" y="393" font-size="13" text-anchor="middle" fill="#333">activé, puis Ajouter</text>
-<polygon points="897,245 937,255 897,265" fill="#141414"/>
-<rect x="972" y="148" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="982" y="166" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="1022" y="155" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="994" y="182" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="182" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1058" y="182" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="994" y="218" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="218" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1058" y="218" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="994" y="254" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="254" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1058" y="254" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="290" width="22" height="22" rx="5" fill="#00704a" stroke="#141414" stroke-width="2"/>
-<circle cx="1037" cy="301" r="6" fill="#fff"/>
-<text x="1037" y="326" font-size="8" text-anchor="middle" fill="#141414">Starbucks</text>
-<circle cx="1037" cy="301" r="19" fill="none" stroke="#e0412b" stroke-width="3"/>
-<rect x="962" y="138" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="979" y="162" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">5</text>
-<text x="1037" y="376" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Lancer l'app</text>
-<text x="1037" y="393" font-size="13" text-anchor="middle" fill="#333">depuis l'écran d'accueil</text>
-<rect x="40" y="428" width="1120" height="296" fill="none" stroke="#141414" stroke-width="3"/>
-<rect x="40" y="428" width="190" height="34" fill="#141414"/>
-<text x="54" y="451" font-size="17" font-weight="700" fill="#8fc8f7">Android · Chrome</text>
-<rect x="72" y="468" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="82" y="486" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="122" y="475" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="90" y="516" width="94" height="40" fill="#8fc8f7"/>
-<rect x="90" y="564" width="70" height="8" fill="#ddd"/>
-<rect x="90" y="578" width="84" height="8" fill="#ddd"/>
-<rect x="90" y="592" width="60" height="8" fill="#ddd"/>
-<rect x="88" y="490" width="98" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
-<text x="96" y="504" font-size="10" fill="#141414">starbucks.com</text>
-<rect x="62" y="458" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="79" y="482" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">1</text>
-<text x="137" y="696" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Ouvrir starbucks.com</text>
-<text x="137" y="713" font-size="13" text-anchor="middle" fill="#333">dans Chrome</text>
-<polygon points="222,565 262,575 222,585" fill="#141414"/>
-<rect x="297" y="468" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="307" y="486" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="347" y="475" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="315" y="516" width="94" height="40" fill="#8fc8f7"/>
-<rect x="315" y="564" width="70" height="8" fill="#ddd"/>
-<rect x="315" y="578" width="84" height="8" fill="#ddd"/>
-<rect x="315" y="592" width="60" height="8" fill="#ddd"/>
-<rect x="313" y="490" width="80" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
-<text x="319" y="504" font-size="10" fill="#141414">starbucks.com</text>
-<text x="404" y="506" font-size="18" font-weight="700" text-anchor="middle" fill="#141414">⋮</text>
-<circle cx="404" cy="500" r="13" fill="none" stroke="#e0412b" stroke-width="3"/>
-<rect x="287" y="458" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="304" y="482" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">2</text>
-<text x="362" y="696" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Toucher ⋮</text>
-<text x="362" y="713" font-size="13" text-anchor="middle" fill="#333">en haut à droite</text>
-<polygon points="447,565 487,575 447,585" fill="#141414"/>
-<rect x="522" y="468" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="532" y="486" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="572" y="475" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="540" y="516" width="94" height="40" fill="#8fc8f7"/>
-<rect x="540" y="564" width="70" height="8" fill="#ddd"/>
-<rect x="540" y="578" width="84" height="8" fill="#ddd"/>
-<rect x="540" y="592" width="60" height="8" fill="#ddd"/>
-<rect x="534" y="490" width="106" height="112" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
-<rect x="537" y="496" width="100" height="17" fill="#fff" stroke="#141414" stroke-width="1"/>
-<text x="540" y="508" font-size="6.9" fill="#141414">Nouvel onglet</text>
-<rect x="537" y="517" width="100" height="17" fill="#fff" stroke="#141414" stroke-width="1"/>
-<text x="540" y="529" font-size="6.9" fill="#141414">Historique</text>
-<rect x="537" y="538" width="100" height="17" fill="#fff" stroke="#141414" stroke-width="1"/>
-<text x="540" y="550" font-size="6.9" fill="#141414">Partager…</text>
-<rect x="537" y="559" width="100" height="17" fill="#f2b33d" stroke="#141414" stroke-width="1"/>
-<text x="540" y="571" font-size="6.9" fill="#141414">Installer et créer un raccourci</text>
-<rect x="537" y="580" width="100" height="17" fill="#fff" stroke="#141414" stroke-width="1"/>
-<text x="540" y="592" font-size="6.9" fill="#141414">Paramètres</text>
-<rect x="512" y="458" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="529" y="482" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">3</text>
-<text x="587" y="696" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">« Installer et créer</text>
-<text x="587" y="713" font-size="13" text-anchor="middle" fill="#333">un raccourci »</text>
-<polygon points="672,565 712,575 672,585" fill="#141414"/>
-<rect x="747" y="468" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="757" y="486" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="797" y="475" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="765" y="516" width="94" height="40" fill="#8fc8f7"/>
-<rect x="765" y="564" width="70" height="8" fill="#ddd"/>
-<rect x="765" y="578" width="84" height="8" fill="#ddd"/>
-<rect x="765" y="592" width="60" height="8" fill="#ddd"/>
-<rect x="763" y="536" width="98" height="70" fill="#fff" stroke="#141414" stroke-width="2"/>
-<text x="769" y="554" font-size="9" font-weight="700" fill="#141414">Installer l'app ?</text>
-<rect x="769" y="562" width="18" height="18" rx="4" fill="#00704a"/>
-<text x="793" y="575" font-size="8" fill="#141414">Starbucks</text>
-<rect x="811" y="584" width="44" height="16" fill="#f2b33d" stroke="#141414" stroke-width="1.5"/>
-<text x="833" y="596" font-size="8.5" font-weight="700" text-anchor="middle" fill="#141414">Installer</text>
-<circle cx="833" cy="592" r="26" fill="none" stroke="#e0412b" stroke-width="3"/>
-<rect x="737" y="458" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="754" y="482" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">4</text>
-<text x="812" y="696" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Toucher « Installer »</text>
-<text x="812" y="713" font-size="13" text-anchor="middle" fill="#333">dans la fenêtre</text>
-<polygon points="897,565 937,575 897,585" fill="#141414"/>
-<rect x="972" y="468" width="130" height="210" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
-<rect x="982" y="486" width="110" height="170" rx="4" fill="#ffffff" stroke="#141414" stroke-width="2"/>
-<rect x="1022" y="475" width="30" height="5" rx="2" fill="#141414"/>
-<rect x="994" y="502" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="502" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1058" y="502" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="994" y="538" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="538" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1058" y="538" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="994" y="574" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="574" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1058" y="574" width="22" height="22" rx="5" fill="#ddd"/>
-<rect x="1026" y="610" width="22" height="22" rx="5" fill="#00704a" stroke="#141414" stroke-width="2"/>
-<circle cx="1037" cy="621" r="6" fill="#fff"/>
-<text x="1037" y="646" font-size="8" text-anchor="middle" fill="#141414">Starbucks</text>
-<circle cx="1037" cy="621" r="19" fill="none" stroke="#e0412b" stroke-width="3"/>
-<rect x="962" y="458" width="34" height="34" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
-<text x="979" y="482" font-size="20" font-weight="700" text-anchor="middle" fill="#141414">5</text>
-<text x="1037" y="696" font-size="14" font-weight="700" text-anchor="middle" fill="#141414">Lancer l'app</text>
-<text x="1037" y="713" font-size="13" text-anchor="middle" fill="#333">depuis l'écran d'accueil</text>
-<text x="40" y="768" font-size="13" fill="#444">Sur iPhone, depuis iOS 26, tout site ajouté à l'écran d'accueil s'ouvre comme une web app. Les noms des menus peuvent varier légèrement selon la version.</text>
+<rect width="1200" height="1150" fill="#f4f1ea"/>
+<rect x="0" y="0" width="1200" height="104" fill="#141414"/>
+<rect x="40" y="20" width="64" height="64" rx="14" fill="#00704a" stroke="#f4f1ea" stroke-width="3"/>
+<circle cx="72" cy="52" r="16" fill="#fff"/>
+<text x="128" y="54" font-size="30" font-weight="700" fill="#f4f1ea" text-anchor="start">Installer la PWA de Starbucks</text>
+<text x="128" y="82" font-size="16" fill="#8fc8f7" text-anchor="start">Ouvrez starbucks.com dans votre navigateur, puis suivez les icônes. Aucun store.</text>
+<rect x="40" y="130" width="1120" height="430" rx="0" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="40" y="130" width="250" height="38" fill="#141414"/>
+<text x="56" y="156" font-size="18" font-weight="700" fill="#8fc8f7" text-anchor="start">iPhone · Safari</text>
+<rect x="126.0" y="200" width="96" height="96" fill="#141414"/>
+<rect x="120.0" y="194" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<line x1="151.0" y1="231" x2="185.0" y2="231" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<line x1="151.0" y1="242" x2="185.0" y2="242" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<line x1="151.0" y1="253" x2="173.0" y2="253" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<rect x="106.0" y="182" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="121.0" y="204" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">1</text>
+<text x="168.0" y="322" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Touchez l'icône</text>
+<text x="168.0" y="341" font-size="13" fill="#444" text-anchor="middle">dans la barre d'adresse</text>
+<path d="M268.0 230 L280.0 242 L268.0 254" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="square"/>
+<rect x="102.0" y="356" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="112.0" y="372" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="120.0" y="378" width="96" height="36" rx="0" fill="#8fc8f7" stroke="#141414" stroke-width="0"/>
+<rect x="120.0" y="422" width="70" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="120.0" y="435" width="84" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="120.0" y="448" width="58" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="118.0" y="518" width="100" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
+<line x1="125.0" y1="523" x2="135.0" y2="523" stroke="#141414" stroke-width="1.6"/>
+<line x1="125.0" y1="528" x2="135.0" y2="528" stroke="#141414" stroke-width="1.6"/>
+<line x1="125.0" y1="533" x2="132.0" y2="533" stroke="#141414" stroke-width="1.6"/>
+<text x="174.0" y="532" font-size="9.5" fill="#141414" text-anchor="middle">starbucks.com</text>
+<circle cx="130.0" cy="528" r="11" fill="none" stroke="#e0412b" stroke-width="3"/>
+<rect x="342.0" y="200" width="96" height="96" fill="#141414"/>
+<rect x="336.0" y="194" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<path d="M375.0 236 H367.0 V262 H401.0 V236 H393.0" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+<line x1="384.0" y1="250" x2="384.0" y2="220" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<path d="M375.0 229 L384.0 219 L393.0 229" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322.0" y="182" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="337.0" y="204" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">2</text>
+<text x="384.0" y="322" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Partager</text>
+<text x="384.0" y="341" font-size="13" fill="#444" text-anchor="middle">dans le menu</text>
+<path d="M484.0 230 L496.0 242 L484.0 254" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="square"/>
+<rect x="318.0" y="356" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="328.0" y="372" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="336.0" y="378" width="96" height="36" rx="0" fill="#8fc8f7" stroke="#141414" stroke-width="0"/>
+<rect x="336.0" y="422" width="70" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="336.0" y="435" width="84" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="336.0" y="448" width="58" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="334.0" y="518" width="100" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
+<line x1="341.0" y1="523" x2="351.0" y2="523" stroke="#141414" stroke-width="1.6"/>
+<line x1="341.0" y1="528" x2="351.0" y2="528" stroke="#141414" stroke-width="1.6"/>
+<line x1="341.0" y1="533" x2="348.0" y2="533" stroke="#141414" stroke-width="1.6"/>
+<text x="390.0" y="532" font-size="9.5" fill="#141414" text-anchor="middle">starbucks.com</text>
+<rect x="332.0" y="402" width="104" height="88" rx="6" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
+<text x="340.0" y="419" font-size="8.4" fill="#141414" text-anchor="start">Traduire le site...</text>
+<rect x="335.0" y="426" width="98" height="19" rx="4" fill="#f2b33d" stroke="#141414" stroke-width="1"/>
+<text x="340.0" y="439" font-size="8.4" font-weight="700" fill="#141414" text-anchor="start">Partager</text>
+<text x="340.0" y="459" font-size="8.4" fill="#141414" text-anchor="start">Ajouter à Signets</text>
+<text x="340.0" y="479" font-size="8.4" fill="#141414" text-anchor="start">Rechercher...</text>
+<rect x="558.0" y="200" width="96" height="96" fill="#141414"/>
+<rect x="552.0" y="194" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<circle cx="600.0" cy="242" r="22" fill="#e9e9e9" stroke="#141414" stroke-width="2"/>
+<path d="M589.0 237 L600.0 248 L611.0 237" fill="none" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="538.0" y="182" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="553.0" y="204" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">3</text>
+<text x="600.0" y="322" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">En voir plus</text>
+<text x="600.0" y="341" font-size="13" fill="#444" text-anchor="middle">en bas de la feuille</text>
+<path d="M700.0 230 L712.0 242 L700.0 254" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="square"/>
+<rect x="534.0" y="356" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="544.0" y="372" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="548.0" y="442" width="104" height="98" rx="8" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
+<rect x="554.0" y="450" width="18" height="18" rx="4" fill="#2f80ed" stroke="#141414" stroke-width="1"/>
+<rect x="578.0" y="450" width="18" height="18" rx="4" fill="#34c759" stroke="#141414" stroke-width="1"/>
+<rect x="602.0" y="450" width="18" height="18" rx="4" fill="#2f80ed" stroke="#141414" stroke-width="1"/>
+<rect x="626.0" y="450" width="18" height="18" rx="4" fill="#f5e663" stroke="#141414" stroke-width="1"/>
+<circle cx="563.0" cy="496" r="9" fill="#e6e6e6" stroke="#141414" stroke-width="1"/>
+<circle cx="587.0" cy="496" r="9" fill="#e6e6e6" stroke="#141414" stroke-width="1"/>
+<circle cx="611.0" cy="496" r="9" fill="#e6e6e6" stroke="#141414" stroke-width="1"/>
+<circle cx="635.0" cy="496" r="9" fill="#e6e6e6" stroke="#141414" stroke-width="1"/>
+<path d="M631.0 494 L635.0 498 L639.0 494" fill="none" stroke="#141414" stroke-width="1.8"/>
+<text x="652.0" y="519" font-size="7" font-weight="700" fill="#141414" text-anchor="end">En voir plus</text>
+<circle cx="635.0" cy="496" r="13" fill="none" stroke="#e0412b" stroke-width="3"/>
+<rect x="774.0" y="200" width="96" height="96" fill="#141414"/>
+<rect x="768.0" y="194" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<rect x="797.0" y="223" width="38" height="38" rx="7" fill="none" stroke="#141414" stroke-width="4"/>
+<line x1="816.0" y1="232" x2="816.0" y2="252" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<line x1="806.0" y1="242" x2="826.0" y2="242" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+<rect x="754.0" y="182" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="769.0" y="204" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">4</text>
+<text x="816.0" y="322" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Sur l'écran d'accueil</text>
+<text x="816.0" y="341" font-size="13" fill="#444" text-anchor="middle">dans la liste</text>
+<path d="M916.0 230 L928.0 242 L916.0 254" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="square"/>
+<rect x="750.0" y="356" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="760.0" y="372" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="762.0" y="396" width="108" height="108" rx="6" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
+<text x="770.0" y="413" font-size="7.8" fill="#141414" text-anchor="start">Ajouter un signet à...</text>
+<text x="770.0" y="433" font-size="7.8" fill="#141414" text-anchor="start">Ajouter aux favoris</text>
+<text x="770.0" y="453" font-size="7.8" fill="#141414" text-anchor="start">Rechercher dans la page</text>
+<rect x="765.0" y="460" width="102" height="19" rx="4" fill="#f2b33d" stroke="#141414" stroke-width="1"/>
+<text x="770.0" y="473" font-size="7.8" font-weight="700" fill="#141414" text-anchor="start">Sur l'écran d'accueil</text>
+<text x="770.0" y="493" font-size="7.8" fill="#141414" text-anchor="start">Imprimer</text>
+<rect x="990.0" y="200" width="96" height="96" fill="#141414"/>
+<rect x="984.0" y="194" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<rect x="1006.0" y="228" width="52" height="28" rx="14" fill="#34c759" stroke="#141414" stroke-width="2.5"/>
+<circle cx="1044.0" cy="242" r="10" fill="#fff" stroke="#141414" stroke-width="1.5"/>
+<rect x="970.0" y="182" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="985.0" y="204" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">5</text>
+<text x="1032.0" y="322" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">« Ouvrir comme app web »</text>
+<text x="1032.0" y="341" font-size="13" fill="#444" text-anchor="middle">activé, puis Ajouter</text>
+<rect x="966.0" y="356" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="976.0" y="372" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="976.0" y="372" width="112" height="172" rx="0" fill="#f0f0f5" stroke="#141414" stroke-width="0"/>
+<text x="980.0" y="388" font-size="6.5" font-weight="700" fill="#141414" text-anchor="start">Sur l'écran d'accueil</text>
+<rect x="1052.0" y="377" width="32" height="15" rx="7" fill="#2f80ed" stroke="#2f80ed" stroke-width="0"/>
+<text x="1068.0" y="388" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">Ajouter</text>
+<rect x="982.0" y="402" width="24" height="24" rx="6" fill="#00704a" stroke="#141414" stroke-width="1"/>
+<text x="1012.0" y="418" font-size="9" font-weight="700" fill="#141414" text-anchor="start">Starbucks</text>
+<rect x="976.0" y="442" width="112" height="26" rx="0" fill="#fff" stroke="#141414" stroke-width="0"/>
+<text x="981.0" y="459" font-size="6.6" fill="#141414" text-anchor="start">Ouvrir comme app web</text>
+<rect x="1062.0" y="448" width="22" height="13" rx="6.5" fill="#34c759" stroke="#141414" stroke-width="1"/>
+<circle cx="1077.0" cy="454.5" r="5" fill="#fff"/>
+<rect x="1058.0" y="444" width="30" height="21" rx="6" fill="none" stroke="#e0412b" stroke-width="2.5"/>
+<rect x="1048.0" y="373" width="40" height="23" rx="6" fill="none" stroke="#e0412b" stroke-width="2.5"/>
+<rect x="40" y="590" width="1120" height="430" rx="0" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="40" y="590" width="250" height="38" fill="#141414"/>
+<text x="56" y="616" font-size="18" font-weight="700" fill="#8fc8f7" text-anchor="start">Android · Chrome</text>
+<rect x="198.0" y="660" width="96" height="96" fill="#141414"/>
+<rect x="192.0" y="654" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<circle cx="240.0" cy="690" r="4.5" fill="#141414"/>
+<circle cx="240.0" cy="702" r="4.5" fill="#141414"/>
+<circle cx="240.0" cy="714" r="4.5" fill="#141414"/>
+<rect x="178.0" y="642" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="193.0" y="664" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">1</text>
+<text x="240.0" y="782" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Touchez ⋮</text>
+<text x="240.0" y="801" font-size="13" fill="#444" text-anchor="middle">en haut à droite</text>
+<path d="M412.0 690 L424.0 702 L412.0 714" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="square"/>
+<rect x="174.0" y="816" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="184.0" y="832" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="192.0" y="860" width="96" height="36" rx="0" fill="#8fc8f7" stroke="#141414" stroke-width="0"/>
+<rect x="192.0" y="904" width="70" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="192.0" y="917" width="84" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="192.0" y="930" width="58" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="188.0" y="836" width="86" height="20" rx="10" fill="#eee" stroke="#141414" stroke-width="1.5"/>
+<text x="231.0" y="850" font-size="9.5" fill="#141414" text-anchor="middle">starbucks.com</text>
+<circle cx="285.0" cy="840" r="1.9" fill="#141414"/>
+<circle cx="285.0" cy="846" r="1.9" fill="#141414"/>
+<circle cx="285.0" cy="852" r="1.9" fill="#141414"/>
+<circle cx="285.0" cy="846" r="11" fill="none" stroke="#e0412b" stroke-width="3"/>
+<rect x="558.0" y="660" width="96" height="96" fill="#141414"/>
+<rect x="552.0" y="654" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<rect x="586.0" y="680" width="28" height="44" rx="5" fill="none" stroke="#141414" stroke-width="4"/>
+<line x1="600.0" y1="691" x2="600.0" y2="710" stroke="#141414" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M593.0 704 L600.0 711 L607.0 704" fill="none" stroke="#141414" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="538.0" y="642" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="553.0" y="664" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">2</text>
+<text x="600.0" y="782" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">« Installer et créer</text>
+<text x="600.0" y="801" font-size="13" fill="#444" text-anchor="middle">un raccourci »</text>
+<path d="M772.0 690 L784.0 702 L772.0 714" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="square"/>
+<rect x="534.0" y="816" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="544.0" y="832" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="552.0" y="860" width="96" height="36" rx="0" fill="#8fc8f7" stroke="#141414" stroke-width="0"/>
+<rect x="552.0" y="904" width="70" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="552.0" y="917" width="84" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="552.0" y="930" width="58" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="545.0" y="838" width="110" height="108" rx="6" fill="#f7f7f7" stroke="#141414" stroke-width="1.5"/>
+<text x="553.0" y="855" font-size="6.5" fill="#141414" text-anchor="start">Nouvel onglet</text>
+<text x="553.0" y="875" font-size="6.5" fill="#141414" text-anchor="start">Historique</text>
+<text x="553.0" y="895" font-size="6.5" fill="#141414" text-anchor="start">Partager...</text>
+<rect x="548.0" y="902" width="104" height="19" rx="4" fill="#f2b33d" stroke="#141414" stroke-width="1"/>
+<text x="553.0" y="915" font-size="6.5" font-weight="700" fill="#141414" text-anchor="start">Installer et créer un raccourci</text>
+<text x="553.0" y="935" font-size="6.5" fill="#141414" text-anchor="start">Paramètres</text>
+<rect x="918.0" y="660" width="96" height="96" fill="#141414"/>
+<rect x="912.0" y="654" width="96" height="96" rx="0" fill="#fff" stroke="#141414" stroke-width="4"/>
+<rect x="926.0" y="687" width="68" height="30" rx="0" fill="#f2b33d" stroke="#141414" stroke-width="2.5"/>
+<text x="960.0" y="707" font-size="13" font-weight="700" fill="#141414" text-anchor="middle">Installer</text>
+<rect x="898.0" y="642" width="30" height="30" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="913.0" y="664" font-size="18" font-weight="700" fill="#141414" text-anchor="middle">3</text>
+<text x="960.0" y="782" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Installer</text>
+<text x="960.0" y="801" font-size="13" fill="#444" text-anchor="middle">dans la fenêtre</text>
+<rect x="894.0" y="816" width="132" height="200" rx="16" fill="#cfcfcf" stroke="#141414" stroke-width="4"/>
+<rect x="904.0" y="832" width="112" height="172" rx="4" fill="#fff" stroke="#141414" stroke-width="2"/>
+<rect x="912.0" y="860" width="96" height="36" rx="0" fill="#8fc8f7" stroke="#141414" stroke-width="0"/>
+<rect x="912.0" y="904" width="70" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="912.0" y="917" width="84" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="912.0" y="930" width="58" height="7" rx="0" fill="#ddd" stroke="#141414" stroke-width="0"/>
+<rect x="908.0" y="892" width="104" height="76" rx="8" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="916.0" y="910" font-size="9.5" font-weight="700" fill="#141414" text-anchor="start">Installer l'app ?</text>
+<rect x="916.0" y="918" width="18" height="18" rx="4" fill="#00704a" stroke="#00704a" stroke-width="0"/>
+<text x="940.0" y="931" font-size="9" fill="#141414" text-anchor="start">Starbucks</text>
+<rect x="958.0" y="940" width="48" height="20" rx="0" fill="#f2b33d" stroke="#141414" stroke-width="1.5"/>
+<text x="982.0" y="954" font-size="9" font-weight="700" fill="#141414" text-anchor="middle">Installer</text>
+<rect x="954.0" y="936" width="56" height="28" rx="6" fill="none" stroke="#e0412b" stroke-width="2.5"/>
+<rect x="40" y="1044" width="1120" height="80" rx="0" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="64" y="1056" width="56" height="56" rx="12" fill="#00704a" stroke="#141414" stroke-width="3"/>
+<circle cx="92" cy="1084" r="13" fill="#fff"/>
+<text x="140" y="1078" font-size="20" font-weight="700" fill="#141414" text-anchor="start">C'est fait !</text>
+<text x="140" y="1104" font-size="15" fill="#333" text-anchor="start">Ouvrez Starbucks depuis l'écran d'accueil : elle s'ouvre en plein écran, sans barre d'adresse, comme une app.</text>
 </svg>

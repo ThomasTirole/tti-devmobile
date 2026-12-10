@@ -37,11 +37,11 @@ layout: default
 
 <div class="chap">2.1.1 · Pourquoi plusieurs types ?</div>
 
-# « Votre chef veut une app mobile pour vos clients. Vous partez sur quoi ? »
+# « Votre chef veut une app mobile pour vos clients. Avant de coder, qu'est-ce que vous lui demandez ? »
 
-<div class="px-card yellow mt-10" style="max-width:34rem">
+<div class="px-card yellow mt-10" style="max-width:38rem">
 
-Toutes les idées sont bonnes à prendre. **Et pourquoi ce choix ?**
+Toutes les questions sont bonnes à prendre. Ce sont les **critères** qui vont définir le type d'application.
 
 </div>
 
@@ -61,13 +61,6 @@ Toutes les idées sont bonnes à prendre. **Et pourquoi ce choix ?**
 
 ---
 
-<div class="chap">2.1.1 · Pourquoi plusieurs types ? · Les quatre approches</div>
-
-# Ce qu'il y a entre votre code et le téléphone
-
-<img src="/architectures.svg" alt="Les quatre types d'applications" style="width:74%;margin:-.4rem auto 0;display:block;border:4px solid var(--ink)" />
-
----
 
 <div class="chap">2.1.2 · Applications natives · Principe</div>
 
@@ -126,9 +119,21 @@ Toutes les idées sont bonnes à prendre. **Et pourquoi ce choix ?**
 
 <div class="chap">2.1.3 · Applications web · À vous</div>
 
-# Installez la PWA de Starbucks : starbucks.com
+# Installez la PWA de Starbucks sur iPhone
 
-<img src="/installer-pwa.svg" alt="Installer une PWA en 5 étapes" style="width:64%;margin:-.8rem auto 0;display:block;border:4px solid var(--ink)" />
+<p style="margin:-.6rem 0 .6rem">Ouvrez <b>starbucks.com</b> dans Safari, puis :</p>
+
+<img src="/installer-pwa-iphone.svg" alt="Installer une PWA sur iPhone" style="width:86%;margin:0 auto;display:block;border:4px solid var(--ink)" />
+
+---
+
+<div class="chap">2.1.3 · Applications web · À vous</div>
+
+# Installez la PWA de Starbucks sur Android
+
+<p style="margin:-.6rem 0 .6rem">Ouvrez <b>starbucks.com</b> dans Chrome, puis :</p>
+
+<img src="/installer-pwa-android.svg" alt="Installer une PWA sur Android" style="width:72%;margin:0 auto;display:block;border:4px solid var(--ink)" />
 
 ---
 
@@ -143,6 +148,14 @@ Toutes les idées sont bonnes à prendre. **Et pourquoi ce choix ?**
 </div>
 
 <p class="mt-8">Elle s'installe depuis les <b>stores</b>, comme une application classique.</p>
+
+---
+
+<div class="chap">2.1.4 · Applications hybrides · Architecture</div>
+
+# Comment fonctionne une app hybride
+
+<img src="/hybride-architecture.svg" alt="Architecture d'une app hybride" style="width:66%;margin:-.6rem auto 0;display:block;border:4px solid var(--ink)" />
 
 ---
 
@@ -195,7 +208,21 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 <div class="px-card"><b>Par son propre moteur</b><p>Flutter dessine lui-même chaque pixel avec son moteur Impeller.</p></div>
 </div>
 
-<p style="font-family:'Jersey 10';font-size:1.9rem;margin-top:1.8rem">Hybride = WebView. Cross-plateforme = pas de WebView.</p>
+<p class="mt-5">Résultat : une vraie app (APK, IPA). Le code est <b>compilé</b> (Flutter, KMP) ou exécuté par un <b>moteur JavaScript intégré</b> (React Native).</p>
+
+---
+
+<div class="chap">2.1.5 · Cross-plateforme · Deux différences</div>
+
+# Hybride ou cross-plateforme : le code et l'affichage
+
+<div class="grid grid-cols-5 gap-6 mt-2 items-start">
+<div class="col-span-2">
+<div class="px-card yellow"><b>Hybride</b><p><b>Toujours du code web</b> (HTML, CSS, JS), affiché par une <b>WebView</b>.</p></div>
+<div class="px-card blue mt-5"><b>Cross-plateforme</b><p>Le <b>code propre au framework</b> (Dart, React, Kotlin, C#), <b>sans WebView</b>.</p></div>
+</div>
+<img class="col-span-3" src="/un-code-deux-codes.svg" alt="Un code ou deux codes" style="width:100%;border:4px solid var(--ink)" />
+</div>
 
 ---
 
@@ -236,13 +263,34 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 
 ---
 
+<div class="chap">2.1.5 · Cross-plateforme · Mélanger les approches</div>
+
+# Peut-on mélanger ? Oui, souvent
+
+<div class="grid grid-cols-2 gap-5 mt-4">
+<div class="px-card"><b>Projet hybride</b><p>Les dossiers android/ et ios/ de Capacitor sont de vrais projets natifs : on y écrit son propre plugin en Kotlin et Swift.</p></div>
+<div class="px-card blue"><b>Projet cross-plateforme</b><p>Des fichiers Swift ou Kotlin pour ce que le framework ne sait pas faire (modules natifs, platform channels).</p></div>
+<div class="px-card"><b>App native existante</b><p>Quelques écrans en React Native ou Flutter (Instagram, Teams). KMP : seulement la logique partagée.</p></div>
+<div class="px-card yellow"><b>WebView dans le natif</b><p>Pages d'aide, conditions, paiement affichées dans une WebView.</p></div>
+</div>
+
+---
+
+<div class="chap">2.1.6 · Comparatif global · Les architectures</div>
+
+# Ce qu'il y a entre votre code et le téléphone
+
+<img src="/architectures.svg" alt="Les quatre types d'applications" style="width:74%;margin:-.4rem auto 0;display:block;border:4px solid var(--ink)" />
+
+---
+
 <div class="chap">2.1.6 · Comparatif global</div>
 
 # Les quatre types côte à côte
 
 | | Native | Web / PWA | Hybride | Cross-plateforme |
 |---|---|---|---|---|
-| Code | 2 codes | 1 code web | 1 code web | 1 code |
+| Code | 2 codes | 1 code web | 1 code web | 1 code propre au framework |
 | Affichage | Natif | Navigateur | WebView | Natif ou moteur |
 | Performance | Excellente | Moyenne | Bonne | Très bonne |
 | Accès au téléphone | Complet | Limité | Large (plugins) | Large |
@@ -267,17 +315,25 @@ Les deux n'ont **qu'un seul code** pour Android et iOS. Alors, qu'est-ce qui les
 
 ---
 
+<div class="chap">2.1.7 · Comment choisir · Une piste de départ</div>
+
+# Trois questions pour dégrossir
+
+<img src="/choisir-approche.svg" alt="Choisir une approche" style="width:64%;margin:-.6rem auto 0;display:block;border:4px solid var(--ink)" />
+
+---
+
 <div class="chap">2.1.7 · Comment choisir · Les compromis</div>
 
-# Un choix = des compromis
+# Un choix = des compromis. Qui les paie ?
 
-<div class="px-card yellow mt-6" style="max-width:40rem">
-
-Aucune solution ne coche toutes les cases. Recommander, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, pas de store...
-
+<div class="grid grid-cols-3 gap-6 mt-6">
+<div class="px-card"><b>Le client</b><p>Moins de performance, pas de store, un coût plus élevé.</p></div>
+<div class="px-card blue"><b>Les utilisateurs</b><p>Installer l'app eux-mêmes, des notifications limitées.</p></div>
+<div class="px-card yellow"><b>L'équipe</b><p>Apprendre un nouveau langage, maintenir deux codes.</p></div>
 </div>
 
-<div class="px-card mt-6" style="max-width:40rem"><b>Exemple :</b> une app de covoiturage locale en <b>Flutter</b>. Compromis accepté : l'équipe doit apprendre Dart.</div>
+<p style="font-family:'Jersey 10';font-size:1.9rem;margin-top:2rem">Une app s'adapte à ses utilisateurs, pas l'inverse (chapitre 1.2).</p>
 
 ---
 
@@ -319,7 +375,7 @@ Aucune solution ne coche toutes les cases. Recommander, c'est aussi dire **ce qu
 <div class="px-card blue"><span class="n">2</span><p><b>Critères</b><br>Au moins 3, chacun relié à un passage du cas.</p></div>
 <div class="px-card"><span class="n">3</span><p><b>Infos clés</b><br>Ce qui pourrait changer le choix.</p></div>
 <div class="px-card blue"><span class="n">4</span><p><b>Choix</b><br>Le type d'app, et pourquoi (3 critères).</p></div>
-<div class="px-card yellow"><span class="n">5</span><p><b>Compromis</b><br>Au moins un, et pourquoi vous l'acceptez.</p></div>
+<div class="px-card yellow"><span class="n">5</span><p><b>Compromis</b><br>Au moins un, qui le paie, et pourquoi vous l'acceptez.</p></div>
 </div>
 
 <p class="mt-8">Ensuite, une question de l'enseignant sur votre décision.</p>

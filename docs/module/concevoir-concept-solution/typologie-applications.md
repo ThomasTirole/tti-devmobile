@@ -19,7 +19,9 @@ Le module distingue **quatre grands types d'applications** :
 :::
 
 ## 🤔 2.1.1 Pourquoi plusieurs types d'applications ?
-Imaginez que votre chef vous dise demain : « On veut une app mobile pour nos clients, vous partez sur quoi ? »
+Imaginez que votre chef vous dise demain : « On veut une app mobile pour nos clients. » Avant d'écrire la moindre ligne de code, **qu'est-ce que vous lui demandez ?**
+
+Qui sont les clients ? Sur quels téléphones ? Avec quel budget, pour quand, pour faire quoi ? Ces questions sont les **critères** qui permettent de choisir le type d'application. On va voir pourquoi chacun est important, et comment ils définissent le type d'application (2.1.7).
 
 Avant de choisir, il faut se souvenir de ce qu'on a vu au chapitre 1.1 : le monde mobile repose sur **deux systèmes**, **iOS** et **Android**, qui ont chacun leurs **outils**, leurs **langages**, leurs **règles** et leur **store**. À cela s'ajoute le **web mobile**, accessible depuis n'importe quel navigateur.
 
@@ -41,8 +43,6 @@ C'est pour cela que quatre grandes approches existent :
 ::: warning 💡 À retenir
 Il n'existe pas de « meilleure » approche universelle : le bon choix dépend toujours du **besoin du client** et de son **contexte** (public, fonctionnalités, budget, équipe, maintenance).
 :::
-
-![Les quatre types d'applications : ce qui se trouve entre votre code et le système](/2.1/architectures.svg)
 
 ## 📱 2.1.2 Les applications natives
 Les **applications natives** sont développées spécifiquement pour **un système d'exploitation**, avec les **langages** et les **outils officiels** de la plateforme :
@@ -83,7 +83,7 @@ Une **Progressive Web App (PWA)** est une application web qui va plus loin. Grâ
 - fonctionner **hors ligne** grâce au cache ;
 - envoyer des **notifications push**. Sur iPhone, c'est possible depuis iOS 16.4, mais **uniquement** si la PWA a été ajoutée à l'écran d'accueil.
 
-Depuis **iOS 26**, tout site ajouté à l'écran d'accueil depuis Safari s'ouvre par défaut comme une web app, sans barre d'adresse. Sur Android, Chrome propose directement « Installer l'application » quand le site est une PWA.
+Depuis **iOS 26**, tout site ajouté à l'écran d'accueil depuis Safari s'ouvre par défaut comme une web app, sans barre d'adresse. Sur Android, Chrome propose « Installer et créer un raccourci » dans son menu ⋮.
 
 ::: details **💡 Exemple concret** {open}
 **Starbucks** propose une PWA pour consulter le menu, composer sa commande et la payer, même avec une connexion intermittente. Lors de son lancement, la PWA pesait **233 Ko**, contre **148 Mo** pour l'application iOS de l'époque : **99,84 % plus légère**.
@@ -91,7 +91,7 @@ Depuis **iOS 26**, tout site ajouté à l'écran d'accueil depuis Safari s'ouvre
 
 ::: tip 🕹️ Essayez par vous-même !
 Installez la PWA de Starbucks sur votre téléphone, sans passer par un store :
-- **iPhone (Safari)** : ouvrez [starbucks.com](https://www.starbucks.com), touchez **···** à côté de la barre d'adresse, puis **Partager** et **Ajouter à l'écran d'accueil**. Laissez **Ouvrir comme web app** activé et touchez **Ajouter**.
+- **iPhone (Safari)** : ouvrez [starbucks.com](https://www.starbucks.com), touchez l'icône **≡** dans la barre d'adresse, puis **Partager**, **En voir plus** et **Sur l'écran d'accueil**. Laissez **Ouvrir comme app web** activé et touchez **Ajouter**.
 - **Android (Chrome)** : ouvrez [starbucks.com](https://www.starbucks.com), touchez **⋮** en haut à droite, puis **Installer et créer un raccourci** et **Installer**.
 
 Lancez ensuite l'application depuis votre écran d'accueil : vous venez d'installer une PWA.
@@ -105,6 +105,8 @@ Lancez ensuite l'application depuis votre écran d'accueil : vous venez d'instal
 Une **application hybride** est une **application web** (HTML, CSS, JavaScript) placée dans une **coquille native**. Elle s'installe depuis les stores comme une application classique.
 
 Techniquement, l'interface est affichée par une **WebView** : un navigateur intégré à l'application, sans barre d'adresse. Pour accéder au téléphone, l'application passe par des **plugins** qui font le **pont** entre le JavaScript et le code natif (caméra, GPS, notifications, stockage...).
+
+![Architecture d'une application hybride : code web, WebView, coquille native et plugins](/2.1/hybride-architecture.svg)
 
 ::: tip 💬 Ionic + Capacitor : ce que vous utilisez dans ce module
 **Ionic** fournit les composants d'interface (boutons, listes, onglets) qui imitent le style iOS et Android. **Capacitor** est la coquille native : il crée les projets Android et iOS, contient la WebView et fournit les plugins (`@capacitor/camera`, `@capacitor/geolocation`...).
@@ -127,13 +129,27 @@ Votre application Vue tourne donc dans une WebView, et chaque plugin vous donne 
 Les deux permettent d'avoir **un seul code** pour Android et iOS. Alors, qu'est-ce qui les distingue ? Réfléchissez avant de lire la suite.
 :::
 
-Une **application cross-plateforme** (ou multiplateforme) est écrite **une seule fois**, dans le langage propre au framework, puis **compilée** en une vraie application pour chaque système.
+Une **application cross-plateforme** (ou multiplateforme) est écrite **une seule fois**, dans le **langage propre au framework** (Dart pour Flutter, JavaScript ou TypeScript avec React pour React Native, Kotlin, C#), puis **compilée** en une vraie application pour chaque système.
 
 La différence avec l'hybride : **il n'y a pas de WebView**. L'interface est affichée :
 - soit avec les **composants natifs** du système (React Native, .NET MAUI) ;
 - soit par le **moteur graphique du framework**, qui dessine lui-même chaque pixel (Flutter).
 
 On obtient ainsi une application **plus fluide** qu'en hybride, presque comme en natif, avec un seul code.
+
+Il y a donc **deux différences** avec l'hybride :
+1. **Le code** : une app hybride est **toujours** du code web (HTML, CSS, JavaScript). Une app cross-plateforme est écrite dans le langage et avec les composants **propres à son framework** : un code Flutter ne se réutilise pas dans React Native, et aucun des deux n'utilise HTML ou CSS.
+2. **L'affichage** : pas de WebView.
+
+![Un code ou deux codes : natif, hybride et cross-plateforme](/2.1/un-code-deux-codes.svg)
+
+::: details **💡 Sans WebView, qu'est-ce que l'app exécute ?**
+Le résultat est une vraie application installable, comme une app native : un fichier **APK** ou **AAB** pour Android, **IPA** pour iOS. Ce qui tourne à l'intérieur dépend du framework :
+- **Flutter** : le code Dart est **compilé en code machine** pour le processeur du téléphone, et le moteur Impeller dessine l'interface.
+- **Kotlin Multiplatform** : le code Kotlin est compilé comme une app Android classique, et en **code machine** pour iOS.
+- **.NET MAUI** : le C# est compilé à l'avance en code machine sur iOS, et tourne avec l'environnement .NET sur Android.
+- **React Native** : le JavaScript est exécuté par un **moteur JavaScript intégré à l'app** (Hermes), qui pilote les vrais composants natifs. Il y a du JavaScript, mais ni navigateur, ni HTML.
+:::
 
 ### Principaux frameworks cross-plateformes
 | Framework | Langage | Principe | Exemples d'applications |
@@ -157,12 +173,25 @@ On a l'impression que les grandes applications sont presque toutes natives. Il y
 En résumé, le cross-plateforme est le choix logique pour une **nouvelle** application avec un **budget limité**, et c'est pour cela qu'on le voit surtout là où on ne regarde pas.
 :::
 
+### Peut-on mélanger les approches ?
+Oui, et c'est très courant. Toutes ces approches finissent dans un **vrai projet Android** (ouvert dans Android Studio) et un **vrai projet iOS** (ouvert dans Xcode), où l'on peut ajouter du code natif :
+- **Dans un projet hybride** : les dossiers `android/` et `ios/` créés par Capacitor sont de vrais projets natifs. Si aucun plugin n'existe pour une fonction, on écrit **son propre plugin**, en Kotlin et en Swift, et on l'appelle depuis le JavaScript.
+- **Dans un projet cross-plateforme** : on ajoute des fichiers Swift ou Kotlin pour ce que le framework ne sait pas faire. React Native appelle cela des **modules natifs**, Flutter des **platform channels**.
+- **Dans une app native existante** : on peut écrire seulement quelques écrans en React Native ou en Flutter. C'est ce qu'ont fait Instagram et Microsoft Teams. Kotlin Multiplatform va plus loin : on partage seulement la **logique** (données, réseau, calculs) et on garde une interface 100 % native.
+- **Une WebView dans une app native** : beaucoup d'apps natives affichent certaines pages (aide, conditions d'utilisation, paiement) dans une WebView.
+
+En pratique, la question n'est donc pas toujours « l'un ou l'autre », mais **quelle partie** de l'application on fait avec quelle approche.
+
 > 💬 En résumé : le cross-plateforme est le meilleur compromis entre **performance** et **coût** pour une nouvelle application, à condition d'avoir (ou d'accepter de former) une équipe qui maîtrise le framework.
 
 ## 🧮 2.1.6 Comparatif global
+Le schéma montre ce qui se trouve entre votre code et le téléphone pour chaque type ; le tableau compare leurs forces et leurs limites.
+
+![Les quatre types d'applications : ce qui se trouve entre votre code et le système](/2.1/architectures.svg)
+
 | | **Native** | **Web / PWA** | **Hybride** | **Cross-plateforme** |
 | --- | --- | --- | --- | --- |
-| **Code** | 2 codes (Swift + Kotlin) | 1 code web | 1 code web | 1 code (Dart, JS/TS, Kotlin, C#) |
+| **Code** | 2 codes (Swift + Kotlin) | 1 code web | 1 code web (HTML, CSS, JS) | 1 code propre au framework (Dart, React, Kotlin, C#) |
 | **Interface affichée par** | Composants natifs | Navigateur | WebView | Composants natifs ou moteur propre |
 | **Performance** | Excellente | Moyenne | Bonne | Très bonne |
 | **Accès au téléphone** | Complet | Limité (API web) | Large, via plugins | Large, via modules natifs |
@@ -198,8 +227,15 @@ Pour recommander un type d'application, on analyse le besoin du client avec **ci
    - Qui va maintenir l'application, pendant combien de temps, et à quel rythme de mises à jour ?
    - Une seule base de code limite les écarts entre Android et iOS.
 
+![Choisir une approche : trois questions pour une piste de départ](/2.1/choisir-approche.svg)
+
 ::: warning 💡 Un choix = des compromis
-Aucune solution ne coche toutes les cases. Recommander un type d'application, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, une présence sans store... Un bon argumentaire nomme toujours ses compromis.
+Aucune solution ne coche toutes les cases. Recommander un type d'application, c'est aussi dire **ce qu'on accepte de perdre** : un peu de fluidité, un coût plus élevé, une dépendance à un framework, une présence sans store... Un bon argumentaire nomme toujours ses compromis, et **qui les paie** :
+- **le client** : moins de performance, pas de store, un coût plus élevé ;
+- **les utilisateurs** : installer l'app eux-mêmes, des notifications limitées ;
+- **l'équipe de développement** : apprendre un nouveau langage, maintenir deux codes.
+
+N'oubliez pas ce qu'on a vu au chapitre 1.2 : on fait une application qui s'adapte à ses **utilisateurs**, pas l'inverse. Un compromis payé par l'équipe est souvent plus acceptable qu'un compromis payé par les utilisateurs.
 :::
 
 ::: details **💡 Exemple concret** {open}
@@ -236,7 +272,7 @@ Attention : aucun cas n'a de réponse évidente. Les clients ont des envies parf
 3. **Les informations importantes** : ce qui pourrait faire changer le choix (une contrainte cachée, une demande contradictoire...).
 4. **Votre recommandation** : le type d'application (et un framework si vous en proposez un).
 5. **Votre justification** : au moins **3 critères** parmi les cinq du 2.1.7.
-6. **Le compromis accepté** : au moins **un** point que votre solution fait moins bien, et pourquoi vous l'acceptez.
+6. **Le compromis accepté** : au moins **un** point que votre solution fait moins bien, **qui le paie** (le client, les utilisateurs ou l'équipe) et pourquoi vous l'acceptez.
 
 ::: details **🧩 Étude de cas 1 – HelvBank Mobile**
 <a href="/2.1/cas-1-helvbank.pdf" target="_blank" rel="noopener">Voir le cas en PDF</a> · <a href="/2.1/cas-1-helvbank.pdf" download="Cas-1-HelvBank.pdf">Télécharger</a>
