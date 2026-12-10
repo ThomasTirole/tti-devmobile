@@ -86,6 +86,17 @@ Les capteurs de mouvement permettent au téléphone de savoir **comment il bouge
 
 Ces capteurs travaillent **ensemble** : le système les combine pour donner une orientation fiable.
 
+::: details **🔬 Comment ça marche ? Matériel et logiciel**
+**Le matériel** : chaque capteur est une puce **MEMS** (micro-système électromécanique), un mécanisme minuscule gravé dans le silicium, plus petit qu'un grain de riz.
+- **Accéléromètre** : une micro-masse tenue par des ressorts. Quand le téléphone accélère, elle se décale un peu et la puce mesure ce décalage électriquement. Au repos, elle sent la pesanteur : le téléphone sait où est le bas.
+- **Gyroscope** : une micro-masse qui vibre en permanence. Quand le téléphone tourne, une force (l'effet Coriolis) la dévie, et la puce mesure cette déviation.
+- **Magnétomètre** : un capteur sensible au champ magnétique. Il voit le champ terrestre, mais aussi un aimant ou un objet en métal tout proche.
+- **Baromètre** : une micro-membrane qui se déforme selon la pression de l'air, assez sensible pour sentir un étage de différence.
+- **Proximité** : une petite LED infrarouge et un récepteur. Si la lumière invisible revient, c'est qu'une oreille est devant l'écran.
+
+**Le logiciel** : chaque capteur seul est imparfait. Le gyroscope dérive avec le temps, l'accéléromètre est bruité, la boussole est perturbée par le métal. Le système les combine en permanence (la **fusion de capteurs**) pour obtenir une orientation fiable. Android propose même des capteurs **virtuels**, calculés à partir des vrais : gravité, compteur de pas, orientation. Et quand une app de boussole vous demande de dessiner un 8 avec le téléphone, c'est une **calibration logicielle**.
+:::
+
 ::: details **💡 Exemples concrets** {open}
 - Un jeu où l'on dirige une bille en inclinant le téléphone.
 - La détection de chute de certaines montres, qui appelle les secours.
