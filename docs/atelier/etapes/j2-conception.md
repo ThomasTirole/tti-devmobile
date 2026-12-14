@@ -90,4 +90,4 @@ Du jeudi 17 au mardi 22 décembre, en parallèle de la préparation du [pitch](p
 
 Par exemple, pour une app « Pointe vers Paris » : repo `2627-devmobile-pointe-vers-paris`, projet Supabase `pointe-vers-paris`.
 
-Ne commencez pas à développer avant le J3 : la mise en place suffit.
+Ne commencez pas encore à développer : le code commence à la reprise, le 11.01, avec l'app de départ du J3.
