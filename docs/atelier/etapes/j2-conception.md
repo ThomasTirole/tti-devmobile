@@ -84,6 +84,10 @@ Ces phrases deviendront vos règles RLS en janvier. Le principe est expliqué da
 
 Du jeudi 17 au mardi 22 décembre, en parallèle de la préparation du [pitch](pitch.md) :
 
-- créer le **repo GitHub** et le partager avec le formateur ;
-- créer le **tableau Kanban** (GitHub Projects) et y reporter le backlog ;
-- créer le **projet Supabase**.
+- créer le **repo GitHub** `2627-devmobile-<nom-de-l-app>` et le partager avec le formateur ;
+- créer le **tableau Kanban** (GitHub Projects), lié au repo, et y reporter le backlog ;
+- créer le **projet Supabase**, sans rien dedans pour l'instant : l'un de vous crée l'organisation `2627-devmobile-<nom-du-groupe>` et, dedans, un projet qui porte le nom de l'app. Il ajoute l'autre membre comme administrateur, puis le formateur (thomas.tirole@ik.me) avec le rôle Developer.
+
+Par exemple, pour une app « Pointe vers Paris » : repo `2627-devmobile-pointe-vers-paris`, projet Supabase `pointe-vers-paris`.
+
+Ne commencez pas à développer avant le J3 : la mise en place suffit.
