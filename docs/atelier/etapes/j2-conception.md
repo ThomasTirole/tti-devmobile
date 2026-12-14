@@ -86,8 +86,8 @@ Du jeudi 17 au mardi 22 décembre, en parallèle de la préparation du [pitch](p
 
 - créer le **repo GitHub** `2627-devmobile-<nom-de-l-app>` et le partager avec le formateur ;
 - créer le **tableau Kanban** (GitHub Projects), lié au repo, et y reporter le backlog ;
-- créer le **projet Supabase**, sans rien dedans pour l'instant : l'un de vous crée l'organisation `2627-devmobile-<nom-du-groupe>` et, dedans, un projet qui porte le nom de l'app. Il ajoute l'autre membre comme administrateur, puis le formateur (thomas.tirole@ik.me) avec le rôle Developer.
+- créer le **projet Supabase**, sans rien dedans pour l'instant : l'un de vous crée l'organisation `2627-devmobile-<nom-de-l-app>` et, dedans, un projet qui porte le nom de l'app. Il ajoute l'autre membre comme administrateur, puis le formateur (thomas.tirole@ik.me) avec le rôle Developer.
 
-Par exemple, pour une app « Pointe vers Paris » : repo `2627-devmobile-pointe-vers-paris`, projet Supabase `pointe-vers-paris`.
+Par exemple, pour une app « Pointe vers Paris » : repo et organisation Supabase `2627-devmobile-pointe-vers-paris`, projet Supabase `pointe-vers-paris`.
 
 Ne commencez pas encore à développer : le code commence à la reprise, le 11.01, avec l'app de départ du J3.
