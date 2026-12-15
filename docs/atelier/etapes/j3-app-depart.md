@@ -6,7 +6,7 @@ Avant d'attaquer les fonctionnalités, votre application doit **tourner sur un v
 
 ## Semaine du 11 janvier : Supabase
 
-- Créer les tables à partir de votre [modèle de données](j2-conception.md#_4-modele-de-donnees).
+- Créer les tables à partir de votre [modèle de données](j2-conception.md#modele-de-donnees).
 - Activer la **RLS** et écrire les premières règles d'accès.
 - Configurer l'**authentification**.
 - Ajouter des **données de test**.

@@ -4,6 +4,10 @@
 
 Tous les binômes présentent leur projet le même jour, de façon courte et percutante. C'est le dernier jalon avant les vacances : il marque la fin de la conception.
 
+::: warning Avant de préparer le pitch
+Faites d'abord la [mise en place](j2-conception.md#apres-le-j2-mise-en-place) : repo GitHub, Kanban et projet Supabase créés, et le formateur ajouté partout. Le pitch se prépare une fois que tout est en place.
+:::
+
 ## Format
 
 - **5 minutes** de présentation, puis **3 minutes** de questions.
