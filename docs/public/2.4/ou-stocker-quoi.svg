@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Où stocker quoi sur le téléphone</title>
+<rect width="1180" height="640" fill="#f4f1ea"/>
+<text x="40" y="48" font-size="28" font-weight="700" fill="#141414" text-anchor="start">Où stocker quoi sur le téléphone ?</text>
+<text x="40" y="76" font-size="16" fill="#444" text-anchor="start">Quatre rangements, chacun pour un type de donnée. Avec Ionic / Capacitor :</text>
+<rect x="40" y="100" width="260" height="420" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="40" y="100" width="260" height="92" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="170" y="138" font-size="22" font-weight="700" fill="#141414" text-anchor="middle">Clé-valeur</text>
+<text x="170" y="170" font-size="15" fill="#141414" text-anchor="middle">Preferences</text>
+<text x="170" y="226" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Pour quoi ?</text>
+<text x="170" y="252" font-size="14.5" fill="#141414" text-anchor="middle">petites valeurs</text>
+<text x="170" y="272" font-size="14.5" fill="#141414" text-anchor="middle">texte ou JSON</text>
+<line x1="70" y1="300" x2="270" y2="300" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="170" y="334" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Exemples</text>
+<text x="170" y="364" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">thème, langue</text>
+<text x="170" y="394" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">dernier écran vu</text>
+<text x="170" y="424" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">queue offline</text>
+<rect x="320" y="100" width="260" height="420" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="320" y="100" width="260" height="92" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="450" y="138" font-size="22" font-weight="700" fill="#141414" text-anchor="middle">Base locale</text>
+<text x="450" y="170" font-size="15" fill="#141414" text-anchor="middle">SQLite</text>
+<text x="450" y="226" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Pour quoi ?</text>
+<text x="450" y="252" font-size="14.5" fill="#141414" text-anchor="middle">beaucoup d'éléments</text>
+<text x="450" y="272" font-size="14.5" fill="#141414" text-anchor="middle">recherche, tri, liens</text>
+<line x1="350" y1="300" x2="550" y2="300" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="450" y="334" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Exemples</text>
+<text x="450" y="364" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">cartes, notes</text>
+<text x="450" y="394" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">quêtes, historique</text>
+<text x="450" y="424" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">cache d'une API</text>
+<rect x="600" y="100" width="260" height="420" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="600" y="100" width="260" height="92" fill="#fff" stroke="#141414" stroke-width="3"/>
+<text x="730" y="138" font-size="22" font-weight="700" fill="#141414" text-anchor="middle">Fichiers</text>
+<text x="730" y="170" font-size="15" fill="#141414" text-anchor="middle">Filesystem</text>
+<text x="730" y="226" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Pour quoi ?</text>
+<text x="730" y="252" font-size="14.5" fill="#141414" text-anchor="middle">gros contenus</text>
+<text x="730" y="272" font-size="14.5" fill="#141414" text-anchor="middle">binaires</text>
+<line x1="630" y1="300" x2="830" y2="300" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="730" y="334" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Exemples</text>
+<text x="730" y="364" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">photos</text>
+<text x="730" y="394" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">PDF, audio</text>
+<text x="730" y="424" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">logs à envoyer</text>
+<rect x="880" y="100" width="260" height="420" fill="#fff" stroke="#141414" stroke-width="3"/>
+<rect x="880" y="100" width="260" height="92" fill="#3a3a3a" stroke="#141414" stroke-width="3"/>
+<text x="1010" y="138" font-size="22" font-weight="700" fill="#f4f1ea" text-anchor="middle">Coffre-fort</text>
+<text x="1010" y="170" font-size="15" fill="#f4f1ea" text-anchor="middle">Stockage sécurisé</text>
+<text x="1010" y="226" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Pour quoi ?</text>
+<text x="1010" y="252" font-size="14.5" fill="#141414" text-anchor="middle">chiffré par le système</text>
+<text x="1010" y="272" font-size="14.5" fill="#141414" text-anchor="middle">Keychain / Keystore</text>
+<line x1="910" y1="300" x2="1110" y2="300" stroke="#141414" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="1010" y="334" font-size="14" font-weight="700" fill="#555" text-anchor="middle">Exemples</text>
+<text x="1010" y="364" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">session (jetons)</text>
+<text x="1010" y="394" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">mot de passe</text>
+<text x="1010" y="424" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">clé privée (2.5)</text>
+<rect x="40" y="548" width="1100" height="62" fill="#f2b33d" stroke="#141414" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="590" y="574" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">Et localStorage ? Le système peut le vider quand le téléphone manque de place.</text>
+<text x="590" y="596" font-size="14" fill="#141414" text-anchor="middle">Bon pour du temporaire, jamais pour une donnée qu'on ne veut pas perdre.</text>
+</svg>

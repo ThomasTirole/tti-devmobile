@@ -1,279 +1,180 @@
 # 🔐 2.5 Authentification et gestion des utilisateurs
 
-<iframe src="https://slides.com/tirtho/2-5-authentification-et-gestion-des-utilisateurs/embed" width="576" height="420" title="🔐 2.5 Authentification et gestion des utilisateurs" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="/slides/2-5-authentification/" title="2.5 Authentification et gestion des utilisateurs" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+
+<a href="/slides/2-5-authentification/" target="_blank">Ouvrir les slides en plein écran</a>
 
 ## 🎯 Objectif d'apprentissage
 À la fin de ce chapitre, vous serez capables de :
-- Comprendre les principes de **base de l'authentification** (identité, session, tokens).
-- Identifier les différences entre **authentification**, **autorisation** et **gestion des utilisateurs**.
-- Expliquer le fonctionnement des **tokens JWT**, des **sessions**, et du **stockage sécurisé**.
-- Connaître les **solutions modernes** adaptées au mobile (Supabase Auth, Firebase Auth, Auth0, etc.).
-- Gérer la persistance de connexion dans un contexte **mobile offline-first**.
+- Distinguer **authentification**, **autorisation** et **gestion des utilisateurs**.
+- Comparer les **méthodes de connexion** actuelles : mot de passe, lien magique, Google et Apple, passkeys, biométrie.
+- Expliquer ce qu'est une **session** : jeton d'accès, jeton de rafraîchissement, expiration.
+- Choisir **où garder la session** sur le téléphone, et pourquoi le stockage sécurisé est préférable.
+- Expliquer pourquoi l'**autorisation se décide sur le serveur** (règles RLS de Supabase).
 
-## 🤔 2.5.1 Introduction : pourquoi identifier ? 
-Dans une application mobile moderne, l'authentification permet de **reconnaître un utilisateur** et de lui offrir une expérience personnalisée.
-Sans authentification, toutes les fonctionnalités doivent être accessibles à n'importe qui, sans distinction - ce qui est rarement souhaité.
+## 🤔 2.5.1 Qui est l'utilisateur, et qu'a-t-il le droit de faire ?
+Dès qu'une app affiche des **données personnelles** (des cartes, des notes, un historique), elle doit savoir **qui** l'utilise. Sinon, tout le monde verrait tout.
 
-### 🤷 Pourquoi identifier ?
-- Afficher des **données personnelles** : messages, notes, favoris, historique.
-- Protéger l'accès à certaines fonctionnalités : commandes, paiement, configuration.
-- Synchroniser les données entre **plusieurs appareils** grâce au cloud.
-- Améliorer l'expérience utilisateur : retrouver son profil, son thème, ses préférences.
-> 👉 Dans le mobile, un défi supplémentaire existe : l'utilisateur s'attend à **rester connecté**, même si l'app est fermée pendant plusieurs jours.
+Trois notions à ne pas mélanger :
 
-### Authentification vs Autorisation 
-Ces deux notions sont souvent confondues :
-- **Authentification** = vérifier l'identité de l'utilisateur
-  > "Êtes-vous bien Thomas ?"
-- **Autorisation** = vérifier si l'utilisateur a le droit d'accéder à une ressource
-  > "Thomas peut-il modifier ce document ?"
+| Notion | Question | Exemple |
+| --- | --- | --- |
+| **Authentification** | Qui êtes-vous ? | « Vous êtes bien Thomas : le mot de passe est correct. » |
+| **Autorisation** | Avez-vous le droit ? | « Thomas peut modifier ses cartes, pas celles des autres. » |
+| **Gestion des utilisateurs** | Comment vivent les comptes ? | Créer un compte, confirmer l'e-mail, changer de mot de passe, supprimer son compte |
 
-Enfin, la **gestion des utilisateurs** englobe :
-- création de compte,
-- connexion,
-- changement de mot de passe,
-- email de vérification,
-- gestion des rôles,
-- suppression de comptes.
+Sur mobile, il y a une attente en plus : l'utilisateur veut **rester connecté**. Il se connecte une fois, puis l'app doit le reconnaître pendant des jours ou des semaines, même sans réseau.
 
 ::: details **💡 Exemple concret :** {open}
-Une application de notes affiche uniquement les notes du compte connecté - impossible d'accéder à celles d'un autre utilisateur.
+Dans l'app de cartes des exercices, Léa et Hugo utilisent la même app et la même base Supabase. Léa ne voit que ses cartes, Hugo que les siennes. L'**authentification** dit qui est connecté ; l'**autorisation** (les règles RLS) filtre les cartes.
 :::
 
-## 🔑 2.5.2 Les méthodes d'authentification modernes
-Les applications mobiles supportent plusieurs méthodes d'authentification. Chaque méthode a ses usages, ses avantages et son niveau de sécurité.
+## 🔑 2.5.2 Les méthodes de connexion
+### E-mail et mot de passe
+La méthode la plus connue. Le serveur ne garde jamais le mot de passe en clair, seulement une **empreinte** (*hash*).
+- **+** universelle, aucun compte externe nécessaire.
+- **−** mots de passe faibles ou réutilisés, oublis, risque d'hameçonnage (*phishing*).
 
-### 🔹 1. Email + mot de passe
-La méthode la plus courante
+### Lien magique ou code par e-mail
+L'utilisateur donne son e-mail et reçoit un **lien** ou un **code à 6 chiffres** (*OTP*, mot de passe à usage unique).
+- **+** pas de mot de passe à retenir.
+- **−** il faut quitter l'app pour ouvrir ses e-mails ; un lien doit ensuite rouvrir l'app (*deep link*), ce qui demande de la configuration.
 
-**Fonctionnement :**
-1. L'utilisateur saisit email + mot de passe.
-2. L'app envoie la requête de connexion au serveur.
-3. Si les identifiants sont valides, le serveur renvoie un **token** de session.
-4. L'app stock ce token en local (_Préférences_ ou _SecureStorage_).
+### Se connecter avec Google ou Apple
+L'app délègue la connexion à un **fournisseur d'identité** (protocoles OAuth 2.0 et OpenID Connect). Le fournisseur vérifie l'identité, puis renvoie une preuve à l'app.
+- **+** très rapide, l'utilisateur est déjà connecté sur son téléphone.
+- **−** on dépend d'un acteur externe, et certains utilisateurs refusent de lier leur compte Google ou Apple.
 
->➕ **Avantages :** simple, répandu.
+::: info **💬 Règle de l'App Store (4.8)**
+Si une app iOS propose une connexion via un service tiers ou social (Google, Facebook...), Apple exige aussi une **option équivalente** qui respecte la vie privée : ne collecter que le nom et l'e-mail, permettre de **masquer son e-mail**, et ne pas suivre l'utilisateur pour la publicité sans son accord. « Se connecter avec Apple » remplit ces conditions. Il y a des exceptions (par exemple une app qui n'utilise que les comptes de l'entreprise) : on y reviendra au chapitre publication.
+:::
+
+### Passkeys
+Une **passkey** remplace le mot de passe par une **paire de clés** : la clé privée reste sur le téléphone (protégée par Face ID, l'empreinte ou le code), la clé publique est sur le serveur. Pour se connecter, l'utilisateur pose juste son doigt ou son visage.
+- **+** rien à retenir, rien à voler sur le serveur, **impossible à hameçonner** : la passkey ne fonctionne que sur le vrai site ou la vraie app.
+- **−** encore récent : Supabase Auth propose les passkeys en **version bêta** depuis mai 2026, et dans une app Capacitor il faut souvent un plugin natif pour les utiliser.
+
+### Biométrie : un verrou, pas un compte
+Face ID ou l'empreinte digitale ne disent **pas au serveur** qui est l'utilisateur. Ils servent à **déverrouiller sur le téléphone** quelque chose qui existe déjà : une session, ou une passkey.
+
+> **💬 Exemple :**
 >
->➖ **Inconvénients :** nécessite une bonne gestion des mots de passe (hash côté serveur).
+> Une app bancaire demande le mot de passe la première fois, puis Face ID à chaque ouverture. Face ID ne remplace pas le compte : il protège la session déjà enregistrée sur le téléphone.
 
-### 🔹 2. Magic Link
-Méthode moderne utilisée par Slack, Notion...
+### En résumé
 
-**Fonctionnement :**
-1. L'utilisateur saisit son email.
-2. Il reçoit un email avec un lien unique.
-3. Cliquer sur ce lien le connecte automatiquement.
+| Méthode | Simplicité pour l'utilisateur | Sécurité | Mise en place |
+| --- | --- | --- | --- |
+| E-mail + mot de passe | Moyenne | Dépend du mot de passe | Simple (c'est celle des exercices) |
+| Lien magique / code | Bonne | Bonne | Moyenne (e-mails, deep links) |
+| Google / Apple | Très bonne | Bonne | Moyenne (configuration chez le fournisseur) |
+| Passkey | Très bonne | Très bonne | Plus complexe pour l'instant |
 
-> ➕ **Avantages :** pas de mot de passe à gérer, simple pour l'utilisateur
-> 
-> ➖ **Inconvénients :** dépend de l'email, moins adaptés aux environnements "business".
+## 🎫 2.5.3 La session : jetons et expiration
+Après la connexion, l'utilisateur ne renvoie pas son mot de passe à chaque requête. Le serveur lui donne une **session**, faite de deux jetons :
 
-### 🔹 3. Social Login (OAuth)
-Connexion via Google, Apple, Facebook, GitHub...
+| Jeton | Rôle | Durée |
+| --- | --- | --- |
+| **Jeton d'accès** (*access token*, un JWT) | Prouver l'identité à chaque requête | Courte : 1 heure par défaut chez Supabase |
+| **Jeton de rafraîchissement** (*refresh token*) | Obtenir un nouveau jeton d'accès sans se reconnecter | Longue, utilisable une seule fois |
 
-> ➕ **Avantages :** Connexion ultra-rapide, sécurité forte (vérification côté fournisseur)
-> 
-> ➖ **Inconvénients :** Dépendance à un acteur externe, peut être rejetté dans les environnements sensibles (écoles, entreprises).
+Le jeton d'accès voyage dans l'en-tête de chaque requête :
 
-::: info **💬 Cas particulier iOS**
-Apple oblige parfois à proposer **"Sign in with Apple"** si d'autres logins sociaux sont inclus.
-:::
-
-### 🔹 4. Biométrie (Face ID/ Touch ID)
-Permet de **déverrouiller** un compte déjà connecté.
-Ce n'est pas une authentification cloud mais un moyen local de protéger l'accès.
-
-> ➕ **Avantages :** rapide, fluide.
-> 
-> ➖ **Inconvénients :** doit être couplé à un compte préalablement connecté.
-
-### 🔹 5. Sessions avec tokens (JWT)
-La majorité des apps mobiles utilisent aujourd'hui des **tokens JWT** _(JSON Web Token)_, reçus après la connexion.
-```http request
-Authorization: Bearer <token>
+```http
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 ```
-- Le token encode des informations (id utilisateur, expiration...).
-- Il doit être stocké localement et renvoyé à chaque requête.
-- Un **refresh token** permet de prolonger la session de manière sécurisée. L'app peut demander un nouveau token d'accès sans redemander les identifiants, prolongeant ainsi la session.
-::: info
-Cette approche est au coeur de Supabase Auth, Firebase Auth, Auth0.
+
+Un **JWT** (*JSON Web Token*) contient des informations lisibles (l'identifiant de l'utilisateur, la date d'expiration...) et une **signature** : si quelqu'un modifie le contenu, la signature ne correspond plus et le serveur le refuse.
+
+![La vie d'une session](/2.5/vie-session.svg)
+
+Avec Supabase, presque tout est automatique : `supabase-js` **garde la session**, **rafraîchit** le jeton avant qu'il expire, et prévient l'app à chaque changement avec `onAuthStateChange` (c'est ce que fait l'`authStore` de l'exercice [Authentification](/exercices/apprendre-supabase/authentification)).
+
+## 🛡️ 2.5.4 Où garder la session sur le téléphone ?
+La session doit **survivre à la fermeture de l'app**, donc être stockée. Mais un jeton volé permet de se faire passer pour l'utilisateur : il faut le ranger avec soin.
+
+| Où ? | Persistant ? | Chiffré ? | Verdict |
+| --- | --- | --- | --- |
+| `localStorage` de la WebView | Pas garanti : le système peut le vider (2.4) | Non | À éviter en production |
+| Capacitor Preferences | Oui | Non | Acceptable pour apprendre, pas pour une vraie app |
+| **Stockage sécurisé** (Keychain iOS, Keystore Android) | Oui | Oui, par le système | **Recommandé** |
+
+Par défaut, `supabase-js` garde la session dans le `localStorage`. On peut lui donner un autre rangement avec l'option `auth.storage`. Il suffit d'un objet avec trois fonctions : `getItem`, `setItem`, `removeItem`.
+
+```typescript
+// lib/supabase.ts
+import { createClient } from '@supabase/supabase-js'
+import { Preferences } from '@capacitor/preferences'
+
+const sessionStorage = {
+  getItem: async (key: string) => (await Preferences.get({ key })).value,
+  setItem: async (key: string, value: string) => { await Preferences.set({ key, value }) },
+  removeItem: async (key: string) => { await Preferences.remove({ key }) },
+}
+
+export const supabase = createClient(url, key, {
+  auth: {
+    storage: sessionStorage,  // au lieu de localStorage
+    persistSession: true,     // garder la session
+    autoRefreshToken: true,   // rafraîchir avant l'expiration
+  },
+})
+```
+
+Pour une vraie app, on remplace Preferences par un **plugin de stockage sécurisé**, qui range les données dans le Keychain (iOS) ou le Keystore (Android). Par exemple `@aparajita/capacitor-secure-storage` (gratuit, compatible Capacitor 8) ; il existe aussi des solutions payantes plus complètes (Capawesome, Ionic).
+
+::: warning **⚠️ Ce qu'on ne stocke jamais sur le téléphone**
+- Le **mot de passe** de l'utilisateur (on garde la session, pas le mot de passe).
+- La **clé secrète** de Supabase (voir 2.3) : seule la clé *publishable* va dans l'app.
 :::
 
-## 🛡️ 2.5.3 Stockage sécurisé des sessions
-Une application mobile doit pouvoir **mémoriser** la session d'un utilisateur même lorsque l'app est fermée.
-Ce stockage doit être **persistant** mais aussi **sécurisé**.
+## 🚦 2.5.5 L'autorisation se décide sur le serveur
+L'app peut cacher un bouton « Supprimer » aux utilisateurs qui n'en ont pas le droit. C'est bien pour l'interface, mais ce **n'est pas une sécurité** : n'importe qui peut récupérer la clé *publishable* dans l'app et envoyer ses propres requêtes à Supabase.
 
-### 🏦 Où stocker un token ?
-| Environnement         | Solution                         | Sécurité                   |
-|-----------------------|----------------------------------|----------------------------|
-| **Ionic / Capacitor** | `SecureStorage` ou `Preferences` | 🔐 Chiffré (SecureStorage) |
-| **Flutter**           | `flutter_secure_storage`         | 🔐 Chiffré                 |
-| **Android natif**     | Keystore                         | 🔐 Très sécurisé           |
-| **iOS natif**         | Keychain                         | 🔐 Très sécurisé           |
+La vraie protection est **sur le serveur**. Avec Supabase, ce sont les règles **RLS** (*Row Level Security*) : à chaque requête, PostgreSQL lit l'identité dans le jeton (`auth.uid()`) et ne laisse passer que les lignes autorisées.
 
-> **💬 Recommandation :** Toujours préférer un stockage **sécurisé** pour les tokens (access token + refresh token).
+```sql
+-- Chaque utilisateur ne voit que ses propres cartes
+create policy "Select own cards"
+on cards for select
+using (user_id = auth.uid());
+```
 
-### 👍 Bonnes pratiques
-- **Ne jamais** stocker de mot de passe en clair.
-- Utiliser un système de **rotation** : un refresh token pour prolonger la session.
-- Vérifier l'expiration du token au lancement de l'app.
-- En cas de token invalide &rarr; redirection automatique vers l'écran de connexion.
-- Si l'utilisateur est hors ligne, lui permettre d'utiliser les données **locales** tant que la session est encore valide.
+> **💬 Dans les exercices**
+>
+> C'est l'objet de l'exercice [Row Level Security](/exercices/apprendre-supabase/rls). Sans RLS, la clé publishable donne accès à toutes les données de la table.
 
-::: details **💡 Exemple concret :** {open}
-Supabase gère automatiquement la persistance de session, mais l'app doit stocker les tokens pour pouvoir fonctionner hor ligne (ou presque)
+## 📲 2.5.6 Une stratégie robuste sur mobile
+1. **Au démarrage** : l'app regarde s'il y a une session enregistrée. Oui : on affiche directement l'accueil. Non : écran de connexion.
+2. **Hors ligne** : on **ne déconnecte pas** l'utilisateur parce que le réseau a disparu. Il continue avec ses données locales (2.4), le rafraîchissement se fera au retour du réseau.
+3. **Jeton expiré** : l'app le rafraîchit automatiquement, l'utilisateur ne voit rien.
+4. **Rafraîchissement refusé** (mot de passe changé ailleurs, compte supprimé...) : **déconnexion propre**. On efface la session et les données locales de ce compte, et on affiche un message clair : « Votre session a expiré, veuillez vous reconnecter. »
+5. **Déconnexion volontaire** : même nettoyage, pour que le prochain utilisateur du téléphone ne voie rien.
+
+::: tip **📝 À retenir**
+Une bonne app mobile garde une session **stable** (on ne se reconnecte pas tous les jours), **sécurisée** (stockage sécurisé, autorisation sur le serveur) et **tolérante au hors ligne**. Les services comme Supabase Auth font la plus grande partie du travail.
 :::
 
-## 🥸 2.5.4 Solutions modernes d'authentification
-Aujourd'hui, la majorité des applications mobiles ne codent plus leur propre système d'authentification. Elles utilisent des services spécialisés (BaaS - _Backend as a Service_ ou des Identity Providers) simples à intégrer.
+## ☁️ 2.5.7 Les services d'authentification
+On ne code presque plus jamais son propre système de connexion : c'est difficile à faire de façon sûre. On utilise un service spécialisé.
 
-Voici les principaux :
-
-### 🔸 Supabase Auth
-- Entièrement open-source
-- Basé sur PostgreSQL + JWT
-- Magic links, passwords, OAuth
-- Plugins officiels pour **Capacitor**, Flutter, React Native
-- Gestion automatique des sessions, tokens, expiration
-- Compatible offline (via stockage local)
-> 📝 Très bon choix pédagogique et professionnel pour les projets modernes.
-
-### 🔸 Firebase Auth
-- Proposé par Google
-- Très simple d'utilisation
-- Social login, email/password, phone auth (OTP - _One Time Password_ via SMS)
-- SDK mobile très solide
-- Permet une gestion basique des utilisateurs
-> 📝 Parfait pour un premier projet mobile.
-
-### 🔸 Auth0 (niveau entreprise)
-- Spécialisé "Identity & Access Management"
-- Très complet (SSO, OAuth2, permissions avancées)
-- Idéal pour les environnements professionnels complexes
-- Intégration plus lourde, mais très robuste
-> 📝 Choix privilégié dans les grandes entreprises.
-
-### ⚖️ Comparatif synthétique
-| Solution     | Simplicité | Mode offline | Coût   | Idéal pour                     |
-|--------------|------------|--------------|--------|--------------------------------|
-| **Supabase** | ⭐⭐⭐⭐       | ⭐⭐⭐⭐         | 💰💰   | App moderne avec base SQL      |
-| **Firebase** | ⭐⭐⭐⭐⭐      | ⭐⭐           | 💰     | Premiers projets, apps simples |
-| **Auth0**    | ⭐⭐⭐        | ⭐            | 💰💰💰 | Entreprises, SSO, loisir pro   |
-
-## 📲 2.5.5 Authentification dans un contexte mobile offline-first
-Sur mobile, l'expérience utilisateur dépend fortement de la **qualité de la connexion**.
-Les coupures réseau sont normales (tunnels, ascenseur, trains, parking, zones rurales, Aula du Banné (😉), ...)
-
-Pour cette raison, une bonne application mobile doit :
-1. **continuer à fonctionner hors ligne**,
-2. **maintenir la session utilisateur d'un utilisateur le plus longtemps possible**,
-3. **se reconnecter automatiquement** quand le réseau revient.
-
-### 🔧 Contraintes spécifiques au mobile
-- Une session doit rester active même si l'app est fermée plusieurs jours.
-- Une perte de réseau ne doit **pas déconnecter l'utilisateur**.
-- Les données locales doivent continuer à être consultables.
-- Si le token expire, l'app doit tenter un **refresh automatique**.
-
-::: details **💡 Exemple concret :** {open}
-Une app de notes doit être totalement utilisable offline, **y compris pour consulter ou créer des notes**, tant que la session locale est valide.
-:::
-
-## 💪 2.5.6 Stratégies robustes pour l'auth mobile
-Voici un exemple de stratégie d'authentification robuste pour une application mobile moderne :
-
-![strategie-auth-mobile.png](/2.5/strategie-auth-mobile.png)
-
-::: details 🟦 1. Vérification de session au démarrage
-Au lancement de l'app :
-- l'application vérifie si un **token valide** est déjà stocké,
-- si oui &rarr; l'utilisateur reste connecté,
-- sinon &rarr; redirection vers l'écran de connexion.
-:::
-
-::: details 🟧 2. Rafraîchissement automatique du token
-Les tokens JWT expirent (ex. après 1 heure).
-Un **refresh token** permet d'en redemander un nouveau sans re-saisir le mot de passe.
-
-Suivi classique :
-1. L'app utilise le token &rarr; l'API répond `401 Unauthorized`.
-2. L'app tente un refresh en arrière-plan.
-3. Si le refresh réussit &rarr; nouvelle session tansparente pour l'utilisateur.
-4. Si le refresh échoue &rarr; déconnexion.
-:::
-
-::: details 🟩 3. Stockage sécurisé du token
-Les tokens doivent être stockés via :
-- Capacitor `SecureStorage`
-- iOS `Keychain`,
-- Android `Keystore`,
-- Flutter `flutter_secure_storage`.
-> 🔐 **Ne jamais stocker un token dans localStorage** (dangereux, accessible via JS &rarr; XSS).
-
-:::
-
-::: details 🟧 4. Continuité hors ligne
-Si l'utilisateur est hors ligne :
-- l'app doit continuer à fonctionner sur les données locales (voir chapitre 2.4),
-- les actions sont **mises en file d'attente**,
-- la sync s'effectue lorsque le réseau revient.
-
-:::
-
-::: details 🟥 5. Déconnexion "gracieuse"
-Si un token expire _et_ que le refresh échoue (ex. mot de passe changé ailleurs) :
-- nettoyage complet de la session stockée,
-- redirection vers la page de connexion,
-- message clair : "Votre session a expiré, veuillez vous reconnecter."
-
-:::
-
-::: tip **📝 En résumé**
-une application mobile doit maintenir une session utilisateur stable, sécurisée et résistante aux interruptions réseau. Les BaaS modernes (Supabase, Firebase), facilitent grandement cette logique.
-:::
-
-## 🧩 2.5.7 Activités pédagogiques
-### 🧪 Exercice 1 - Comparer les méthodes de connexion
-Objectif : comprendre les avantages et limites de différentes méthodes.
-> &rarr; Comparez **mot de passe**, **OAuth** et **Magic Link**.
-> &rarr; Classez-les selon : sécurité, rapidité, expérience utilisateur, facilité d'intégration.
-
-_💬 Discussion en classe : faut-il obliger les logins sociaux ?_
-
-### 🗄️ Exercice 2 - Stockage de session
-Trois scénarios sont proposés :
-- Tock stocké dans `Preferences`
-- Token stocké dans `SecureStorage`
-- Token stocké dans une base _SQLite_
-
-> &rarr; Classez ces solutions du **moins sécurisé** au **plus sécurisé** et justifiez votre choix.
-> &rarr; Expliquez pourquoi certaines solutions ne conviennent pas pour les tokens sensibles.
-
-### 🔐 Exercice 3 - Workflow d'authentification
-Réalisez un schéma complet du flux d'authentification mobile :
-1. L'utilisateur saisit email + mot de passe
-2. L'app envoie la requête à un service Auth
-3. Le serveur renvoie un token JWT + refresh token
-4. L'app stock les tokens localement
-5. L'utilisateur accède à l'app
-6. Lors d'un appel API &rarr; ajout du header `Authorization: Bearer <token>`
-7. Token expiré &rarr; tentative de refresh
-8. Échec &rarr; déconnexion propre
-
-> _💬 Cet exercice prépare directement la section 2.6 (Supabase/Firebase)_
+| Service | En bref | Idéal pour |
+| --- | --- | --- |
+| **Supabase Auth** | Open source, lié à la base PostgreSQL et aux règles RLS. E-mail, liens magiques, Google, Apple, passkeys (bêta) | Les projets du module et de l'atelier |
+| **Firebase Authentication** | Service de Google, très répandu, connexion par SMS possible | Apps déjà construites sur Firebase |
+| **Auth0, Clerk...** | Spécialistes de l'identité : connexion unique d'entreprise (SSO), rôles avancés | Entreprises, apps avec beaucoup de types d'utilisateurs |
 
 ## 🔗 2.5.8 Références et ressources
-
-- **[Supabase Auth](https://supabase.com/docs/guides/auth)**
-- **[Firebase Authentication](https://firebase.google.com/docs/auth)**
-- **[Auth0 – Identity Platform](https://auth0.com/docs)**
-- **[OpenID & OAuth 2.0](https://oauth.net/)**
-- **[JWT (JSON Web Tokens)](https://jwt.io)**
-- **[OWASP Mobile Application Security](https://owasp.org/www-project-mobile-security/)**
-
+- [Supabase – Authentification](https://supabase.com/docs/guides/auth)
+- [Supabase – Passkeys](https://supabase.com/docs/guides/auth/passkeys)
+- [Supabase – Options du client (auth.storage)](https://supabase.com/docs/reference/javascript/initializing)
+- [Supabase – Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [Apple – App Review Guidelines, 4.8 Login Services](https://developer.apple.com/app-store/review/guidelines/#login-services)
+- [passkeys.dev – Ressources sur les passkeys](https://passkeys.dev)
+- [Capacitor – Stockage des données](https://capacitorjs.com/docs/guides/storage)
+- [OWASP – Mobile Application Security](https://mas.owasp.org)
 
 ## 📔 TL;DR
 ::: details Récapitulatif du chapitre {open}
-Ce chapitre clarifie authentification vs autorisation et les méthodes courantes (email, magic link, OAuth, biométrie). Il explique les sessions JWT, le stockage sécurisé et les bonnes pratiques. Il compare Supabase/Firebase/Auth0 et décrit une stratégie mobile offline‑first robuste.
+L'**authentification** dit qui est l'utilisateur, l'**autorisation** dit ce qu'il a le droit de faire. On se connecte par mot de passe, lien magique, Google / Apple (sur iOS, avec une option respectueuse de la vie privée) ou **passkey** ; la biométrie ne fait que déverrouiller sur le téléphone. Après la connexion, l'app reçoit une **session** : un jeton d'accès court et un jeton de rafraîchissement. On la garde de préférence dans le **stockage sécurisé** (Keychain / Keystore), jamais le mot de passe ni la clé secrète. L'**autorisation se décide sur le serveur** avec les règles RLS. Sur mobile, la session doit rester stable, survivre au hors ligne et se terminer proprement.
 :::
-

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 660" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<title>La vie d'une session</title>
+<rect width="1180" height="660" fill="#f4f1ea"/>
+<text x="40" y="48" font-size="28" font-weight="700" fill="#141414" text-anchor="start">La vie d'une session</text>
+<text x="40" y="76" font-size="16" fill="#444" text-anchor="start">De la connexion à la déconnexion, avec Supabase Auth</text>
+<rect x="40" y="110" width="230" height="84" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="155.0" y="148.0" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">1. Se connecter</text>
+<text x="155.0" y="170.0" font-size="13" fill="#141414" text-anchor="middle">e-mail, Google, passkey...</text>
+<line x1="278" y1="152" x2="322" y2="152" stroke="#141414" stroke-width="3"/>
+<polygon points="320,145 320,159 330,152" fill="#141414"/>
+<rect x="330" y="104" width="300" height="96" fill="#f2b33d" stroke="#141414" stroke-width="3"/>
+<text x="480" y="136" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">2. Supabase Auth répond</text>
+<text x="480" y="160" font-size="13.5" fill="#141414" text-anchor="middle">jeton d'accès (court, ~1 h)</text>
+<text x="480" y="180" font-size="13.5" fill="#141414" text-anchor="middle">+ jeton de rafraîchissement</text>
+<line x1="638" y1="152" x2="682" y2="152" stroke="#141414" stroke-width="3"/>
+<polygon points="680,145 680,159 690,152" fill="#141414"/>
+<rect x="690" y="110" width="450" height="84" fill="#3a3a3a" stroke="#141414" stroke-width="3"/>
+<text x="915" y="146" font-size="17" font-weight="700" fill="#f4f1ea" text-anchor="middle">3. Garder la session sur le téléphone</text>
+<text x="915" y="170" font-size="13.5" fill="#f4f1ea" text-anchor="middle">idéalement dans le stockage sécurisé</text>
+<line x1="915" y1="194" x2="915" y2="242" stroke="#141414" stroke-width="3"/>
+<polygon points="908,240 922,240 915,250" fill="#141414"/>
+<rect x="690" y="250" width="450" height="96" fill="#fff" stroke="#141414" stroke-width="3"/>
+<text x="915" y="282" font-size="17" font-weight="700" fill="#141414" text-anchor="middle">4. Chaque requête envoie le jeton</text>
+<text x="915" y="306" font-size="14" fill="#141414" text-anchor="middle">Authorization: Bearer &lt;jeton&gt;</text>
+<text x="915" y="328" font-size="13.5" fill="#141414" text-anchor="middle">la base vérifie avec les règles RLS</text>
+<line x1="518" y1="298" x2="690" y2="298" stroke="#141414" stroke-width="3"/>
+<polygon points="522,291 522,305 510,298" fill="#141414"/>
+<text x="600" y="286" font-size="14" font-weight="700" fill="#141414" text-anchor="middle">jeton expiré</text>
+<polygon points="390,240 510,298 390,356 270,298" fill="#fff" stroke="#141414" stroke-width="3"/>
+<text x="390" y="294" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">5. Rafraîchir</text>
+<text x="390" y="314" font-size="12.5" fill="#141414" text-anchor="middle">automatique</text>
+<line x1="158" y1="298" x2="270" y2="298" stroke="#141414" stroke-width="3"/>
+<polygon points="162,291 162,305 150,298" fill="#141414"/>
+<text x="210" y="286" font-size="14" font-weight="700" fill="#141414" text-anchor="middle">réussi</text>
+<rect x="40" y="256" width="110" height="84" fill="#8fc8f7" stroke="#141414" stroke-width="3"/>
+<text x="95" y="292" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Nouveau</text>
+<text x="95" y="312" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">jeton</text>
+<path d="M95 256 V230 Q95 222 103 222 H740 V240" fill="none" stroke="#141414" stroke-width="3"/>
+<polygon points="733,238 747,238 740,250" fill="#141414"/>
+<line x1="390" y1="356" x2="390" y2="412" stroke="#141414" stroke-width="3"/>
+<polygon points="383,410 397,410 390,420" fill="#141414"/>
+<text x="402" y="392" font-size="13.5" font-weight="700" fill="#141414" text-anchor="start">échec (compte bloqué, mot de passe changé...)</text>
+<rect x="270" y="420" width="240" height="84" fill="#fff" stroke="#141414" stroke-width="3"/>
+<text x="390" y="454" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">6. Déconnexion propre</text>
+<text x="390" y="476" font-size="12.5" fill="#141414" text-anchor="middle">effacer la session, message clair</text>
+<rect x="690" y="420" width="450" height="96" fill="#fff" stroke="#141414" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="915" y="454" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">Hors ligne ?</text>
+<text x="915" y="476" font-size="13" fill="#141414" text-anchor="middle">on garde la session et les données locales,</text>
+<text x="915" y="494" font-size="13" fill="#141414" text-anchor="middle">on rafraîchit au retour du réseau</text>
+<rect x="40" y="540" width="1100" height="80" fill="#f2b33d" stroke="#141414" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="590" y="572" font-size="16" font-weight="700" fill="#141414" text-anchor="middle">L'app ne décide pas seule de ce qui est autorisé : le serveur lit l'identité dans le jeton</text>
+<text x="590" y="598" font-size="14" fill="#141414" text-anchor="middle">et applique ses règles. Un jeton volé = un compte volé, d'où le stockage sécurisé.</text>
+</svg>

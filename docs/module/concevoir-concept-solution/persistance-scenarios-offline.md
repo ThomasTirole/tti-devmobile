@@ -1,286 +1,266 @@
-# 💾 Persistance et scénarios offline
+# 💾 2.4 Persistance et scénarios offline
 
-<iframe src="https://slides.com/tirtho/2-4-persistance-et-scenarios-offline/embed" width="576" height="420" title="💾 2.4 Persistance et scénarios offline" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="/slides/2-4-persistance-offline/" title="2.4 Persistance et scénarios offline" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+
+<a href="/slides/2-4-persistance-offline/" target="_blank">Ouvrir les slides en plein écran</a>
 
 ## 🎯 Objectif d'apprentissage
 À la fin de ce chapitre, vous serez capables de :
-- Comprendre les différentes formes de **persistance locale** sur mobile
-- Distinguer **bases de données locales**, **stockage clé-valeur**, et **stockage de fichiers**.
-- Expliquer le fonctionnement des **scénarios offline** et du **cache local**.
-- Gérer les **erreurs réseau**, la **synchronisation**, et la **résilience** d'une application.
+- Expliquer **pourquoi** une app mobile garde des données sur le téléphone.
+- Choisir le bon **rangement** pour une donnée : clé-valeur, base locale, fichiers ou stockage sécurisé.
+- Utiliser les bons outils dans un projet **Ionic / Capacitor** : Preferences, SQLite, Filesystem.
+- Choisir une **stratégie de lecture** (cache d'abord, réseau d'abord, ou les deux).
+- Décrire un scénario **offline-first** : écrire en local, mettre en file, synchroniser, gérer les conflits.
 
-## 🤔 2.4.1 Introduction : pourquoi la persistance ?
-Une application mobile n'est pas toujours connectée à Internet : tunnels, bâtiments, zones rurales, métro, mode avion...
-Pourtant, les utilisateurs s'attendent à ce qu'elle **continue de fonctionner normalement**, même hors ligne.
+## 🤔 2.4.1 Pourquoi garder des données sur le téléphone ?
+Un téléphone n'est pas toujours connecté : tunnel, ascenseur, parking souterrain, train, zone rurale, mode avion... Et même avec du réseau, la connexion peut être **lente**.
 
-C'est là qu'intervient la **persistance** : la capacité d'une application à **stocker des données localement** sur l'appareil, afin qu'elles restent accessibles même sans connexion réseau.
+Pourtant, l'utilisateur s'attend à ce que l'app :
+- **s'ouvre tout de suite**, sans écran blanc ;
+- **se souvienne** de ses réglages et de sa connexion ;
+- **montre** les dernières données, même sans réseau ;
+- **ne perde pas** ce qu'il a fait hors ligne.
 
-La persistance permet par exemple de :
-- conserver des **préférences utilisateur** (langue, thème sombre),
-- mémoriser une **session de connexion**,
-- stocker des **notes**, **listes**, **messages** ou **documents**,
-- mettre en cache des données venant d'une API (ex. dernier rapport météo).
-
-La gestion du mode offline repose sur trois briques complémentaires :
-1. **le stockage léger** (clé-valeur),
-2. **la base de données locale** (SQLite, Realm, etc.),
-3. **la synchronisation** entre le local et le serveur, lorsque la connexion revient.
+C'est le rôle de la **persistance** : garder des données sur l'appareil pour qu'elles survivent à la fermeture de l'app, au redémarrage du téléphone et aux coupures de réseau.
 
 ::: details **💡 Exemple concret :** {open}
-Une application de notes doit permettre d'ajouter, modifier ou supprimer des notes **même hors ligne**, puis synchroniser toutes les modifications avec le cloud dès que la connexion revient.
+Vous ouvrez votre app de cartes dans le train, juste avant un tunnel. Sans persistance : écran vide et message d'erreur. Avec persistance : vos cartes s'affichent, vous en ajoutez une, et elle part sur Supabase dès que le réseau revient.
 :::
 
-> **🎯 Objectif de cette section** : comprendre les différentes solutions de stockage et comment assurer une expérience fiable en offline.
+## 🗄️ 2.4.2 Où stocker quoi ?
+Sur le téléphone, il existe quatre grands **rangements**. Chacun convient à un type de donnée.
 
-## 🔐 2.4.2 Stockage clé-valeur (préférences locales)
-Le stockage clé-valeur est la forme de persistance la plus simple.
-Il permet d'enregistrer de petites informations sous forme de paires **clé &rarr; valeur**, un peu comme un dictionnaire.
+![Où stocker quoi sur le téléphone](/2.4/ou-stocker-quoi.svg)
 
-### 🔧 À quoi ça sert ?
-Ce type de stockage est parfait pour :
-- les **préférences utilisateurs** (thème sombre, langue, notifications),
-- les **petits états internes** de l'application (dernière page visitée, état d'un tutoriel),
-- les **tokens d'authentification** (JWT, OAuth).
-- les paramètres de configuration.
+| Rangement | Outil Ionic / Capacitor | Pour quoi ? | Exemples |
+| --- | --- | --- | --- |
+| **Clé-valeur** | `@capacitor/preferences` | Petites valeurs simples | Thème, langue, dernier écran vu, queue offline |
+| **Base locale** | `@capacitor-community/sqlite` | Beaucoup d'éléments, recherches, tris | Cartes, notes, historique, cache d'une API |
+| **Fichiers** | `@capacitor/filesystem` | Gros contenus, images, documents | Photos, PDF, audio, logs |
+| **Stockage sécurisé** | Plugin de stockage sécurisé (Keychain / Keystore) | Données sensibles, chiffrées | Session de connexion, jetons (voir **2.5**) |
 
-::: warning **⚠️ Attention**
-Il ne convient **PAS** pour stocker des données volumineuses ou complexes (ex. liste de produits, historique complet, messages...)
+::: warning **⚠️ Et `localStorage` ?**
+Une app Capacitor tourne dans une WebView, donc `localStorage` et IndexedDB fonctionnent. Mais la documentation de Capacitor prévient : le système peut **vider** ce stockage quand le téléphone manque de place (pour IndexedDB, au moins sur iOS). Il faut donc le considérer comme **temporaire**. Pour une donnée qu'on ne veut pas perdre, on utilise les plugins ci-dessus.
 :::
 
-### 🧑‍💻 Technologies selon plateforme
-| Plateforme            | Outil                | Particularités                      |
-|-----------------------|----------------------|-------------------------------------|
-| **Android**           | `SharedPreferences`  | Simple, rapide, non chiffré         |
-| **iOS**               | `UserDefaults`       | Pour les paramètres internes        |
-| **Ionic / Capacitor** | `Preferences`        | API JS → natif, unifiée iOS/Android |
-| **Flutter**           | `shared_preferences` | Stockage léger persistant           |
+> **💬 Et en natif ?**
+>
+> Les mêmes rangements existent partout, avec d'autres noms : sur Android, *DataStore* ou *SharedPreferences* (clé-valeur), *Room* (SQLite), le *Keystore* ; sur iOS, *UserDefaults* (clé-valeur), *SwiftData* ou *Core Data* (base locale), le *Keychain*. Capacitor utilise justement ces outils natifs derrière ses plugins.
 
-Exemple avec **Capacitor Preferences** :
+## 🔑 2.4.3 Clé-valeur : Capacitor Preferences
+Le stockage **clé-valeur** fonctionne comme un dictionnaire : une **clé** (un nom) donne accès à une **valeur** (du texte). C'est le rangement le plus simple.
+
+```bash
+npm install @capacitor/preferences
+npx cap sync
+```
+
 ```typescript
-import { Preferences } from '@capacitor/preferences';
+import { Preferences } from '@capacitor/preferences'
 
-await Preferences.set({ 
-  key: 'theme', // [!code focus]
-  value: 'dark' // [!code focus]
-});
+// Écrire
+await Preferences.set({ key: 'theme', value: 'dark' })
+
+// Lire
+const { value } = await Preferences.get({ key: 'theme' }) // 'dark', ou null si absent
+
+// Un objet ? On le transforme en texte JSON
+await Preferences.set({ key: 'filtres', value: JSON.stringify({ tri: 'date', favoris: true }) })
+const filtres = JSON.parse((await Preferences.get({ key: 'filtres' })).value ?? '{}')
 ```
-::: tip **_👍 Bonnes pratiques :_** 
-- Ne jamais stocker des informations sensibles en clair.
-- Ne pas dépasser quelques kilo-octets.
+
+Ce qu'il faut savoir :
+- Preferences utilise **UserDefaults** sur iOS et **SharedPreferences** sur Android.
+- Il ne stocke que du **texte** : pour un objet, on passe par `JSON.stringify` et `JSON.parse`.
+- Les données sont **effacées si l'app est désinstallée**.
+- Ce n'est **pas une base de données** : la documentation le dit clairement. Pour beaucoup de données ou des recherches, on passe à SQLite.
+- Ce n'est **pas chiffré** : pas de mot de passe ni de jeton de session ici (voir 2.5).
+
+::: tip **🧑‍💻 Version des plugins**
+La version d'un plugin officiel suit celle de Capacitor : un projet en Capacitor 8 utilise `@capacitor/preferences` 8.x. Si `npm install` choisit une autre version majeure que celle de votre projet, précisez-la (par exemple `@capacitor/preferences@8`).
 :::
 
-## 📂 2.4.3 Bases de données locales (SQLite, Room, CoreData)
-Pour stocker des données plus volumineuses ou organisées, on utilise une **base de données locale**.
-Contrairement au stockage clé-valeur, elle permet d'effectuer :
-- des recherches (requêtes),
-- des tris,
-- des relations entre données,
-- des mises à jour complexes.
+## 🗃️ 2.4.4 Base locale : SQLite
+Dès qu'on a **beaucoup d'éléments du même type** (des cartes, des notes, des quêtes...), on utilise une **base de données locale**. Sur mobile, le standard est **SQLite** : une vraie base SQL, stockée dans un fichier sur le téléphone, sans serveur.
 
-### 🤔 Pourquoi utiliser une base locale ?
-- Pour conserver une **liste de données** : notes, produits, messages, utilisateurs.
-- Pour permettre à l'app de fonctionner **100% offline**.
-- Pour créer un **cache local** d'API (ex. charger les données une fois, puis les relire hors ligne).
+Elle permet ce que Preferences ne sait pas faire :
+- **chercher** (`WHERE titre LIKE '%dragon%'`) ;
+- **trier** et **filtrer** (`ORDER BY updated_at DESC`) ;
+- **relier** des tables (une quête et ses étapes) ;
+- modifier **un seul élément** sans tout réécrire.
 
-### 🛠️ Solutions principales
-| Plateforme            | Solution                      | Description                               |
-|-----------------------|-------------------------------|-------------------------------------------|
-| **Android**           | **Room** (sur SQLite)         | ORM moderne, facile à utiliser en Kotlin  |
-| **iOS**               | **CoreData**                  | Base orientée objets, intégrée au système |
-| **Flutter**           | `sqflite`, `hive`             | SQLite ou base rapide clé-valeur          |
-| **Ionic / Capacitor** | `@capacitor-community/sqlite` | Plugin SQLite natif fiable                |
+Avec Capacitor, le plugin le plus utilisé est `@capacitor-community/sqlite` (maintenu, version 8.x pour Capacitor 8). Il peut aussi **chiffrer** la base avec SQLCipher.
 
-::: details **💡 Exemples concrets :**  {open}
-- une app de recettes stocke les recettes consultées,
-- une app de notes gère des centaines d'entrées locales,
-- une app de films garde la liste des favoris hors ligne.
-:::
-
-### 📌 Exemple visuel simple (schéma logique)
-```
-[ UI ] ⇄ [ ViewModel / Service ] ⇄ [ SQLite / CoreData ]
+```typescript
+// Extrait de l'exercice Supabase : lire les cartes locales
+const result = await db.query('SELECT * FROM cards ORDER BY updated_at DESC;')
+const cards = result.values ?? []
 ```
 
-> 🎯 Une base locale permet un stockage organisé, performant et persistant, même lorsqu'on ferme l'application.
+> **💬 Dans les exercices**
+>
+> L'exercice [Synchronisation](/exercices/apprendre-supabase/synchronisation/sync) met tout ça en pratique : SQLite pour les cartes, Preferences pour la queue des actions hors ligne.
 
-## 📇 2.4.4 Stockage de fichiers
-Certaines applications doivent stocker des **fichiers** plutôt que des données structurées : photos, PDF, documents, images, scans, enregistrements audio...
+## 📂 2.4.5 Fichiers : Capacitor Filesystem
+Certaines données ne sont ni des petites valeurs ni des lignes de tableau : ce sont des **fichiers**. Photos, PDF, enregistrements audio, logs...
 
-### 📃 Types de fichiers concernés
-- Photos prises par l'utilisateur
-- Documents scannés,
-- Factures ou reçus PDF,
-- Captures vocales,
-- Fichiers téléchargés depuis Internet.
+```typescript
+import { Filesystem, Directory } from '@capacitor/filesystem'
 
-### 🧰 APIs selon la plateforme
-| Plateforme            | API                            | Utilisation                           |
-|-----------------------|--------------------------------|---------------------------------------|
-| **Android**           | `File`, `MediaStore`           | Gestion des fichiers et médias        |
-| **iOS**               | `FileManager`                  | Gestion de dossiers, lecture/écriture |
-| **Ionic / Capacitor** | `Filesystem`                   | API JS → système de fichiers natif    |
-| **Flutter**           | `file_picker`, `path_provider` | Choix de fichiers, stockage local     |
+await Filesystem.writeFile({
+  path: 'quetes/photo-42.jpg',
+  data: photoBase64,          // contenu de l'image
+  directory: Directory.Data,  // dossier privé de l'app
+  recursive: true,            // crée le dossier quetes/ si besoin
+})
+```
 
-> **💬 Exemple :**
-> 
-> Une application de scan stocke les images des documents localement avant de les envoyer au cloud lorsque la connexion revient.
+Le choix du **dossier** compte :
 
-### ⚠️ Points d'attention
-- Gérer les permissions d'accès aux fichiers.
-- Contrôler la taille : photos en haute résolution = beaucoup d'espace.
-- Nettoyer les fichiers inutilisés pour éviter le stockage "fantôme".
+| Dossier | Ce qui s'y passe | Pour quoi ? |
+| --- | --- | --- |
+| `Directory.Data` | Privé à l'app, gardé tant que l'app est installée | Photos de l'utilisateur, documents à garder |
+| `Directory.Cache` | Le système **peut le vider** s'il manque de place | Images téléchargées qu'on peut retélécharger |
 
-## 🔌 2.4.5 Cache local et usage offline
-Le **cache local** permet à une application d'afficher du contenu même lorsque la connexion Internet est lente ou indisponible.
-C'est un mécanisme clé pour offrir une expérience fluide et éviter les écrans "vides" lorsque l'app démarre sans réseau.
+Bonnes pratiques :
+- On stocke le **fichier** dans Filesystem et seulement son **chemin** dans SQLite (on ne met pas une photo dans une base).
+- On surveille la **taille** : une photo pèse plusieurs Mo. On la redimensionne avant de la garder.
+- On **fait le ménage** : supprimer les fichiers qui ne servent plus (une photo déjà envoyée, un vieux cache).
 
-### 🤔 Pourquoi utiliser un cache ?
-- Pour réduire les appels réseau.
-- Pour accélérer l'affichage (les données sont déjà disponibles).
-- Pour permettre un usage **offline** partiel ou total.
-- Pour améliorer la perception de performance.
+## ⚡ 2.4.6 Le cache : afficher vite, même sans réseau
+Le **cache**, c'est une copie locale de données qui viennent du serveur. Il sert à afficher quelque chose **tout de suite**, puis à mettre à jour quand le réseau répond.
 
 > **💬 Exemple :**
-> 
-> Twitter, Instagram ou YouTube affichent le **dernier contenu chargé**, même hors ligne.
+>
+> Instagram ou YouTube affichent le dernier contenu chargé, même en mode avion. C'est du cache.
 
-### 🧠 Types de cache
-- **Cache mémoire (RAM)**
-  - Très rapide
-  - Disparaît quand l'app est fermée
-- **Cache disque**
-  - Plus lent, mais persiste entre les sessions
-  - Parfait pour les données API ou images
+Il y a trois **stratégies de lecture** classiques :
 
-### 📖 Stratégies de lectures des données
-| Stratégie                  | Description                                      | Cas d’usage                  |
-|----------------------------|--------------------------------------------------|------------------------------|
-| **Cache-first**            | Lire dans le cache, puis mettre à jour en fond   | App météo, listes d’articles |
-| **Network-first**          | Essayer le réseau d’abord, puis fallback cache   | Chat, données sensibles      |
-| **Stale-while-revalidate** | Afficher le cache immédiatement, puis rafraîchir | Réseaux sociaux              |
+| Stratégie | Comment ? | Quand ? |
+| --- | --- | --- |
+| **Cache d'abord** (*cache-first*) | On lit le cache. On n'appelle le réseau que si le cache est vide ou trop vieux. | Données qui changent peu : liste des quêtes d'une ville, catalogue |
+| **Réseau d'abord** (*network-first*) | On essaie le réseau. S'il ne répond pas, on affiche le cache. | Données qui doivent être à jour : solde, statut d'une commande |
+| **Cache puis réseau** (*stale-while-revalidate*) | On affiche le cache **tout de suite**, on appelle le réseau en même temps, puis on met l'écran à jour. | Fils d'actualité, listes de l'app de cartes |
 
 ::: tip **🧑‍💻 Conseil développeur :**
-Toujours enregistrer un **timestamp** pour savoir si les données du cache sont encore "fraîches". Comme en restauration : on labellise tous les aliments dans le frigo !
+Enregistrez toujours **quand** les données ont été mises en cache (un *timestamp*). Comme en restauration : on étiquette tout ce qu'on met au frigo, sinon on ne sait plus ce qui est encore bon !
 :::
 
 ![walkin-cooler.jpg](/2.4/walkin-cooler.jpg)
 
-## 🔄️ 2.4.6 Synchronisation online/offline
-La synchronisation consiste à **maintenir la cohérence** entre les données locales et les données du serveur, même lorsque l'utilisateur travaille sans réseau.
+## 🔄 2.4.7 Offline-first : local d'abord, cloud ensuite
+Une app **offline-first** est pensée pour marcher **sans réseau par défaut**. Le réseau sert à sauvegarder et à synchroniser, pas à afficher.
 
-### 🏋️ Les défis
-- Conflits entre données locales et distantes.
-- Envoi d'actions accumulées offline.
-- Fiabilité en cas d'arrêt brutal (batterie, crash, fermeture app).
+![Local d'abord, cloud ensuite](/2.4/local-dabord.svg)
 
-### 📝 Stratégies de synchronisation
+### 1. Détecter le réseau
+Le plugin `@capacitor/network` dit si l'appareil est en ligne et prévient quand ça change :
 
-#### File d'attente locale (queue)
-- Enregistrer chaque action utilisateur dans une `queue` persistante (ex. : "Ajouter une note", "Modifier le profil", "Supprimer un élément").
-- À la reconnexion : rejouer la `queue` vers le serveur en respectant l'ordre.
+```typescript
+import { Network } from '@capacitor/network'
 
-#### Marqueurs de version (timestamps)
-- Chaque enregistrement possède une version (par ex. `updatedAt`).
-- En cas de modification simultanée, la plus récente (timestamp le plus récent) gagne.
+const status = await Network.getStatus()      // { connected: true, connectionType: 'wifi' }
 
-#### Merge logique (résolution des conflits)
-- Stratégies courantes :
-  - Dernière modification prioritaire (Last-Writer-Wins).
-  - Priorité au serveur (authoritatif).
-  - Priorité au local (offline-first).
+Network.addListener('networkStatusChange', (status) => {
+  if (status.connected) {
+    syncOfflineQueue() // le réseau est revenu : on rejoue la file (exercice Synchronisation)
+  }
+})
+```
 
-> **💬 Exemple :**
-> Dans une app de notes, la version locale peut prévaloir si elle a été modifiée plus récemment.
-
-## ❌ 2.4.7 Gestion des erreurs réseau
-Le réseau mobile est **instable par nature**.
-Une bonne application doit anticiper les coupures, lenteurs et erreurs HTTP.
-
-### 🔍 Détection du statut réseau
-- Android : `ConnectivityManager`
-- iOS : `NNWPathMonitor`
-- Ionic / Capacitor : `Network` plugin
-- Flutter : `connectivity_plus` package
-
-Cela permet d'afficher des messages comme :
-- "Vous êtes hors ligne"
-- "Connexion lente, veuillez patienter"
-- "Connexion instable - affichage du cache"
-
-### 🤕 Stratégie de résilience
-- **Retry exponentiel** : réessayer au bout de 1s &rarr; 2s &rarr; 4s...
-- **Fallback** vers le local (cache, BDD).
-- **Désactivation automatique** de certaines actions hors ligne.
-- Sauvegarde des actions dans une file locale (voir section précédente).
-
-> 💬 **Exemple :**
-> Une app de livraison peut empêcher l'envoi d'une commande hors ligne, mais continuer d'afficher les menus via le cache.
-
-## 🧩 2.4.8 Activité pratique – Où stocker quoi ?
-*(clé–valeur / base de données / fichiers)*
-
-### 🎓 Objectif
-Comprendre **où** et **comment** stocker chaque type de données dans une application mobile.
-
-::: details **🌇 Application CityQuest**
-Vous travaillez sur **CityQuest**, une application de **chasse au trésor en ville**.
-
-#### 🪙 Fonctionnalités
-- L'app affiche des **quêtes géolocalisées** (énigmes, points d'intérêt, QR codes à scanner).
-- Chaque quête rapporte des **points** et peut être **validée** avec une photo.
-- L'utilisateur peut voir :
-    - ses quêtes en cours,
-    - ses quêtes terminées.
-- L'app doit fonctionner **raisonnablement** même avec un réseau faible (cache local).
-
-> ℹ️ Remarque  
-> On ne modélise ici **ni la base de données serveur**, ni tous les détails du profil utilisateur.  
-> On se concentre uniquement sur **les données stockées sur le téléphone**.
-
-#### 🗒️ Consignes
-Pour chaque donnée ci-dessous, indiquez **dans quel type de stockage** vous la placeriez :
-- **Clé-valeur**
-- **Base de données locale**
-- **Fichiers**
-- **Pas besoin de persistance** (si justifié)
-
-> ✍️ Justifiez chaque choix en 1 phrase.
-
-#### 🔍 Données à analyser
-1. Token d'authentification (JWT, OAuth)
-2. Paramètre du thème (sombre/clair)
-3. Choix de l'utilisateur pour télécharger les images uniquement en Wi-Fi / en Wi-Fi + 5G
-4. Dernière position GPS connue de l'utilisateur (afin de centrer la carte au prochain lancement)
-5. Liste des quêtes disponibles dans la ville (titre, description, coordonnées GPS, difficulté, nombre de points)
-6. État d'une quête pour l'utilisateur (`non commencée`, `en cours`, `terminée`)
-7. Historique des quêtes terminées (dizaines ou centaines d'entrées)
-8. Cache des quêtes à proximité récupérées depuis l'API (pour qu'elles s'affichent même si le réseau est lent)
-9. Photo de validation d'une quête prise par l'utilisateur
-10. Fichiers de **logs d'erreur** pour envoi ultérieur au support (stack traces, messages techniques)
-
-_**👉 Format de réponse suggéré**_
-
-| Donnée                               | Type de stockage choisi | Justification (1 phrase) |
-|--------------------------------------|-------------------------|--------------------------|
-| Token d'authentification             | …                       | …                        |
-| Paramètre du thème                   | …                       | …                        |
-| …                                    | …                       | …                        |
+::: warning **⚠️ Connecté ≠ Internet qui marche**
+`connected: true` veut dire que le téléphone a un réseau (Wi-Fi ou mobile), pas que le serveur répond. Un Wi-Fi d'hôtel sans connexion Internet dit aussi « connecté ». Il faut donc **toujours** gérer l'échec d'une requête.
 :::
 
+### 2. Écrire en local, puis mettre en file
+Quand l'utilisateur agit (ajouter, modifier, supprimer) :
+1. on écrit **d'abord en local** (SQLite) : l'écran se met à jour tout de suite ;
+2. si on est en ligne, on envoie à Supabase ;
+3. si on est hors ligne (ou si l'envoi échoue), on ajoute l'action à une **file d'attente** (*queue*) gardée dans Preferences.
 
-## 🔗 2.4.9 Références
+### 3. Synchroniser au retour du réseau
+Quand le réseau revient, on **rejoue la file dans l'ordre**, puis on la vide. On en profite pour récupérer les nouveautés du serveur et mettre SQLite à jour.
 
-- [Android Room](https://developer.android.com/training/data-storage/room)
-- [iOS CoreData](https://developer.apple.com/documentation/coredata)
-- [Capacitor Storage & SQLite](https://capacitorjs.com/docs)
-- [Flutter sqflite](https://pub.dev/packages/sqflite)
-- [W3C IndexedDB API](https://developer.mozilla.org/docs/Web/API/IndexedDB_API)
+### 4. Gérer les conflits
+Un **conflit**, c'est quand la même donnée a été modifiée à deux endroits : sur le téléphone hors ligne, et sur le serveur (depuis un autre appareil). Il faut une **règle** pour décider qui gagne :
 
+| Règle | Principe | Exemple d'usage |
+| --- | --- | --- |
+| **La plus récente gagne** (*last-write-wins*) | On compare les dates `updated_at`, la plus récente l'emporte | Notes, cartes, préférences |
+| **Le serveur gagne** | La version du serveur fait foi, la modification locale est annulée | Stock d'un magasin, réservations |
+| **Le local gagne** | La version du téléphone écrase celle du serveur | App personnelle utilisée sur un seul appareil |
+| **On demande** | L'app montre les deux versions et l'utilisateur choisit | Documents importants |
 
+> **💬 Dans les exercices**
+>
+> L'app de cartes de l'exercice Supabase choisit « le local gagne » : c'est simple et cohérent pour une app utilisée par une seule personne. Avec plusieurs appareils ou plusieurs utilisateurs, il faudrait une autre règle.
 
+### 5. Gérer les erreurs réseau
+Le réseau mobile est instable par nature. Une bonne app :
+- **réessaie** sans insister : après 1 s, puis 2 s, puis 4 s... (*retry exponentiel*) ;
+- **retombe sur le local** quand le réseau ne répond pas ;
+- **désactive** ce qui ne peut pas marcher hors ligne (un paiement, un partage) et l'explique ;
+- **informe** l'utilisateur : « Hors ligne – vos modifications seront envoyées plus tard ».
+
+> **💬 Exemple :**
+>
+> Une app de livraison continue d'afficher les menus (cache), mais bloque le bouton « Commander » hors ligne : une commande doit être confirmée par le serveur.
+
+## 🧩 2.4.8 Activité – Mission CityQuest
+Par groupes de 2 ou 3. Deux manches.
+
+::: details **🌇 L'app CityQuest** {open}
+Vous travaillez sur **CityQuest**, une app de **chasse au trésor en ville**.
+- L'app affiche des **quêtes géolocalisées** sur une carte (énigmes, points d'intérêt, QR codes à scanner).
+- Chaque quête rapporte des **points** et se **valide avec une photo**.
+- Le joueur voit ses quêtes **en cours** et ses quêtes **terminées**.
+- L'app doit rester utilisable avec un **réseau faible ou absent** : la ville a des tunnels, des caves et des parkings souterrains.
+
+On ne s'occupe ici que des données gardées **sur le téléphone**.
+:::
+
+### Manche 1 – Le tri (10 minutes)
+Pour chaque donnée, choisissez un rangement et justifiez en une phrase :
+**Clé-valeur** · **Base locale** · **Fichiers** · **Stockage sécurisé** · **Rien à garder**
+
+1. La session de connexion du joueur (ses jetons)
+2. Le thème (sombre / clair)
+3. Le réglage « télécharger les images seulement en Wi-Fi »
+4. La dernière position GPS connue, pour centrer la carte au prochain lancement
+5. La liste des quêtes de la ville (titre, description, coordonnées, difficulté, points)
+6. L'état de chaque quête pour le joueur (non commencée, en cours, terminée)
+7. L'historique des quêtes terminées (des dizaines, puis des centaines)
+8. La photo de validation d'une quête
+9. Les logs d'erreur, à envoyer plus tard au support
+10. La position GPS en direct pendant que le joueur marche
+
+| Donnée | Rangement | Justification (1 phrase) |
+| --- | --- | --- |
+| 1. Session du joueur | … | … |
+| 2. Thème | … | … |
+| … | … | … |
+
+### Manche 2 – Le tunnel (10 minutes)
+Pour chaque situation, décrivez en 2 ou 3 phrases **ce que l'app fait** et **ce que le joueur voit**.
+
+1. **Le parking souterrain.** Le joueur valide une quête au 3e sous-sol : il prend la photo, mais il n'y a aucun réseau.
+2. **Le redémarrage.** Le téléphone n'a plus de batterie. Le joueur le recharge et rouvre l'app, toujours sans réseau.
+3. **Les deux téléphones.** Le joueur est connecté sur son téléphone et sur sa tablette. Il marque la même quête « terminée » sur la tablette (en ligne) et « abandonnée » sur le téléphone (hors ligne). Le téléphone retrouve le réseau. Quelle règle de conflit choisissez-vous, et pourquoi ?
+
+> **🏆 Mise en commun**
+>
+> Chaque groupe présente une situation. Les autres groupes peuvent contester !
+
+## 🔗 2.4.9 Références et ressources
+- [Capacitor – Stockage des données (guide)](https://capacitorjs.com/docs/guides/storage)
+- [Capacitor – Preferences](https://capacitorjs.com/docs/apis/preferences)
+- [Capacitor – Filesystem](https://capacitorjs.com/docs/apis/filesystem)
+- [Capacitor – Network](https://capacitorjs.com/docs/apis/network)
+- [@capacitor-community/sqlite](https://github.com/capacitor-community/sqlite)
+- [Android Developers – Vue d'ensemble du stockage des données](https://developer.android.com/training/data-storage)
+- [web.dev – Stratégies de mise en cache (offline cookbook)](https://web.dev/articles/offline-cookbook)
 
 ## 📔 TL;DR
 ::: details Récapitulatif du chapitre {open}
-Ce chapitre distingue stockage clé‑valeur, base locale et fichiers, avec leurs usages. Il explique le cache local, les stratégies offline‑first et la synchronisation. Il aborde aussi la gestion des erreurs réseau et les conflits.
+Une app mobile garde des données sur le téléphone pour s'ouvrir vite, se souvenir de l'utilisateur et marcher sans réseau. Il y a quatre rangements : **clé-valeur** (Preferences : réglages, petites valeurs), **base locale** (SQLite : beaucoup d'éléments, recherches), **fichiers** (Filesystem : photos, documents) et **stockage sécurisé** (Keychain / Keystore : session, jetons). `localStorage` peut être vidé par le système : à réserver au temporaire. Le **cache** permet d'afficher tout de suite (cache d'abord, réseau d'abord, ou cache puis réseau). Une app **offline-first** écrit d'abord en local, met les actions en file hors ligne, les rejoue au retour du réseau et suit une **règle de conflit** claire.
 :::
-
