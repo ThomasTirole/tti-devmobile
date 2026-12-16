@@ -121,7 +121,7 @@ export const supabase = createClient(url, key, {
 })
 ```
 
-Pour une vraie app, on remplace Preferences par un **plugin de stockage sécurisé**, qui range les données dans le Keychain (iOS) ou le Keystore (Android). Par exemple `@aparajita/capacitor-secure-storage` (gratuit, compatible Capacitor 8) ; il existe aussi des solutions payantes plus complètes (Capawesome, Ionic).
+Pour une vraie app, on remplace Preferences par un **plugin de stockage sécurisé**, qui range les données dans le Keychain (iOS) ou le Keystore (Android). Par exemple `@aparajita/capacitor-secure-storage` (gratuit, version 8 pour Capacitor 8 : `npm install @aparajita/capacitor-secure-storage@8`) ; il existe aussi des solutions payantes plus complètes (Capawesome, Ionic).
 
 ::: warning **⚠️ Ce qu'on ne stocke jamais sur le téléphone**
 - Le **mot de passe** de l'utilisateur (on garde la session, pas le mot de passe).

@@ -51,7 +51,7 @@ Une app Capacitor tourne dans une WebView, donc `localStorage` et IndexedDB fonc
 Le stockage **clé-valeur** fonctionne comme un dictionnaire : une **clé** (un nom) donne accès à une **valeur** (du texte). C'est le rangement le plus simple.
 
 ```bash
-npm install @capacitor/preferences
+npm install @capacitor/preferences@8
 npx cap sync
 ```
 
@@ -76,8 +76,8 @@ Ce qu'il faut savoir :
 - Ce n'est **pas une base de données** : la documentation le dit clairement. Pour beaucoup de données ou des recherches, on passe à SQLite.
 - Ce n'est **pas chiffré** : pas de mot de passe ni de jeton de session ici (voir 2.5).
 
-::: tip **🧑‍💻 Version des plugins**
-La version d'un plugin officiel suit celle de Capacitor : un projet en Capacitor 8 utilise `@capacitor/preferences` 8.x. Si `npm install` choisit une autre version majeure que celle de votre projet, précisez-la (par exemple `@capacitor/preferences@8`).
+::: tip **🧑‍💻 Toujours préciser la version**
+La version d'un plugin officiel suit celle de Capacitor : vos projets sont en Capacitor 8, donc les plugins en 8.x. Depuis la sortie de Capacitor 9 (fin novembre 2026), `npm install @capacitor/preferences` **sans version** installe la 9, qui refuse de fonctionner avec un projet en 8. On écrit donc toujours `@8` à la fin : `@capacitor/preferences@8`, `@capacitor/filesystem@8`, `@capacitor/network@8`.
 :::
 
 ## 🗃️ 2.4.4 Base locale : SQLite
@@ -89,7 +89,7 @@ Elle permet ce que Preferences ne sait pas faire :
 - **relier** des tables (une quête et ses étapes) ;
 - modifier **un seul élément** sans tout réécrire.
 
-Avec Capacitor, le plugin le plus utilisé est `@capacitor-community/sqlite` (maintenu, version 8.x pour Capacitor 8). Il peut aussi **chiffrer** la base avec SQLCipher.
+Avec Capacitor, le plugin le plus utilisé est `@capacitor-community/sqlite` (maintenu, version 8.x pour Capacitor 8 : `npm install @capacitor-community/sqlite@8`). Il peut aussi **chiffrer** la base avec SQLCipher.
 
 ```typescript
 // Extrait de l'exercice Supabase : lire les cartes locales
