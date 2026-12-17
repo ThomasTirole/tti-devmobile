@@ -127,7 +127,7 @@ Base de données, connexion des utilisateurs, stockage en ligne.
 | J1 Cadrage | mercredi 09.12 | Avec marge | Backlog, répartition, planning, plugins |
 | J2 Conception | mercredi 16.12 | Avec marge | Wireframes et maquettes Figma, charte, données |
 | Pitch | mardi 22.12 | **Fixe** | 5 minutes par binôme |
-| J3 App de départ | mercredi 20.01 | Avec marge | App sur téléphone, connectée à Supabase |
+| J3 App de départ | mercredi 20.01 | Avec marge | Base Supabase, app sur téléphone, connexion |
 | Revues de sprint | mer. 03.02 et 24.02 | Avec marge | Démo sur téléphone |
 | J4 MVP | mercredi 10.03 | **Fixe** | Toutes les fonctionnalités indispensables |
 | J5 Rendu final | jeudi 25.03 | **Fixe** | Tests, documentation, présentation |

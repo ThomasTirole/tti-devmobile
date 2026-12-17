@@ -30,7 +30,7 @@ Toutes les infos importantes sur 3 pages : jalons, calendrier, exigences, Git fl
 | Outil | Version | Rôle |
 | --- | --- | --- |
 | [Ionic](https://ionicframework.com/docs) (Vue) | **8.8** (Vue 3.5) | L'interface et les composants mobiles |
-| [Capacitor](https://capacitorjs.com/docs) | **8.6** (8.5 minimum) | L'accès au téléphone : capteurs, appareil photo, stockage… |
+| [Capacitor](https://capacitorjs.com/docs) | **8.7** (8.5 minimum) | L'accès au téléphone : capteurs, appareil photo, stockage… |
 | [Supabase](https://supabase.com/docs) | supabase-js **2.x** | La base de données, l'authentification et le stockage en ligne |
 | [Node.js](https://nodejs.org) | **22** ou plus récent | Faire tourner les outils (npm, Ionic, Capacitor) |
 
