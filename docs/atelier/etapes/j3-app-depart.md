@@ -4,7 +4,7 @@
 
 Avant d'attaquer les fonctionnalités, votre application doit **tourner sur un vrai téléphone** et **parler à Supabase**. C'est la base sur laquelle vous construirez tous les sprints.
 
-## Semaine du 11 janvier : Supabase
+## Dès le 23 décembre : Supabase
 
 - Créer les tables à partir de votre [modèle de données](j2-conception.md#modele-de-donnees).
 - Activer la **RLS** et écrire les premières règles d'accès.

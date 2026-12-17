@@ -19,7 +19,7 @@ Un jalon est un **délai à respecter**, avec un contenu minimum à présenter. 
 
 | Type | Jalons | Règle |
 | --- | --- | --- |
-| **Fixes** | J0 Idées (03.12), Pitch (23.12), J4 MVP (10.03), Rendu final (25.03) | Date non négociable : tout le monde présente en même temps. |
+| **Fixes** | J0 Idées (03.12), Pitch (22.12), J4 MVP (10.03), Rendu final (25.03) | Date non négociable : tout le monde présente en même temps. |
 | **Avec marge** | J1 Cadrage (09.12), J2 Conception (16.12), J3 App de départ (20.01), revues de sprint (03.02 et 24.02) | Un retard d'une demi-journée à une journée est toléré si vous prévenez le formateur. Pas plus. |
 
 - Ce qui n'est pas prêt à la date est évalué tel quel. Vous le terminez ensuite, sans bloquer l'étape suivante.
