@@ -48,9 +48,15 @@ L'exercice [Apprendre Supabase](../../exercices/apprendre-supabase/setup-supabas
 
 ## 2. Le projet Ionic sur le téléphone
 
-Vous partez du **projet de départ** fourni par le formateur (Ionic 8, Vue, Capacitor 8.7, client Supabase prêt). Lisez d'abord son `README`.
+Vous partez du **projet de départ** (Ionic 8, Vue, Capacitor 8.7, client Supabase prêt) : [télécharger devmobile-2627-starter.zip](/atelier/devmobile-2627-starter.zip). Lisez d'abord son `README`.
 
-- Copiez le projet dans votre repo `2627-devmobile-<nom-de-l-app>`, sur une branche `develop`.
+Votre repo `2627-devmobile-<nom-de-l-app>` existe déjà, vous y ajoutez le projet :
+
+1. Clonez votre repo sur votre ordinateur (un seul membre).
+2. Décompressez le ZIP et copiez **le contenu** du dossier `devmobile-2627-starter` à la racine de votre repo, fichiers cachés compris (`.gitignore`, `.env.example`). Si votre repo a déjà un `README`, gardez le vôtre et reprenez les infos utiles de celui du projet de départ.
+3. Faites un premier commit sur `main` (`chore: projet de départ`) et poussez.
+4. Créez la branche `develop` depuis `main` et poussez-la. L'autre membre clone ensuite le repo.
+5. Chacun lance `npm install`, puis crée son propre fichier `.env`.
 - Remplacez l'`appId` et le nom de l'app dans `capacitor.config.ts`, **avant** d'ajouter Android et iOS.
 - Ajoutez Android et iOS, puis installez l'app sur **vos deux téléphones** (voir [Générer et installer une APK](../../tips-and-tricks/generate-install-apk.md) et [Tester son app sur iPhone](../../tips-and-tricks/tester-sur-iphone.md)).
 - Vérifiez les versions : `npx cap --version` (8.5 minimum) et Ionic 8 dans `package.json`.
