@@ -151,7 +151,13 @@ Network.addListener('networkStatusChange', (status) => {
 })
 ```
 
-<div class="px-card yellow mt-6" v-click>Le Wi-Fi de l'hôtel sans Internet dit aussi « connecté ». On gère <b>toujours</b> l'échec d'une requête.</div>
+<div class="px-card yellow mt-4" v-click>Le Wi-Fi du café qui attend qu'on accepte ses conditions dit aussi « connecté ».</div>
+
+<div class="grid grid-cols-3 gap-4 mt-4">
+<div class="px-card blue" v-click><b>Chaque envoi peut échouer</b><p>try / catch + délai maximum. Échec : dans la file.</p></div>
+<div class="px-card" v-click><b>Network = un signal</b><p>Une petite requête de test avant de synchroniser.</p></div>
+<div class="px-card blue" v-click><b>Retirer après le OK</b><p>Une action ne quitte la file qu'après la réponse du serveur.</p></div>
+</div>
 
 ---
 
@@ -185,12 +191,12 @@ Network.addListener('networkStatusChange', (status) => {
 
 # Mission CityQuest
 
-<div class="grid grid-cols-2 gap-6 mt-6">
-<div class="px-card blue"><b>Manche 1 · Le tri</b><p>10 données à ranger : clé-valeur, base locale, fichiers, stockage sécurisé, ou rien à garder. Une phrase de justification.</p></div>
-<div class="px-card yellow"><b>Manche 2 · Le tunnel</b><p>3 situations sans réseau : que fait l'app, que voit le joueur ?</p></div>
+<div class="grid grid-cols-2 gap-6 mt-4">
+<div class="px-card blue"><b>Manche 1 · Le tri · tous</b><p>12 données à ranger : clé-valeur, base locale, fichiers, stockage sécurisé, ou rien à garder. Une phrase de justification.</p></div>
+<div class="px-card yellow"><b>Manche 2 · Le tunnel · une situation par groupe</b><p>1 parking · 2 redémarrage · 3 Wi-Fi du café · 4 deux téléphones (groupe de 3)</p></div>
 </div>
 
-<p class="mt-6">Groupes de 2 ou 3 · 2 × 10 minutes · consignes sur devmobile.ch</p>
+<p class="mt-5">3 groupes de 2 + 1 groupe de 3 · 12 + 10 minutes · fiche PDF ou Word sur devmobile.ch · 2 minutes de présentation par groupe</p>
 
 ---
 

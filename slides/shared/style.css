@@ -102,3 +102,12 @@
 
 .slidev-layout code { font-family: 'JetBrains Mono', monospace; }
 .slidev-page-num, .slidev-layout .slidenum { font-family: 'Jersey 10', monospace; }
+
+/* code en ligne : lisible partout (avant : texte foncé sur fond noir) */
+.slidev-layout :not(pre) > code {
+  background: var(--ink) !important;
+  color: var(--screen) !important;
+  padding: .1em .4em;
+  border-radius: 0;
+  font-size: .9em;
+}

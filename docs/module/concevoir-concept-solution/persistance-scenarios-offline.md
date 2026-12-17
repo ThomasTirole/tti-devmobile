@@ -169,8 +169,29 @@ Network.addListener('networkStatusChange', (status) => {
 ```
 
 ::: warning **⚠️ Connecté ≠ Internet qui marche**
-`connected: true` veut dire que le téléphone a un réseau (Wi-Fi ou mobile), pas que le serveur répond. Un Wi-Fi d'hôtel sans connexion Internet dit aussi « connecté ». Il faut donc **toujours** gérer l'échec d'une requête.
+`connected: true` veut dire que le téléphone a un réseau (Wi-Fi ou mobile), pas que le serveur répond. Le Wi-Fi d'un hôtel ou d'un café qui attend qu'on accepte ses conditions dit aussi « connecté », mais rien ne passe.
 :::
+
+Comment gérer ça ? Trois règles simples :
+1. **Chaque envoi peut échouer**, même « en ligne ». On l'entoure d'un `try / catch`, avec un **délai maximum** (*timeout*) pour ne pas attendre indéfiniment. En cas d'échec, l'action va dans la file d'attente, comme si on était hors ligne.
+2. **Le plugin Network sert de signal, pas de preuve.** Quand il annonce le retour du réseau, on fait d'abord une **petite requête de test** vers Supabase. Si elle répond, on lance la synchronisation ; sinon, on réessaie plus tard.
+3. **On ne retire une action de la file qu'après la réponse OK du serveur.** Si l'envoi échoue au milieu, rien n'est perdu.
+
+```typescript
+// Le serveur répond-il vraiment ? (réponse en 5 secondes maximum)
+async function serveurJoignable(): Promise<boolean> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 5000)
+  try {
+    const { error } = await supabase.from('cards').select('id').limit(1).abortSignal(controller.signal)
+    return !error
+  } catch {
+    return false
+  } finally {
+    clearTimeout(timer)
+  }
+}
+```
 
 ### 2. Écrire en local, puis mettre en file
 Quand l'utilisateur agit (ajouter, modifier, supprimer) :
@@ -207,19 +228,25 @@ Le réseau mobile est instable par nature. Une bonne app :
 > Une app de livraison continue d'afficher les menus (cache), mais bloque le bouton « Commander » hors ligne : une commande doit être confirmée par le serveur.
 
 ## 🧩 2.4.8 Activité – Mission CityQuest
-Par groupes de 2 ou 3. Deux manches.
+**3 groupes de 2 et 1 groupe de 3.** Tous les groupes font la manche 1 ; pour la manche 2, chaque groupe reçoit **une** situation et la présente à la classe.
+
+La fiche de groupe se remplit sur l'ordinateur, en PDF ou en Word :
+
+<a href="/2.4/fiche-mission-cityquest.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir la fiche</a>
+<a href="/2.4/fiche-mission-cityquest.pdf" download="Fiche-mission-cityquest.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche (PDF à remplir)</a>
+<a href="/2.4/fiche-mission-cityquest.docx" download="Fiche-mission-cityquest.docx" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche à remplir (Word)</a>
 
 ::: details **🌇 L'app CityQuest** {open}
 Vous travaillez sur **CityQuest**, une app de **chasse au trésor en ville**.
 - L'app affiche des **quêtes géolocalisées** sur une carte (énigmes, points d'intérêt, QR codes à scanner).
 - Chaque quête rapporte des **points** et se **valide avec une photo**.
-- Le joueur voit ses quêtes **en cours** et ses quêtes **terminées**.
+- Le joueur voit ses quêtes **en cours** et ses quêtes **terminées**, et un **classement** des joueurs de la ville.
 - L'app doit rester utilisable avec un **réseau faible ou absent** : la ville a des tunnels, des caves et des parkings souterrains.
 
 On ne s'occupe ici que des données gardées **sur le téléphone**.
 :::
 
-### Manche 1 – Le tri (10 minutes)
+### Manche 1 – Le tri (tous les groupes, 12 minutes)
 Pour chaque donnée, choisissez un rangement et justifiez en une phrase :
 **Clé-valeur** · **Base locale** · **Fichiers** · **Stockage sécurisé** · **Rien à garder**
 
@@ -228,28 +255,25 @@ Pour chaque donnée, choisissez un rangement et justifiez en une phrase :
 3. Le réglage « télécharger les images seulement en Wi-Fi »
 4. La dernière position GPS connue, pour centrer la carte au prochain lancement
 5. La liste des quêtes de la ville (titre, description, coordonnées, difficulté, points)
-6. L'état de chaque quête pour le joueur (non commencée, en cours, terminée)
-7. L'historique des quêtes terminées (des dizaines, puis des centaines)
-8. La photo de validation d'une quête
-9. Les logs d'erreur, à envoyer plus tard au support
-10. La position GPS en direct pendant que le joueur marche
+6. Les images d'illustration des quêtes, téléchargées depuis le serveur
+7. L'état de chaque quête pour le joueur (non commencée, en cours, terminée)
+8. L'historique des quêtes terminées (des dizaines, puis des centaines)
+9. La photo de validation d'une quête
+10. Les actions faites hors ligne, en attente d'envoi
+11. Le classement des joueurs de la ville
+12. La position GPS en direct pendant que le joueur marche
 
-| Donnée | Rangement | Justification (1 phrase) |
-| --- | --- | --- |
-| 1. Session du joueur | … | … |
-| 2. Thème | … | … |
-| … | … | … |
-
-### Manche 2 – Le tunnel (10 minutes)
-Pour chaque situation, décrivez en 2 ou 3 phrases **ce que l'app fait** et **ce que le joueur voit**.
+### Manche 2 – Le tunnel (une situation par groupe, 10 minutes)
+Pour votre situation, décrivez **ce que l'app fait**, **ce que le joueur voit**, et **quels rangements ou quelles règles** du chapitre vous utilisez.
 
 1. **Le parking souterrain.** Le joueur valide une quête au 3e sous-sol : il prend la photo, mais il n'y a aucun réseau.
 2. **Le redémarrage.** Le téléphone n'a plus de batterie. Le joueur le recharge et rouvre l'app, toujours sans réseau.
-3. **Les deux téléphones.** Le joueur est connecté sur son téléphone et sur sa tablette. Il marque la même quête « terminée » sur la tablette (en ligne) et « abandonnée » sur le téléphone (hors ligne). Le téléphone retrouve le réseau. Quelle règle de conflit choisissez-vous, et pourquoi ?
+3. **Le Wi-Fi du café.** Le joueur se connecte au Wi-Fi gratuit d'un café, qui attend qu'il accepte ses conditions. Le téléphone affiche « connecté », mais rien ne passe. Le joueur valide deux quêtes.
+4. **Les deux téléphones** (groupe de 3). Le joueur est connecté sur son téléphone et sur sa tablette. Il marque la même quête « terminée » sur la tablette (en ligne) et « abandonnée » sur le téléphone (hors ligne). Le téléphone retrouve le réseau. Quelle règle de conflit choisissez-vous, et pourquoi ?
 
 > **🏆 Mise en commun**
 >
-> Chaque groupe présente une situation. Les autres groupes peuvent contester !
+> Chaque groupe présente sa situation en 2 minutes. Les autres groupes peuvent contester !
 
 ## 🔗 2.4.9 Références et ressources
 - [Capacitor – Stockage des données (guide)](https://capacitorjs.com/docs/guides/storage)
