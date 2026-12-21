@@ -34,7 +34,7 @@ Le module aborde la persistance cloud le vendredi 15 janvier : d'ici là, c'est 
 - Activez la RLS sur **toutes** les tables.
 - Traduisez chaque ligne de votre tableau des droits en règles (policies). Une table avec la RLS activée et sans règle est inaccessible : c'est normal.
 - Ajoutez les règles au fichier `supabase/schema.sql`.
-- Testez chaque règle avec **deux comptes différents** : ce que l'un peut faire, ce que l'autre ne doit pas pouvoir faire. Notez vos tests dans un fichier `supabase/tests-rls.md` (action, compte utilisé, résultat attendu, résultat obtenu).
+- Testez-les ensuite avec deux comptes (voir [Tester les règles d'accès](#tester-les-regles-d-acces) plus bas).
 
 ### L'authentification
 
@@ -45,6 +45,65 @@ Le module aborde la persistance cloud le vendredi 15 janvier : d'ici là, c'est 
 
 - Écrivez un fichier `supabase/seed.sql` qui remplit la base avec des données réalistes : au moins deux comptes, et assez de lignes pour remplir vos écrans.
 - Si votre app stocke des fichiers (photos, sons, images), créez le bucket Storage et ses règles d'accès.
+
+### Tester les règles d'accès
+
+Une règle d'accès dépend de **qui est connecté** : dans vos règles, `auth.uid()` vaut l'identifiant du compte qui fait la requête. Pour savoir si « chacun ne voit que ses propres lignes » fonctionne, il faut donc essayer avec au moins deux comptes, plus le cas où personne n'est connecté. Pas besoin de l'app : tout se fait dans le tableau de bord Supabase.
+
+**1. Créer deux comptes de test**
+
+Dans **Authentication > Users**, cliquez sur **Add user > Create new user**. Entrez un e-mail et un mot de passe, et cochez la confirmation automatique (*Auto Confirm User*). Faites-le deux fois, par exemple `a@test.ch` et `b@test.ch`.
+
+Si votre trigger de profil fonctionne, chaque compte a maintenant sa ligne dans votre table de profils : c'est déjà un premier test.
+
+**2. Choisir avec quel compte on fait la requête**
+
+Dans le **SQL Editor** (ou le **Table Editor**), un menu en haut à droite indique le rôle utilisé, par défaut **postgres**. Ouvrez-le :
+
+| Choix | Ce que ça simule |
+| --- | --- |
+| `anon` | Quelqu'un qui n'est pas connecté |
+| `authenticated`, puis un compte | Ce compte-là est connecté |
+
+Toutes les requêtes lancées ensuite passent par vos règles, exactement comme si elles venaient de l'app.
+
+**3. Tester chaque règle**
+
+Pour chaque table et chaque action (lire, ajouter, modifier, supprimer) :
+
+1. Avec le compte A, faites ce qu'il a le droit de faire. Ça doit passer.
+2. Avec le compte B, essayez de lire ou de modifier les données du compte A. Ça doit être refusé.
+3. Avec `anon`, refaites les mêmes requêtes. Seul ce qui est public doit passer.
+
+Exemple, pour une table `messages` où chacun ne lit que ses propres messages :
+
+```sql
+-- Connecté en tant que B : ne doit renvoyer aucun message de A
+select * from messages;
+
+-- Connecté en tant que B : ne doit modifier aucune ligne de A
+update messages set contenu = 'piraté' where auteur_id = '<uuid de A>';
+```
+
+Notez chaque test dans `supabase/tests-rls.md` :
+
+| Table | Action | Compte | Résultat attendu | Résultat obtenu |
+| --- | --- | --- | --- | --- |
+| messages | lire les messages de A | B | aucune ligne | aucune ligne |
+
+::: danger Le piège du rôle postgres
+Par défaut, le SQL Editor et le Table Editor utilisent le rôle **postgres**, c'est-à-dire l'administrateur de la base. Ce rôle **ignore toutes les règles RLS** : il voit tout et peut tout modifier.
+
+Si vous testez sans changer de rôle, toutes vos requêtes passent, même avec des règles fausses ou absentes. Vous croirez que vos règles fonctionnent alors qu'elles n'ont jamais été vérifiées.
+
+Avant chaque test, vérifiez le rôle affiché en haut à droite. Une fois les tests terminés, revenez sur **postgres** pour continuer à créer vos tables.
+:::
+
+::: tip Refusé ne veut pas dire erreur
+Quand une règle bloque une lecture, Supabase ne renvoie pas d'erreur : il renvoie simplement **zéro ligne**. Pour une modification ou une suppression bloquée, c'est pareil : « 0 lignes modifiées ». Seul un ajout refusé affiche une erreur (*new row violates row-level security policy*). Lisez donc bien le nombre de lignes, pas seulement l'absence d'erreur.
+:::
+
+Plus d'infos : [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security) dans la documentation Supabase.
 
 ## 2. Le projet Ionic sur le téléphone
 
