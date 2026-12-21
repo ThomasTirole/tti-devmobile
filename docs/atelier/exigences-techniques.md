@@ -28,7 +28,6 @@ La liste complète, avec des exemples d'usage et le niveau de difficulté, est s
 - [Persistance et scénarios offline](../module/concevoir-concept-solution/persistance-scenarios-offline.md)
 - [Persistance cloud et BaaS](../module/concevoir-concept-solution/persistance-cloud-baas.md)
 - [Authentification](../module/concevoir-concept-solution/authentification-gestion-utilisateurs.md)
-- [Exercice Apprendre Supabase](../exercices/apprendre-supabase/setup-supabase.md), notamment [RLS](../exercices/apprendre-supabase/rls.md) et [Détection réseau](../exercices/apprendre-supabase/detection-reseau.md)
 - [Générer et installer une APK](../tips-and-tricks/generate-install-apk.md) (Android)
 - [Tester son app sur iPhone](../tips-and-tricks/tester-sur-iphone.md) (iOS, avec le Mac de l'atelier)
 
