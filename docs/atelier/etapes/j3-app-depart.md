@@ -21,7 +21,7 @@ Chaque étape se partage selon votre répartition du J1 : chacun crée ses propr
 
 Vous partez de votre [modèle de données](j2-conception.md#modele-de-donnees) et de votre tableau des droits d'accès du J2.
 
-L'exercice [Apprendre Supabase](../../exercices/apprendre-supabase/setup-supabase.md) vous sert de référence. Le module aborde la persistance cloud le vendredi 15 janvier : d'ici là, c'est à vous de chercher dans la [documentation Supabase](https://supabase.com/docs).
+Le module aborde la persistance cloud le vendredi 15 janvier : d'ici là, c'est à vous de chercher dans la [documentation Supabase](https://supabase.com/docs), en particulier les pages [Tables](https://supabase.com/docs/guides/database/tables) et [Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
 ### Les tables
 
