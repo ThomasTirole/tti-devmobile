@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Backend maison ou BaaS</title>
+<rect width="1180" height="650" fill="#f4f1ea"/>
+<text x="40" y="48" font-size="28" font-weight="700" fill="#141414" text-anchor="start">Backend maison ou BaaS ?</text>
+<text x="40" y="76" font-size="16" fill="#444" text-anchor="start">Ce que l'équipe doit construire et entretenir elle-même (en jaune)</text>
+<rect x="40" y="100" width="1060" height="46" fill="#141414"/>
+<text x="54" y="130" font-size="16" font-weight="700" fill="#f4f1ea" text-anchor="start">Brique</text>
+<text x="725.0" y="130" font-size="16" font-weight="700" fill="#f4f1ea" text-anchor="middle">Backend maison</text>
+<text x="975.0" y="130" font-size="16" font-weight="700" fill="#f4f1ea" text-anchor="middle">BaaS (Supabase)</text>
+<rect x="40" y="146" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="178" font-size="16" fill="#141414" text-anchor="start">Serveur, mises à jour, sauvegardes</text>
+<rect x="600" y="146" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="178" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="146" width="250" height="52" fill="#8fc8f7" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="178" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">fourni</text>
+<rect x="40" y="198" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="230" font-size="16" fill="#141414" text-anchor="start">API (routes, validation)</text>
+<rect x="600" y="198" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="230" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="198" width="250" height="52" fill="#8fc8f7" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="230" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">fourni</text>
+<rect x="40" y="250" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="282" font-size="16" fill="#141414" text-anchor="start">Base de données</text>
+<rect x="600" y="250" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="282" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="250" width="250" height="52" fill="#8fc8f7" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="282" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">fourni</text>
+<rect x="40" y="302" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="334" font-size="16" fill="#141414" text-anchor="start">Authentification (comptes, mots de passe, jetons)</text>
+<rect x="600" y="302" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="334" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="302" width="250" height="52" fill="#8fc8f7" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="334" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">fourni</text>
+<rect x="40" y="354" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="386" font-size="16" fill="#141414" text-anchor="start">Stockage de fichiers</text>
+<rect x="600" y="354" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="386" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="354" width="250" height="52" fill="#8fc8f7" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="386" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">fourni</text>
+<rect x="40" y="406" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="438" font-size="16" fill="#141414" text-anchor="start">Temps réel (WebSockets)</text>
+<rect x="600" y="406" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="438" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="406" width="250" height="52" fill="#8fc8f7" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="438" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">fourni</text>
+<rect x="40" y="458" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="490" font-size="16" fill="#141414" text-anchor="start">Règles d'accès (qui lit, qui écrit)</text>
+<rect x="600" y="458" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="490" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="458" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="490" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="40" y="510" width="560" height="52" fill="#fff" stroke="#141414" stroke-width="2"/>
+<text x="54" y="542" font-size="16" fill="#141414" text-anchor="start">Logique métier spécifique</text>
+<rect x="600" y="510" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="725.0" y="542" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="850" y="510" width="250" height="52" fill="#f2b33d" stroke="#141414" stroke-width="2"/>
+<text x="975.0" y="542" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">à faire</text>
+<rect x="40" y="580" width="1060" height="44" fill="#f4f1ea" stroke="#141414" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="570" y="608" font-size="15" font-weight="700" fill="#141414" text-anchor="middle">Avec un BaaS, on garde le travail qui fait la différence : les règles d'accès et la logique de l'app.</text>
+</svg>

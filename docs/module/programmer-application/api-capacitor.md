@@ -231,7 +231,7 @@ Network.addListener('networkStatusChange', status => {
 })
 ```
 
-> 🔗 Très utile combiné avec la logique offline &harr; online des chapitre [2.4](../concevoir-concept-solution/persistance-scenarios-offline) et [2.6.8](../concevoir-concept-solution/persistance-cloud-baas.html#🔄%EF%B8%8F-2-6-8-synchronisation-cloud-harr-local)
+> 🔗 Très utile combiné avec la logique offline &harr; online des chapitre [2.4](../concevoir-concept-solution/persistance-scenarios-offline) et [2.6](../concevoir-concept-solution/persistance-cloud-baas)
 :::
 
 ## 📳 3.4.7 API native : Haptics (vibrations)

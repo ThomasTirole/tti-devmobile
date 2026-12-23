@@ -1,859 +1,269 @@
 # ☁️ 2.6 Persistance cloud et Backend-as-a-Service (BaaS)
 
-<iframe src="https://slides.com/tirtho/2-6-persistance-cloud-et-backend-as-a-service-baas/embed" width="576" height="420" title="☁️ 2.6 Persistance cloud et Backend-as-a-Service (BaaS)" scrolling="no" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
+<iframe src="/slides/2-6-persistance-cloud-baas/" title="2.6 Persistance cloud et BaaS" style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+
+<a href="/slides/2-6-persistance-cloud-baas/" target="_blank">Ouvrir les slides en plein écran</a>
 
 ## 🎯 Objectif d'apprentissage
-À la fin de ce chapitre, vous serez capable de :
-- Expliquer ce qu'est un **Backend-as-a-Service (BaaS)** et pourquoi il facilite le développement mobile.
-- Comprendre l'intérêt du **cloud** dans une application moderne.
-- Faire la différence entre **Supabase**, **Firebase**, **Appwrite**, **AWS Amplify**, etc.
-- Gérer des données distances (CRUD), la synchro cloud &harr; local, et la gestion des permissions.
-- Intégrer dans une app mobile :
-  - une **base de données distante**,
-  - du **stockage de fichiers**,
-  - des **fonctions serverless**,
-  - des **notifications push**,
-  - une **authentification utilisateur**.
+À la fin de ce chapitre, vous serez capables de :
+- Expliquer ce qu'un **backend dans le cloud** apporte à une app mobile, et ce qu'est un **BaaS**.
+- Associer un besoin de l'app à la bonne **brique de Supabase** : base de données, authentification, stockage de fichiers, temps réel, fonctions serveur.
+- Transformer des **droits d'accès en phrases** en **règles RLS**.
+- Choisir le bon **mode temps réel** (changements de la base, Broadcast, Presence).
+- Choisir une **région** et un **plan** en connaissant leurs limites, et comparer Supabase avec Firebase et Appwrite.
 
-## 🤔 2.6.1 Introduction : pourquoi un backend cloud ?
-Les applications mobiles modernes ne se contentent plus de fonctionner localement : elles doivent **synchroniser les données**, **gérer des profils utilisateurs**, et permettre un usage fluide **sur plusieurs appareils**.
+## 🤔 2.6.1 Pourquoi un backend dans le cloud ?
+Au chapitre 2.4, l'app gardait ses données **sur le téléphone**. C'est indispensable pour la vitesse et le hors ligne, mais ça ne suffit pas :
 
-Cela implique généralement :
-- une **base de données distante**,
-- une **API** pour gérer les lectures/écritures,
-- une **authentification**,
-- un **stockage de fichiers** (images, PDF, etc.),
-- des **fonctions serveur**,
-- une **gestion des permissions**.
+| Ce que le téléphone seul ne sait pas faire | Exemple |
+| --- | --- |
+| **Partager** des données entre utilisateurs | Le classement de tous les joueurs de la ville |
+| **Retrouver** ses données sur un autre appareil | Se connecter sur sa tablette et retrouver ses quêtes |
+| **Sauvegarder** en cas de perte ou de casse | Changer de téléphone sans tout perdre |
+| **Vérifier** qui est qui | Un compte, un mot de passe, une session (2.5) |
+| **Garder un secret** | Une clé d'API payante, une règle anti-triche |
 
-Créer tout cela manuellement est long, coûteux, et nécessite de gérer un serveur, sa sécurité, sa scalabilité et sa maintenance.
-
-C'est là que les **Backend-as-a-Service (BaaS)** deviennent extrêmement attractifs.
-
-### 🤷 Qu'est-ce qu'un backend cloud apporte réellement ?
-- Vos données sont **stockées et sauvegardées** automatiquement.
-- Les utilisateurs peuvent retrouver leurs informations depuis **n'importe quel appareil**.
-- Les mises à jour sont instantanées grâce aux APIs.
-- La majorité du "travail serveur" est automatisée : authentification, règles de sécurité, fichiers, etc.
-- Vous ne gérez **ni serveurs**, **ni maintenance**, **ni mise à l'échelle**.
+Pour tout cela, il faut un **backend** : un serveur avec une base de données, une API, des comptes utilisateurs et des règles d'accès.
 
 ::: details **💡 Exemple concret :** {open}
-Une app mobile où les élèves stockent leurs notes et photos de projet :
-&rarr; en changeant de téléphone, tout est déjà en ligne : rien ne se perd !
+Dans l'app de cartes des exercices, les cartes sont dans SQLite pour s'afficher tout de suite, et dans Supabase pour être sauvegardées et retrouvées sur un autre appareil. Le local et le cloud ne s'opposent pas : ils se complètent (2.4.7).
 :::
 
-## 🏭 2.6.2 Qu'est-ce qu'un Backend-as-a-Service (BaaS) ?
-Un **BaaS** est un service cloud prêt à l'emploi, qui fournit toutes les briques indispensables d'un backend moderne, sans devoir coder une API ou installer un serveur.
+## 🏭 2.6.2 Qu'est-ce qu'un BaaS ?
+Un **Backend-as-a-Service** est un backend **prêt à l'emploi**, hébergé dans le cloud. Au lieu de coder une API et d'installer un serveur, on crée un projet, on décrit ses tables, et on obtient tout de suite une base de données, une API, des comptes utilisateurs et un stockage de fichiers.
 
-### Un BaaS fournit généralement :
-- **🔏 Authentification** (email, OAuth, etc.)
-- **🗄️ Base de données distante** (SQL ou NoSQL)
-- **🖼️ Stockage de fichiers** (images, vidéos, etc.)
-- **🌐 API automatiquement générée**
-- **⚙️ Fonctions serverless** (exécuter du code côté serveur)
-- **🔔 Notifications push**
-- **🛡️ Gestion des rôles et permissions**
-- **📊 Logs & Analytics**
+![Backend maison ou BaaS](/2.6/backend-maison-vs-baas.svg)
 
-### ➕️ Avantages principaux
-- **Aucune infrastructure à gére** (backup, sécurité, mises à jour).
-- **Développement rapide** grâce à des API prêtes à l'emploi.
-- **Sécurité intégrée** (permission, règles d'accès, tokens JWT).
-- **Scalabilité automatique** : le service s'adapte à la charge.
-- **Parfait pour les projets mobiles**, qui ont besoins de synchro et d'auth.
-- **Coût maîtrisé** : payez selon l'usage (nombre d'utilisateurs, stockage, etc.).
+**Ce qu'on y gagne :**
+- **Du temps** : pas de serveur à installer, à mettre à jour, à sauvegarder.
+- **De la sécurité de base** : mots de passe, jetons, chiffrement des connexions sont gérés par des spécialistes.
+- **Une montée en charge** gérée par le fournisseur.
 
-### ⚠️ Limites
-- Dépendance au fournisseur.
-- Des coûts qui augmentent si l'app grandit fortement.
-- Moins flexible qu'un backend développé entièrement sur mesure.
-> 💬 Pour un module pédagogique ou une application interne, un BaaS est souvent le meilleur choix.
+**Ce qui reste à faire :**
+- Les **règles d'accès** : qui a le droit de lire et d'écrire quoi (2.6.4). Le BaaS fournit l'outil, pas les règles.
+- La **logique propre à l'app** : calculer des points, vérifier un QR code, envoyer un e-mail.
 
-## 🧱 2.6.3 Comment fonctionne une base cloud ?
-Voici le cycle classique d'un échange entre une app mobile et un backend cloud :
+**Les limites :**
+- **Dépendance au fournisseur** : changer de BaaS plus tard demande du travail (moins avec Supabase, qui repose sur PostgreSQL, une base standard).
+- **Coûts** qui grandissent avec le nombre d'utilisateurs et de données.
+- **Données hébergées ailleurs** : il faut savoir **où** (2.6.6), surtout pour des données personnelles (nLPD, 2.2).
 
-![Cloud-Flowchart](/diagrams/2.6/cloud-flow.svg)
+## 🧱 2.6.3 Les cinq briques de Supabase
+Supabase est le BaaS utilisé dans le module et l'atelier. Il est **open source** et construit autour de **PostgreSQL**. Un projet Supabase contient cinq briques :
 
-::: details 1️⃣ L’utilisateur se connecte (authentification)
+| Brique | À quoi ça sert | Exemple dans une app de chasse au trésor |
+| --- | --- | --- |
+| **Database** | Les tables PostgreSQL, avec une **API générée automatiquement** pour chaque table | La liste des quêtes, les scores |
+| **Auth** | Les comptes, la connexion, les sessions (2.5) | Créer un compte, se connecter avec Google |
+| **Storage** | Les fichiers, rangés dans des **buckets** | Les photos de validation, les avatars |
+| **Realtime** | Être prévenu **tout de suite** quand quelque chose change | Le classement qui bouge pendant un événement |
+| **Edge Functions** | Du code **côté serveur**, en TypeScript | Vérifier un QR code sans que le joueur puisse tricher |
 
-L’utilisateur saisit son email / mot de passe (ou utilise Google, Apple, etc.).
+Dans l'app, tout passe par le même client `supabase` (celui de `lib/supabase.ts`, 2.3) :
 
-L’app envoie ces infos au backend :
+```typescript
+// Database : lire et écrire dans une table
+const { data: quetes } = await supabase.from('quests').select('*').order('points', { ascending: false })
+await supabase.from('scores').insert({ quest_id: 42, points: 30 })
 
-```http
-POST /auth/v1/token HTTP/1.1
-Host: api.mon-backend.com
-Content-Type: application/json
+// Storage : envoyer un fichier dans un bucket
+await supabase.storage.from('photos').upload(`${user.id}/quete-42.jpg`, photo, { contentType: 'image/jpeg' })
 
-{
-  "email": "user@example.com",
-  "password": "super-secret"
-}
-````
-
-Le backend :
-
-- vérifie les identifiants,
-- génère un **JWT** (JSON Web Token) qui contient :
-  - l’`id` utilisateur, 
-  - ses rôles / permissions, 
-  - une date d’expiration.
-
-L’app stocke ensuite ce token dans un stockage sécurisé :
-
-```ts
-// Exemple pseudo-code avec SecureStorage
-await SecureStorage.set({
-  key: 'access_token',
-  value: jwtToken
-})
+// Edge Functions : appeler du code qui tourne sur le serveur
+const { data } = await supabase.functions.invoke('valider-qr', { body: { code: 'CQ-42-XYZ' } })
 ```
 
+::: tip **🧑‍💻 Quand faut-il une Edge Function ?**
+Dès que le code doit rester **secret** ou **impossible à truquer** : une clé d'API payante (météo, paiement), un calcul de points, l'envoi d'une notification. Tout ce qui est dans l'app peut être lu et modifié par un utilisateur curieux ; ce qui est dans une Edge Function, non.
 :::
 
-::: details 2️⃣ L’app envoie une requête au backend
+## 🛡️ 2.6.4 Les règles d'accès : des phrases aux règles RLS
+Avec Supabase, l'app parle **directement** à la base de données, avec la clé *publishable* (2.3). Ce qui protège les données, ce sont les règles **RLS** (*Row Level Security*) : pour chaque table, PostgreSQL vérifie à chaque requête si l'utilisateur a le droit de voir ou de modifier **chaque ligne**.
 
-À chaque appel au backend, l’app ajoute le token dans le header `Authorization` :
+On commence toujours par écrire les règles **en phrases**, comme au J2 de l'atelier :
 
-```http
-GET /rest/v1/notes HTTP/1.1
-Host: api.mon-backend.com
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
+| Table | Lire | Ajouter | Modifier | Supprimer |
+| --- | --- | --- | --- | --- |
+| `quests` | Tout le monde | Personne (depuis l'app) | Personne | Personne |
+| `scores` | Tout le monde | Le joueur, pour lui-même | Personne | Personne |
+| `profiles` | Les joueurs connectés | Le joueur, pour lui-même | Le joueur, son propre profil | Personne |
 
-En TypeScript (Ionic + fetch par ex.) :
-
-```ts
-const token = await SecureStorage.get({ key: 'access_token' })
-
-const res = await fetch('https://api.mon-backend.com/rest/v1/notes', {
-  headers: {
-    Authorization: `Bearer ${token.value}`,
-    'Content-Type': 'application/json'
-  }
-})
-
-const data = await res.json()
-```
-
-L’app **n’envoie jamais** le mot de passe après la connexion initiale, uniquement le token.
-
-:::
-
-
-
-::: details 3️⃣ Le backend applique les permissions
-
-Côté backend, chaque requête passe par :
-
-1. **Vérification du token** (signature, expiration).
-2. Lecture des claims (ex : `user_id`, `role`).
-3. Application des règles de sécurité :
-
-* cet utilisateur a-t-il le droit de lire ces données ?
-* a-t-il le droit de modifier cette ressource ?
-* est-il propriétaire de l’élément demandé ?
-
-Exemple de règle (pseudo-SQL) :
+Puis on traduit chaque case en une **policy** SQL :
 
 ```sql
--- Un utilisateur ne peut lire que ses propres notes
-SELECT * FROM notes
-WHERE user_id = auth.uid();
+-- 1. Activer RLS : sans règle, plus rien ne passe
+alter table scores enable row level security;
+
+-- 2. « Lire : tout le monde »
+create policy "Tout le monde lit les scores"
+on scores for select
+using (true);
+
+-- 3. « Ajouter : le joueur, pour lui-même »
+create policy "Le joueur ajoute ses propres scores"
+on scores for insert to authenticated
+with check (user_id = auth.uid());
 ```
 
-Si la permission est refusée → le backend renvoie une erreur `401` ou `403`.
+Comment lire une policy :
 
+| Mot-clé | Ce qu'il dit |
+| --- | --- |
+| `for select` / `insert` / `update` / `delete` | Quelle action : lire, ajouter, modifier, supprimer |
+| `to authenticated` | Pour qui : seulement les utilisateurs connectés (sans `to` : tout le monde) |
+| `using (...)` | Quelles lignes existantes on a le droit de **voir ou toucher** |
+| `with check (...)` | Quelles nouvelles valeurs on a le droit d'**écrire** |
+| `auth.uid()` | L'identifiant de l'utilisateur connecté, lu dans son jeton (2.5) |
+
+::: warning **⚠️ Les trois pièges classiques**
+- **RLS désactivée** : avec la clé publishable, n'importe qui peut lire et modifier toute la table. Supabase affiche un avertissement dans le tableau de bord : il ne faut jamais l'ignorer.
+- **RLS activée sans aucune policy** : plus rien ne passe, même pour vous. L'app affiche une liste vide, sans erreur.
+- **« Personne » ne veut pas dire « une policy qui refuse »** : il suffit de **ne pas créer** de policy pour cette action.
 :::
 
+Les fichiers de Storage suivent le même principe : des policies sur les buckets, par exemple « chaque joueur ne peut envoyer des photos que dans son propre dossier ».
 
+> **💬 Dans les exercices**
+>
+> L'exercice [Row Level Security](/exercices/apprendre-supabase/rls) met en place ces règles pas à pas sur l'app de cartes.
 
-::: details 4️⃣ Le backend renvoie les données (JSON)
+## ⚡ 2.6.5 Le temps réel
+Normalement, l'app **demande** les données (« donne-moi le classement »). Avec le temps réel, c'est le serveur qui **prévient** l'app dès que quelque chose change, par une connexion qui reste ouverte (*WebSocket*).
 
-Si tout est OK, le backend renvoie une réponse JSON adaptée au profil de l’utilisateur.
+Supabase Realtime propose trois modes :
 
-Exemple avec Supabase :
+| Mode | Ce qu'il fait | Gardé dans la base ? | Exemple |
+| --- | --- | --- | --- |
+| **Changements de la base** (*Postgres Changes*) | Prévient quand une ligne est ajoutée, modifiée ou supprimée | Oui | Le classement se met à jour quand un score est ajouté |
+| **Broadcast** | Envoie un message à tous ceux qui écoutent le même canal | Non, il passe et disparaît | « Untel tape un message... », une réaction rapide |
+| **Presence** | Partage qui est connecté en ce moment | Non | Les membres de l'équipe en ligne sur la carte |
 
-```http
-GET /rest/v1/notes?user_id=eq.214 HTTP/1.1
-Host: xyz.supabase.co
-Authorization: Bearer <token>
-apikey: <public-anon-key>
+```typescript
+// Écouter les nouveaux scores pour mettre le classement à jour
+const canal = supabase
+  .channel('classement')
+  .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'scores' }, (payload) => {
+    classementStore.ajouter(payload.new)
+  })
+  .subscribe()
+
+// En quittant l'écran : fermer le canal
+supabase.removeChannel(canal)
 ```
 
-Réponse possible :
+Ce qu'il faut savoir :
+- Pour les changements de la base, il faut **activer le temps réel sur la table** (dans le tableau de bord). Les **règles RLS s'appliquent** : un joueur ne reçoit que les lignes qu'il a le droit de lire.
+- Une connexion ouverte consomme de la **batterie** et du réseau : on n'écoute que sur l'écran qui en a besoin, et on **ferme le canal** en le quittant.
+- Hors ligne, on ne reçoit rien. Au retour du réseau, on recharge les données une fois (2.4.7) avant de réécouter.
 
-```json
-[
-  {
-    "id": 42,
-    "user_id": 214,
-    "title": "Note de cours",
-    "content": "Backend as a Service",
-    "created_at": "2025-11-19T10:15:00Z"
-  }
-]
-```
+## 🌍 2.6.6 Région, plan gratuit et clés
+### Où sont les données ?
+À la création d'un projet Supabase, on choisit une **région**. La base, les comptes et les fichiers y sont hébergés, et **on ne peut plus changer de région ensuite**. Pour des utilisateurs en Suisse, **Zurich** (`eu-central-2`) est disponible ; c'est le plus proche, et ça simplifie la question de la protection des données (nLPD, 2.2).
 
-L’app reçoit ce JSON et met à jour son état (store, composants, etc.).
+### Le plan gratuit
+Il suffit pour apprendre et pour les projets de l'atelier, mais il a des limites à connaître :
 
+| Limite | Plan gratuit |
+| --- | --- |
+| Projets actifs | 2 au maximum |
+| Inactivité | Le projet est **mis en pause après une semaine sans activité** (on le réveille depuis le tableau de bord) |
+| Base de données | 500 Mo par projet |
+| Fichiers (Storage) | 1 Go |
+| Utilisateurs actifs | 50 000 par mois |
+| Sauvegardes automatiques | Non |
+
+::: tip **🧑‍💻 Conseil pour l'atelier**
+Avant une démo ou une revue de sprint après les vacances, ouvrez votre projet Supabase la veille : s'il est en pause, le réveiller prend quelques minutes.
 :::
 
+### Les deux clés (rappel du 2.3)
+- La clé **publishable** va dans l'app (`.env`) : elle ne donne que ce que les règles RLS autorisent.
+- La clé **secrète** contourne RLS : elle ne sort **jamais** du serveur (Edge Functions, scripts d'administration).
 
+## ⚖️ 2.6.7 Supabase, Firebase et les autres
+Supabase n'est pas le seul BaaS. Les plus connus :
 
-::: details 5️⃣ L’app met à jour la base locale
+| | **Supabase** | **Firebase** (Google) | **Appwrite** |
+| --- | --- | --- | --- |
+| Base de données | PostgreSQL (SQL, tables, relations) | Firestore (NoSQL, documents et collections) ; SQL Connect pour PostgreSQL | Tables (TablesDB) ou documents |
+| Règles d'accès | RLS en SQL | *Security Rules* (langage propre à Firebase) | Permissions par table et par ligne |
+| Temps réel | Oui | Oui, historiquement son point fort | Oui |
+| Open source, auto-hébergeable | Oui | Non | Oui |
+| Points forts | SQL standard, relations, une seule base pour tout | Très répandu, nombreux services (analytics, notifications) | Simple, auto-hébergeable |
 
-Pour un usage fluide et **offline-first**, l’app garde une copie locale des données :
+Comment choisir :
+- Des données **structurées et liées** (joueurs, quêtes, scores) : une base **SQL** comme Supabase est naturelle.
+- Des données **très variables** ou une app déjà dans l'écosystème Google : **Firebase**.
+- Un hébergement **chez soi** obligatoire (école, entreprise) : **Supabase** ou **Appwrite** auto-hébergés.
 
-* base locale (SQLite, IndexedDB, storage clé/valeur),
-* ou store (Pinia, Redux) + persistance.
+> **💬 Pourquoi Supabase dans le module ?**
+>
+> Parce qu'il repose sur du **SQL** et sur **PostgreSQL**, des standards que vous retrouverez partout, et que ses règles d'accès s'écrivent en SQL. Ce que vous apprenez ici n'est pas enfermé dans un seul produit.
 
-Exemple très simplifié avec un store :
+## 🔄 2.6.8 Local et cloud ensemble
+Le chapitre 2.4 a posé le principe : **l'écran lit le local, le cloud sauvegarde et synchronise**. Avec un BaaS, le cycle complet devient :
 
-```ts
-// pseudo-code Pinia
-const useNotesStore = defineStore('notes', {
-  state: () => ({
-    notes: [] as Note[]
-  }),
-  actions: {
-    async fetchNotes() {
-      const token = await SecureStorage.get({ key: 'access_token' })
-      const res = await fetch('https://api.mon-backend.com/rest/v1/notes', {
-        headers: { Authorization: `Bearer ${token.value}` }
-      })
-      this.notes = await res.json()
-      // TODO: sauvegarder aussi en local (SQLite / Capacitor Storage)
-    }
-  }
-})
-```
+1. L'app affiche les données de **SQLite** tout de suite.
+2. Si le réseau répond, elle demande les nouveautés à **Supabase** et met SQLite à jour.
+3. Les actions de l'utilisateur vont **d'abord en local**, puis à Supabase ; hors ligne, elles attendent dans la **file d'attente**.
+4. Les **règles RLS** vérifient chaque envoi : une action refusée par le serveur doit être signalée à l'utilisateur, pas oubliée.
+5. Le **temps réel** peut prévenir l'app des changements faits ailleurs (autre appareil, autre joueur).
 
-Ainsi :
+Les détails (file d'attente, conflits, Wi-Fi « connecté » sans Internet) sont dans le [chapitre 2.4](./persistance-scenarios-offline) (section 2.4.7) et dans l'exercice [Synchronisation](/exercices/apprendre-supabase/synchronisation/sync).
 
-* l’interface est réactive,
-* on évite de recharger tout depuis le réseau à chaque fois.
+## 🧩 2.6.9 Activité – Mission CityQuest, épisode 2 : en ligne !
+**3 groupes de 2 et 1 groupe de 3**, comme au 2.4. Tous les groupes font la manche 1 ; pour la manche 2, chaque groupe reçoit **une** table et la présente à la classe.
 
+La fiche de groupe se remplit sur l'ordinateur, en PDF ou en Word :
+
+<a href="/2.6/fiche-cityquest-en-ligne.pdf" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:linear-gradient(90deg,#4f46e5,#4f46f9);color:#ffffff;text-decoration:none;border-radius:12px;border:0;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Voir la fiche</a>
+<a href="/2.6/fiche-cityquest-en-ligne.pdf" download="Fiche-cityquest-en-ligne.pdf" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche (PDF à remplir)</a>
+<a href="/2.6/fiche-cityquest-en-ligne.docx" download="Fiche-cityquest-en-ligne.docx" style="display:inline-block;padding:12px 22px;background:#ffffff;color:#4f46e5;text-decoration:none;border-radius:12px;border:2px solid #4f46e5;font-weight:600;box-shadow:0 8px 20px rgba(15,23,42,0.12);margin:0 10px 10px 0;">Télécharger la fiche à remplir (Word)</a>
+
+::: details **🌇 CityQuest passe en ligne** {open}
+L'app **CityQuest** du chapitre 2.4 grandit : la ville organise un **grand événement** d'un week-end. Les joueurs jouent **par équipes**, avec un **classement en direct** et un **chat d'équipe**. L'équipe de développement a choisi **Supabase**.
 :::
 
-
-
-::: details 6️⃣ Gestion du mode hors ligne et synchronisation
-
-Quand l’app est **hors ligne** :
-
-* les actions de l’utilisateur sont stockées dans une **queue locale** (par ex. “à synchroniser plus tard”),
-* on peut les garder dans :
-
-    * une table locale (SQLite),
-    * un fichier,
-    * ou un simple tableau persisté.
-
-Exemple de queue (pseudo-code) :
-
-```ts
-type PendingAction = {
-  type: 'CREATE_NOTE' | 'UPDATE_NOTE' | 'DELETE_NOTE'
-  payload: any
-  createdAt: string
-}
-
-const pending: PendingAction[] = []
-
-function queueAction(action: PendingAction) {
-  pending.push(action)
-  // TODO: sauvegarder en local
-}
-```
-
-Dès que le réseau revient :
-
-1. l’app envoie les actions en attente au backend,
-2. supprime celles qui ont été confirmées,
-3. récupère une version à jour des données depuis le backend.
-
-💡 Ce modèle est le même pour **Supabase, Firebase, Appwrite** ou tout autre BaaS :
-authentification → token → requêtes signées → règles de sécurité → JSON → cache local → sync offline.
-:::
-
-## ⚡ 2.6.4 Supabase - une plateforme SQL moderne et ouverte
-Supabase est une solution BaaS construite autour de **PostgreSQL**, une base de données relationnelle reconnue pour sa robustesse. L'objectif de Supabase est de proposer une alternative moderne et open-source aux solutions propriétaires, tout en conservant un fonctionnement basé sur des standards : **SQL, RESTE, JWT, permissions explicites, etc**.
-
-### 🏦 Une base de données SQL prête à l'emploi
-Supabase repose sur PostgreSQL, ce qui signifie que les données sont structurées dans des tables avec des relations, contraintes et règles claires.
-C'est une approche idéale pour les applicatios nécessitant une organisation cohérente ou des liens forts entre les données (profils, notes, projets, documents, etc.).
-
-L'intérêt principal est que Supabase génère automatiquement :
-- une **API REST** pour chaque table créée ; (donc pas besoin de coder une API soi-même)
-- une **API GraphQL** (optionnelle) ;
-- un panneau d'administration web complet pour gérer les données, les utilisateurs et les permissions.
-
-Il devient aussi possible d'intéragir avec la base de données sans écrire une API personnalisée.
-
-### 🔐 Authentification et permissions intégrées
-Supabase propose un système d'authentification complet :
-- Email/mot de passe
-- OAuth (Google, GitHub, etc.)
-- Magic links
-- ...
-
-Les règles de sécurités sont basées sur les **Row Level Security (RLS)** de PostgreSQL.
-::: info 💬 Info
-Les RLS permettent de définir précisément quels utilisateurs peuvent lire les données, quelles ressources sont accessibles et comment gérer les droits entre plusieurs rôles.
-:::
-
-### 🗃️ Stockage de fichiers
-La plateforme inclut un service de **stockage d'images, PDF, et médias**, organisés en "buckets", comparable aux services S3 (Amazon).
-L'accès aux fichiers suit les mêmes règles de persmissions que la base de données.
-
-### 🛰️ Écoute en temps réel et fonctions serverless
-Supabase intègre : 
-- un système **realtime** basé sur PostgreSQL (écoute des insertions/modifications, suppressions) ;
-- des **Edge Functions** permettant d'exécuter du code côté serveur, pour enrichir le backend si nécessaire. (par ex. envoi d'emails, traitement d'images, etc.)
-
-Ces deux services permettent de créer des interactions plus dynamique dans l'application mobile.
-
-### 🎓 Pourquoi Supabase est pertinent dans notre contexte éducatif
-L'approche SQL aide à comprendre des concepts fondamentaux du développement backend, sans les contraintes d'un serveur à gérer.
-Elle permet d'apprendre concrètement :
-- SQL et les relations ;
-- la logique API &rarr; base de données ;
-- les systèmes d'authentification modernes ;
-- les permissions et la sécurité des données ;
-- la synchronisation cloud liée au mobile.
-
-::: details **💡 Exemple concret : ajouter une entrée dans une table** {open}
-```js
-const { data, error } = await supabase
-  .from('notes')
-  .insert([
-    { user_id: '214', title: 'Note de cours', content: 'Contenu de la note' }
-  ])
-```
-:::
-
-## 🔥 2.6.5 Firebase : une solution NoSQL simple et orientée temps réel
-
-Firebase est une plateforme BaaS développée par Google. Elle se distingue par son intégration rapide, son fonctionnement intuitif et sa capacité à synchroniser les données instantanément entre plusieurs appareils.
-
-### 🗄️ Stockage NoSQL
-
-Firebase propose deux systèmes :
-
-* **Firestore**, basé sur des documents et collections ;
-* **Realtime Database**, conçu pour la synchronisation immédiate.
-
-Ce modèle NoSQL permet de structurer les données de manière flexible, sans relations strictes comme dans SQL.
-
-### 🔄 Synchronisation en temps réel
-
-L’un des atouts majeurs de Firebase est sa mise à jour instantanée : lorsque des données changent, tous les utilisateurs voient l’évolution en direct.
-C’est idéal pour les messageries, les outils collaboratifs ou les interfaces dynamiques.
-
-### 🔐 Authentification intégrée
-
-Le service inclut un module d’authentification complet :
-
-* email/mot de passe,
-* téléphone,
-* comptes Google, Apple, GitHub, etc.
-
-La gestion des sessions est automatique et les SDK facilitent fortement son intégration.
-
-### 📁 Stockage de fichiers
-
-Firebase propose également un espace pour stocker et sécuriser des images, vidéos ou documents, avec un système de permissions relié au module Auth.
-
-### 🎯 Pourquoi choisir Firebase ?
-
-Firebase est particulièrement adapté :
-
-* aux projets éducatifs,
-* aux prototypes rapides,
-* aux applications orientées collaboration ou temps réel,
-* aux équipes recherchant une solution simple à intégrer.
-
-### ⚠️ Points à surveiller
-
-Le NoSQL demande une structuration soigneuse pour éviter :
-
-* des coûts inutiles,
-* des duplications de données,
-* des requêtes complexes difficiles à maintenir.
-
-> 💬 Firebase convient mieux aux données peu structurées ou très dynamiques.
-
-## ⚖️ 2.6.6 Supabase vs Firebase
-Supabase et Firebase proposent tous deux un backend complet et prêt à l'emploi, mais reposent sur des approches différentes.
-Le premier s'appuie sur le **SQL** et les standards ouverts, tandis que le second met en avant la **simplicité** et la **synchronisation en temps réel** via une base NoSQL.
-
-### 🫂 Deux philosophies distinctes
-- **Supabase** privilégie une structure de données relationnelles, organisée et cohérente, idéale pour les applications nécessitant des relations entre les données.
-- **Firebase** adopte une approche documentaire plus flexible, adaptée aux données dynamiques et aux interactions en temps réel.
-
-Les deux solutions incluent une authentification intégrée, un stockage de fichiers et des fonctions serverless, mais offrent des expériencs différentes selon les besoisn du projet.
-
-| Critère               | **Supabase**                                   | **Firebase**                                                      |
-|-----------------------|------------------------------------------------|-------------------------------------------------------------------|
-| Type de base          | Relationnelle (PostgreSQL)                     | NoSQL (Firestore) - Documents / Collections                       |
-| API                   | REST + GraphQL natifs                          | SDK propriétaires uniquement                                      |
-| Auth                  | JWT, très flexible (Email, OAuth, Magic Links) | Auth Google (simple et robuste) - Email, téléphone, identités sociales |
-| Realtime              | Oui                                            | Oui (encore plus rapide)                                          |
-| Storage               | Buckets S3-like                                | Cloud Storage                                                     |
-| Open-source           | **Oui**                                        | Non                                                               |
-| Facile pour débutants | ⭐⭐⭐                                            | ⭐⭐⭐⭐⭐                                                             |
-| Pratique pédagogique  | ⭐⭐⭐⭐⭐ (concepts universels)                    | ⭐⭐ (NoSQL uniquement)                                             |
-| Idéal pour…           | projets structurés, SQL                        | prototypes, apps temps réel                                       |
-
-::: tip **💬 En résumé**
-Firebase est idéal pour les projets rapides, les applications en temps réel et l'apprentissage initial.
-Supabase est plus adapté si vous souhaitez apprendre du **SQL**, construire des **APIs REST** ou maîtriser la logique de permission.
-:::
-
-## 💭 2.6.7 Autres solutions BaaS populaires
-### ☁️ Appwrite
-Appwrite est une plateforme BaaS open-source qui offre des fonctionnalités similaires à Supabase et Firebase, avec un accent sur la **sécurité** et la **flexibilité**.
-Elle propose :
-- une base de données NoSQL,
-- une authentification complète,
-- du stockage de fichiers,
-- des fonctions serverless,
-- et une interface d'administration web. 
-
-> Appwrite est particulièrement apprécié pour son modèle auto-hébergé, permettant un contrôle total sur les données.
-
-### ☁️ AWS Amplify
-AWS Amplify est une solution BaaS proposée par Amazon Web Services. Elle s'intègre parfaitement avec l'écosystème AWS, offrant :
-- une base de données (DynamoDB),
-- une authentification (Cognito),
-- du stockage (S3),
-- des fonctions serverless (Lambda),
-- et des outils de déploiement.
-
-Amplify est puissant mais peut être complexe à configurer, surtout pour les débutants.
-
-> Il est idéal pour les projets nécessitant une scalabilité importante et une intégration avec d'autres services AWS.
-### ☁️ Backendless
-Backendless est une plateforme BaaS qui propose une large gamme de fonctionnalités, notamment :
-- une base de données relationnelle,
-- une authentification,
-- du stockage de fichiers,
-- des fonctions serverless,
-- et des notifications push.
-
-Backendless se distingue par son interface utilisateur conviviale et ses options de personnalisation avancées.
-
-> Il est adapté aux développeurs cherchant une solution complète avec une interface graphique intuitive.
-
-### ☁️ Back4app
-Back4app est une plateforme BaaS basée sur Parse Server, offrant des fonctionnalités telles que :
-- une base de données NoSQL,
-- une authentification,
-- du stockage de fichiers,
-- des fonctions serverless,
-- et des notifications push.
-
-Back4app est apprécié pour sa simplicité d'utilisation et son modèle de tarification flexible.
-> Il convient aux développeurs recherchant une solution BaaS facile à utiliser avec une bonne documentation.
-
-## 🔄️ 2.6.8 - Synchronisation cloud &harr; local
-La synchronisation entre le **stockage local** (2.4) et le **backend cloud** (2.6) est l'un des aspects les plus importants d'une application mobile moderne.
-
-> L'objectif est simple :
-> 
-> **🟦 offrir une expérience fluide, continue et fiable**, même en cas de perte de réseau.
-
-Pour y parvenir, une application doit être capable de :
-- fonctionner **offline-first**,
-- enregistrer les données **localement**,
-- détecter le retour du réseau,
-- synchroniser les données avec le cloud **sans créer de conflits**.
-
-### 🧠 Pourquoi synchroniser ?
-Parce que les données d'une app mobile doivent être :
-- **accessibles hors-ligne**,
-- **sécurisées sur un serveur**,
-- **partagées entre plusieurs appareils**,
-- **toujours à jour.**
-
-::: info 💬 Exemple :
-Une app de notes utilise SQLite pour enregistrer une nouvelle note hors-ligne.
-Lorsque la connexion internet revient, la note est envoyer vers Supabase ou Firebase.
-:::
-
-### 🔧 Le workflow standard de synchronisation
-
-![workflow-sync.svg](/diagrams/2.6/workflow-sync.svg)
-
-::: details 1️⃣ Lecture initiale depuis le stockage local
-
-Au démarrage :
-
-* l’app charge immédiatement les données locales (SQLite, Hive, Room, IndexedDB),
-* l’interface devient utilisable **sans réseau**,
-* aucun appel cloud n’est nécessaire pour afficher les données.
-
-Exemple :
-
-```ts
-// Lecture depuis SQLite au démarrage
-const notes = await db.selectFrom('notes').selectAll().execute()
-store.notes = notes
-```
-
-> 💡 Cela rend l’ouverture **instantanée** et garantit un fonctionnement hors ligne.
-
-:::
-
-::: details 2️⃣ Mise à jour silencieuse depuis le cloud
-
-Si le réseau est disponible au démarrage :
-
-* l’app récupère les données distantes (Supabase, Firebase, Appwrite…),
-* compare les versions locales / distantes,
-* met à jour la base locale,
-* le tout en **arrière-plan**, sans perturber l’utilisateur.
-
-Exemple Supabase :
-
-```ts
-const { data } = await supabase
-  .from('notes')
-  .select('*')
-  .eq('user_id', user.id)
-
-await saveToLocalDB(data)
-```
-
-> 💡 L’interface reste fluide car les données locales sont toujours prioritaires.
-
-:::
-
-::: details 3️⃣ File d’attente des actions hors ligne (queue locale)
-
-Lorsque l’utilisateur agit sans connexion :
-
-* créer une note,
-* modifier une tâche,
-* supprimer un élément…
-
-… alors l’app :
-
-1. met d’abord à jour les données **en local**,
-2. puis ajoute l’action dans une **queue locale**.
-
-Exemple d’action stockée :
-
-```ts
-{
-  id: uuid(),            // identifiant local
-  type: 'UPDATE',
-  entity: 'notes',
-  payload: { id: 42, title: "New title" },
-  timestamp: Date.now()
-}
-```
-
-> 💡 Cette queue permet de rejouer les actions une fois le réseau rétabli.
-
-:::
-
-::: details 4️⃣ Synchronisation automatique au retour du réseau
-
-Lorsque l’OS déclenche un événement réseau (`online / offline`):
-
-* l’app lit la queue locale,
-* envoie chaque action au backend,
-* supprime les actions envoyées avec succès,
-* met à jour la base locale si nécessaire.
-
-Exemple Ionic (Capacitor Network) :
-
-```ts
-import { Network } from '@capacitor/network'
-
-Network.addListener('networkStatusChange', status => {
-  if (status.connected) {
-    syncPendingActions()
-  }
-})
-```
-
-Synchronisation :
-
-```ts
-async function syncPendingActions() {
-  for (const action of queue) {
-    await sendToBackend(action)
-    markActionSynced(action.id)
-  }
-}
-```
-
-> 💡 La synchronisation est automatique et transparente pour l’utilisateur.
-
-:::
-
-::: details 5️⃣ Gestion des conflits (offline vs. cloud)
-
-Un conflit apparaît si une donnée a été modifiée :
-
-* **en local hors-ligne**,
-* **et sur le cloud**,
-* **par un autre appareil ou utilisateur**.
-
-L’app applique alors une règle métier, par exemple :
-
-* **Last Write Wins** (le plus récent écrase l’ancien),
-* **Serveur prioritaire** (le cloud fait foi),
-* **Local prioritaire** (cas des brouillons),
-* **Fusion logique** (notes, textes collaboratifs…).
-
-Exemple simplifié :
-
-```ts
-if (local.updated_at > remote.updated_at) {
-  // garder local
-  upload(local)
-} else {
-  // garder cloud
-  saveToLocalDB(remote)
-}
-```
-
-> 💡 Le choix dépend du type d’application (notes, todo, documents, finances…).
-
-:::
-
-::: details 📡 Comment Ionic-Vue détecte la connectivité réseau (offline-first)
-
-Une application mobile offline-first **ne vérifie jamais le réseau en boucle**.
-Avec Ionic-Vue + Capacitor, la détection de la connectivité repose sur deux mécanismes :
-
-1. **Un état initial** (au démarrage de l’app).
-2. **Des événements automatiques envoyés par l’OS** (iOS / Android).
-
-L’app réagit à ces informations :
-→ si elle est offline → mode hors-ligne
-→ si elle redevient online → synchronisation immédiate
-
-
-#### 1️⃣ Déterminer l’état réseau au démarrage
-
-Ionic utilise le plugin Capacitor **Network** pour obtenir l’état de la connexion **dès le lancement**.
-
-```ts [startup.ts]
-import { Network } from '@capacitor/network'
-
-const status = await Network.getStatus()
-console.log('Connected at startup:', status.connected)
-
-if (!status.connected) {
-  enterOfflineMode()
-}
-```
----
-
-```json [Exemple de sortie]
-{
-  "connected": false,
-  "connectionType": "none"
-}
-```
-
-💡 *Pourquoi ?*
-L’app doit savoir immédiatement si elle doit :
-
-* charger uniquement les données locales → **offline-first**
-* ou synchroniser les données depuis le cloud → **online**
-
-#### 2️⃣ Événements réseau envoyés automatiquement par l’OS
-
-iOS et Android envoient des événements dès que la connexion change :
-
-* “l’appareil est offline”
-* “connexion Wi-Fi disponible”
-* “connexion 4G/5G active”
-* “le réseau vient de revenir”
-
-Capacitor expose ces signaux via :
-
-```ts
-import { Network } from '@capacitor/network'
-
-Network.addListener('networkStatusChange', status => {
-  console.log('Network changed:', status)
-
-  if (status.connected) {
-    syncPendingActions()   // 🟢 lancement automatique de la synchronisation
-  } else {
-    enterOfflineMode()     // 🔴 bascule en mode offline
-  }
-})
-```
-
-💡 *Ce n’est pas l’app qui surveille le réseau → c’est l’OS qui la prévient.*
-
-Aucun polling.
-Aucune boucle infinie.
-Ultra efficace pour la batterie.
-
-
-#### 3️⃣ Comment l’app garde les actions hors-ligne ?
-
-Lorsqu’un utilisateur agit sans réseau :
-
-* créer une note
-* modifier une tâche
-* supprimer un élément
-
-→ L’action est stockée localement dans une **queue offline**.
-
-```ts [queue.ts]
-type PendingAction = {
-  id: string
-  type: 'CREATE' | 'UPDATE' | 'DELETE'
-  payload: any
-  timestamp: number
-}
-
-let queue: PendingAction[] = []
-
-export function addOfflineAction(action: PendingAction) {
-  queue.push(action)
-  // TODO : sauvegarder en SQLite ou Capacitor Preferences
-}
-```
----
-```ts [offline-usage.ts]
-// Exemple lorsqu’une note est éditée hors-ligne
-addOfflineAction({
-  id: crypto.randomUUID(),
-  type: 'UPDATE',
-  payload: { id: 42, title: 'Nouvelle valeur' },
-  timestamp: Date.now()
-})
-```
-
-💡 En offline-first :
-→ l’app affiche immédiatement la mise à jour
-→ la synchronisation viendra plus tard automatiquement
-
-
-#### 4️⃣ Synchronisation automatique quand le réseau revient
-
-C’est la partie clé :
-**quand l’OS informe Capacitor que le réseau est de retour → l’app synchronise toute seule.**
-
-```ts
-async function syncPendingActions() {
-  for (const action of queue) {
-    await sendToBackend(action) // requête API
-    action.synced = true
-  }
-
-  // Nettoyage de la queue
-  queue = queue.filter(a => !a.synced)
-}
-```
-
-💡 L’utilisateur ne fait rien.
-La synchronisation est **automatique** et **silencieuse**.
-
-#### 5️⃣ En Résumé (Ionic-Vue + Capacitor Network)
-
-- ✔ L’app récupère l’état initial du réseau via `Network.getStatus()`
-- ✔ L’OS déclenche `networkStatusChange` quand la connectivité change
-- ✔ L’app passe en mode offline si `connected = false`
-- ✔ Les actions offline sont ajoutées à une queue locale
-- ✔ Quand le réseau revient : → `syncPendingActions()` rejoue toutes les actions 
-  - → la queue est nettoyée 
-  - → l’app revient en mode online
-
-> 🎯 *Modèle très utilisé* : WhatsApp, Notion, Google Drive, Figma Offline, etc.
-:::
-
-## 🧩 2.6.9 Activités pédagogiques
-
-### 🧠 Exercice 1 — Comprendre un schéma BaaS
-
-Un schéma représentant :
-**App → Auth → API → Base cloud → Stockage fichiers**
-vous est fourni.
-
-> **Objectifs :**
-> ➜ Compléter les étapes manquantes,
-> ➜ Décrire les échanges (token, JSON, règles de permissions),
-> ➜ Identifier les rôles : qui fait quoi ? (client, API, base, auth).
-
-💬 *Idéal pour comprendre la vision “macro” d’un backend moderne.*
-
-### 🛠️ Exercice 2 — Mini-CRUD cloud (Supabase ou Firebase)
-
-Vous devez écrire, sous forme pseudo-code ou requêtes HTTP, les opérations CRUD suivantes :
-
-1. **Créer une note**
-2. **Modifier une note**
-3. **Supprimer une note**
-4. **Lister uniquement les notes de l’utilisateur connecté**
-
-> **But pédagogique :** comprendre comment une base cloud réagit aux requêtes REST ou RPC, et comment les règles de sécurité filtrent les données.
-
-💬 *En Supabase, cela permet aussi de découvrir les Policies (Row Level Security).*
-
-### 🔄 Exercice C — Synchronisation offline → cloud
-
-Scénario : l’utilisateur crée une note hors ligne.
-Au retour du réseau :
-
-> ➜ Où est stockée la note localement ?
-> ➜ Comment la file d’attente (“queue”) mémorise l’intention ?
-> ➜ Comment envoyer la requête lorsqu’Internet revient ?
-> ➜ Comment résoudre un conflit (Local vs Cloud) ?
-
-💬 *Cet exercice relie directement le chapitre 2.4 (persistance locale) et 2.6 (persistance cloud).*
-
-### 💡 Exercice bonus — Comparatif BaaS
-
-Par groupes, comparez **Supabase**, **Firebase** et **Appwrite** selon :
-
-* Facilité d’apprentissage
-* Fonctionnalités offertes
-* Prix
-* Mode offline
-* Type de base (SQL vs NoSQL)
-* Simplicité d’intégration mobile
-
-> **Objectif :** être capable de justifier le choix d’un service cloud selon les besoins d’un projet mobile.
-
-# 🔗 2.6.10 Références et ressources
-
-* **[Documentation Supabase](https://supabase.com/docs)**
-
-* **[Guides Supabase – Auth, Database, Storage](https://supabase.com/docs/guides)**
-
-* **[API REST Supabase (PostgREST)](https://supabase.com/docs/guides/api/rest)**
-
-* **[Documentation Firebase](https://firebase.google.com/docs)**
-
-* **[Firestore – Data Modeling Guide](https://firebase.google.com/docs/firestore/data-model)**
-
-* **[Firebase Authentication](https://firebase.google.com/docs/auth)**
-
-* **[Appwrite Documentation](https://appwrite.io/docs)**
-
-* **[AWS Amplify Documentation](https://docs.amplify.aws/)**
-
-* **[PostgreSQL Documentation](https://www.postgresql.org/docs/)**
-
-* **[Understanding JSON Web Tokens (JWT.io)](https://jwt.io)**
-
-* **[Offline-first Architecture Principles](https://offlinefirst.org)**
-
-* **[MDN – REST API Concepts](https://developer.mozilla.org/docs/Glossary/REST)**
+### Manche 1 – Quelle brique ? (tous les groupes, 12 minutes)
+Pour chaque besoin, choisissez la ou les briques : **Database** · **Auth** · **Storage** · **Realtime** · **Edge Function** · **Rien dans le cloud**. Justifiez en une phrase.
+
+1. Créer un compte et se connecter
+2. La liste des quêtes de la ville, la même pour tous les joueurs
+3. Les photos de validation des quêtes
+4. Le classement qui bouge en direct pendant l'événement
+5. Voir quels membres de son équipe sont en ligne en ce moment
+6. Envoyer un e-mail de bienvenue après l'inscription
+7. Vérifier qu'un QR code scanné est valide, sans que le joueur puisse tricher
+8. Le profil du joueur : pseudo et avatar
+9. Le thème sombre de l'app
+10. Afficher la météo grâce à un service payant (avec une clé d'API)
+11. Les messages du chat d'équipe
+12. « Untel est en train d'écrire... » dans le chat
+
+### Manche 2 – Les règles (une table par groupe, 10 minutes)
+Pour votre table, remplissez le tableau des droits (**Lire · Ajouter · Modifier · Supprimer**) en phrases, puis écrivez **une** de vos règles en SQL (une policy).
+
+1. **`quests`** : les quêtes de la ville (titre, énigme, position, points).
+2. **`scores`** : une ligne par quête réussie (joueur, quête, points, date).
+3. **`profiles`** : le profil de chaque joueur (pseudo, avatar, équipe).
+4. **`team_messages`** (groupe de 3) : les messages du chat, visibles seulement par l'équipe.
+
+> **🏆 Mise en commun**
+>
+> Chaque groupe présente sa table en 2 minutes. Les autres groupes jouent les **tricheurs** : ils cherchent comment contourner les règles (« et si je mets le `user_id` de quelqu'un d'autre ? »).
+
+## 🔗 2.6.10 Références et ressources
+- [Supabase – Documentation](https://supabase.com/docs)
+- [Supabase – Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [Supabase – Storage](https://supabase.com/docs/guides/storage)
+- [Supabase – Realtime](https://supabase.com/docs/guides/realtime)
+- [Supabase – Edge Functions](https://supabase.com/docs/guides/functions)
+- [Supabase – Régions](https://supabase.com/docs/guides/platform/regions)
+- [Supabase – Tarifs](https://supabase.com/pricing)
+- [Firebase – Documentation](https://firebase.google.com/docs)
+- [Appwrite – Databases](https://appwrite.io/docs/products/databases)
 
 ## 📔 TL;DR
 ::: details Récapitulatif du chapitre {open}
-Ce chapitre présente le BaaS et le rôle du cloud dans une app mobile moderne. Il détaille le flux auth‑API‑données, compare Supabase et Firebase et cite d’autres services. Il couvre la synchro local‑cloud, la file d’attente offline et la résolution de conflits.
+Le téléphone seul ne sait pas partager, sauvegarder, vérifier une identité ni garder un secret : il faut un **backend**. Un **BaaS** comme Supabase le fournit tout prêt : **Database** (avec une API automatique), **Auth**, **Storage**, **Realtime** et **Edge Functions** (le code secret ou anti-triche). Ce qui reste à faire : les **règles d'accès**, écrites d'abord en phrases puis en **policies RLS** (`using`, `with check`, `auth.uid()`) ; sans RLS, la clé publishable ouvre tout. Le **temps réel** a trois modes : changements de la base, Broadcast, Presence ; on ferme le canal en quittant l'écran. On choisit la **région** une fois pour toutes (Zurich pour la Suisse) et on connaît les limites du **plan gratuit** (pause après une semaine). Firebase et Appwrite sont des alternatives ; Supabase a l'avantage du SQL standard.
 :::
-
