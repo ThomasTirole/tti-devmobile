@@ -45,11 +45,33 @@ import type { CardInsert, CardUpdate, CardLocal } from '@/types/Card'
 let isSyncing = false
 
 /**
+ * 🌐 Le serveur Supabase répond-il vraiment ?
+ *
+ * network.connected dit seulement que le téléphone est relié à un réseau.
+ * Un Wi-Fi d'hôtel pas encore validé, ou un réseau qui bloque Supabase,
+ * donne aussi connected = true. On pose donc la question au serveur,
+ * avec un délai maximum de 5 secondes.
+ */
+async function supabaseJoignable(): Promise<boolean> {
+    try {
+        const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/auth/v1/health`, {
+            headers: { apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY },
+            signal: AbortSignal.timeout(5000),
+        })
+        return res.ok
+    } catch {
+        // Pas de réponse dans les temps, ou pas de réseau du tout
+        return false
+    }
+}
+
+/**
  * 🔄 Synchronise la queue offline vers Supabase
  *
  * Règles :
  * - ne fait rien si offline
  * - ne fait rien si pas connecté
+ * - ne fait rien si Supabase ne répond pas (Wi-Fi d'hôtel, timeout)
  * - rejoue les actions dans l’ordre
  * - nettoie la queue si succès
  * - remet SQLite à jour depuis le cloud
@@ -65,6 +87,9 @@ export async function syncOfflineQueue(): Promise<void> {
 
     // ❌ Pas d’utilisateur → pas de sync (RLS)
     if (!auth.user) return
+
+    // ❌ Réseau présent, mais Supabase injoignable → on réessaiera plus tard
+    if (!(await supabaseJoignable())) return
 
     isSyncing = true
 
@@ -633,7 +658,7 @@ watch(
 1. Installer Android Studio (même si vous n'allez pas coder en natif, c'est nécessaire pour l'émulateur Android)
 2. Effectuer les commandes suivantes :
 ```bash
-npm i @capacitor/android @capacitor/ios
+npm i @capacitor/android@latest-8 @capacitor/ios@latest-8
 npx ionic build
 npx cap add android
 ```

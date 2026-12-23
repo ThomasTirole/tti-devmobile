@@ -142,7 +142,7 @@ async function bootstrap() {
 
 // 🔹 INITIALISATION AUTH (1 seule fois)
     const authStore = useAuthStore(pinia)
-    authStore.init()
+    await authStore.init()
 
 // Initialisation SQLite // [!code ++]
     await initDB() // [!code ++]

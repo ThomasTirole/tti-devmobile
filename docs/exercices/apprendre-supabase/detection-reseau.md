@@ -26,8 +26,8 @@ Capacitor expose ces événements via le plugin [Network](https://capacitorjs.co
 ## 8️⃣.1️⃣ Installer le plugin Network de Capacitor
 Dans le terminal, installez l'API Network de Capacitor :
 ```bash
-npm install @capacitor/network
-````
+npm install @capacitor/network@latest-8
+```
 
 ::: info
 Même si on teste dans un navigateur (`ionic serve`), ça fonctionne aussi, grâce à une simulation interne.
@@ -122,12 +122,11 @@ app.use(router)
 
 // 🔹 INITIALISATION AUTH (1 seule fois)
 const authStore = useAuthStore(pinia)
-authStore.init()
+await authStore.init()
 
-// 🔹 Mount final inchangé
-router.isReady().then(() => {
-    app.mount('#app')
-})
+// 🔹 Mount : on attend la session ET le router
+await router.isReady()
+app.mount('#app')
 ```
 
 > **✅ Résultat** : l'état réseau est disponible dans toute l'app.

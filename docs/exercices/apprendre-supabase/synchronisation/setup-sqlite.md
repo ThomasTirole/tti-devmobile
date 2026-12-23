@@ -10,7 +10,7 @@ Nous allons utiliser le plugin communautaire officiel : `@capacitor-community/sq
 
 Dans le terminal :
 ```bash
-npm install @capacitor-community/sqlite
+npm install @capacitor-community/sqlite@8
 ```
 
 ::: details **NE PAS FAIRE** 9️⃣.1️⃣.2️⃣ Configuration spécifique pour le navigateur (Web)
@@ -54,7 +54,7 @@ networkStore.init()
 
 // Initialisation auth
 const authStore = useAuthStore(pinia)
-authStore.init()
+await authStore.init()
 
 // 🔹 SQLite Web (IndexedDB) // [!code ++]
 jeepSqlite(window) // [!code ++]

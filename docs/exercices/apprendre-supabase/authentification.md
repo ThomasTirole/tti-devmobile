@@ -166,15 +166,16 @@ app.use(router) // [!code warning]
 // [!code warning]
 // 🔹 INITIALISATION AUTH (1 seule fois) // [!code warning]
 const authStore = useAuthStore(pinia) // [!code warning]
-authStore.init() // [!code warning]
+await authStore.init() // [!code warning]
 
-// 🔹 Mount final inchangé
-router.isReady().then(() => {
-    app.mount('#app')
-})
+// 🔹 Mount : on attend la session ET le router
+await router.isReady()
+app.mount('#app')
 ```
 ::: warning **⚠️ IMPORTANT**
 Il a été nécessaire de garder une référence à l'instance Pinia pour pouvoir utiliser le store d'authentification avant le montage de l'application. En effet, avant, le store était utilisé après le `app.use(pinia)`, mais avant le `app.mount('#app')`. Donc, pour pouvoir appeler pinia pour instancier le store d'authentification, il faut initialiser Pinia avant.
+
+Le `await` devant `authStore.init()` compte aussi : sans lui, l'app s'affiche **avant** que la session soit relue. Pendant un instant, `user` vaut `null`, et un garde du router renvoie un utilisateur pourtant connecté vers la page de login.
 :::
 
 ## 6️⃣.4️⃣ Page de login/register

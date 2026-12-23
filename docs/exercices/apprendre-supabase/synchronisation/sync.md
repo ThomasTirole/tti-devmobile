@@ -91,6 +91,10 @@ Concrètement :
 
 > 💬 Cette règle est simple, compréhensible et cohérente pour une application mono-utilisateur.
 
+::: warning **⚠️ Un seul appareil**
+« Le local gagne » ne marche que si **un seul téléphone** modifie les données. Avec deux appareils (votre téléphone et votre tablette), celui qui se synchronise **en dernier** écrase les changements de l'autre, sans prévenir. Une vraie app multi-appareils compare `updated_at` avant d'écrire, ou demande à l'utilisateur quelle version garder. Voir le chapitre [2.4 Persistance et offline](/module/concevoir-concept-solution/persistance-scenarios-offline).
+:::
+
 ## 🧩 Découpage technique
 Ce chapitre étant conséquent, nous allons le diviser en plusieurs sous-parties. Dans les sections suivantes, nous allons implémenter :
 
