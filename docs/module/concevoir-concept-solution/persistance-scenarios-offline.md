@@ -51,7 +51,7 @@ Une app Capacitor tourne dans une WebView, donc `localStorage` et IndexedDB fonc
 Le stockage **clé-valeur** fonctionne comme un dictionnaire : une **clé** (un nom) donne accès à une **valeur** (du texte). C'est le rangement le plus simple.
 
 ```bash
-npm install @capacitor/preferences@8
+npm install @capacitor/preferences@latest-8
 npx cap sync
 ```
 
@@ -77,7 +77,7 @@ Ce qu'il faut savoir :
 - Ce n'est **pas chiffré** : pas de mot de passe ni de jeton de session ici (voir 2.5).
 
 ::: tip **🧑‍💻 Toujours préciser la version**
-La version d'un plugin officiel suit celle de Capacitor : vos projets sont en Capacitor 8, donc les plugins en 8.x. Depuis la sortie de Capacitor 9 (fin novembre 2026), `npm install @capacitor/preferences` **sans version** installe la 9, qui refuse de fonctionner avec un projet en 8. On écrit donc toujours `@8` à la fin : `@capacitor/preferences@8`, `@capacitor/filesystem@8`, `@capacitor/network@8`.
+La version d'un plugin officiel suit celle de Capacitor : vos projets sont en Capacitor 8, donc les plugins en 8.x. Depuis la sortie de Capacitor 9 (fin novembre 2026), `npm install @capacitor/preferences` **sans version** installe la 9, qui refuse de fonctionner avec un projet en 8. On ajoute donc toujours `@latest-8` (la dernière version 8) : `@capacitor/preferences@latest-8`, `@capacitor/filesystem@latest-8`, `@capacitor/network@latest-8` (voir 3.1.2).
 :::
 
 ## 🗃️ 2.4.4 Base locale : SQLite
