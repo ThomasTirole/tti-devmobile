@@ -21,7 +21,7 @@ Le plugin utilise donc :
 - un **Web Component** (`jeep-sqlite`),
 - et stocke les données dans **IndexedDB**.
 
-Pour que SQLite fonctionne dans le navigateur (`ionic serve`), un **Web Component** est nécessaire.
+Pour que SQLite fonctionne dans le navigateur (`npm run dev`), un **Web Component** est nécessaire.
 
 Installez le loader web :
 ```bash

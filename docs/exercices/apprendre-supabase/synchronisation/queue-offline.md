@@ -39,31 +39,7 @@ Dans le terminal :
 npm install @capacitor/preferences@latest-8
 ```
 
-::: details **Bonus : garder la session dans Preferences**
-Par défaut, Supabase garde la session dans le `localStorage` de la WebView. Sur iOS, le système peut le vider quand le téléphone manque de place : l'utilisateur se retrouve déconnecté. Maintenant que Preferences est installé, vous pouvez y ranger la session :
-
-```ts [src/lib/supabase.ts]
-import { createClient } from '@supabase/supabase-js'
-import { Preferences } from '@capacitor/preferences' // [!code ++]
-
-const url = import.meta.env.VITE_SUPABASE_URL as string
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string
-
-export const supabase = createClient(url, key, { // [!code ++]
-    auth: { // [!code ++]
-        storage: { // [!code ++]
-            getItem: async (k) => (await Preferences.get({ key: k })).value, // [!code ++]
-            setItem: async (k, v) => { await Preferences.set({ key: k, value: v }) }, // [!code ++]
-            removeItem: async (k) => { await Preferences.remove({ key: k }) }, // [!code ++]
-        }, // [!code ++]
-        persistSession: true, // [!code ++]
-        autoRefreshToken: true, // [!code ++]
-        detectSessionInUrl: false, // [!code ++]
-    }, // [!code ++]
-}) // [!code ++]
-```
-C'est ce que fait le projet de départ de l'atelier. Les utilisateurs déjà connectés devront se reconnecter une fois.
-:::
+> 💬 Preferences est déjà installé dans le projet de départ (il garde la session Supabase) : la commande ne fait alors rien de plus.
 
 ## 9️⃣.4️⃣.4️⃣ Définir le type `OfflineAction`
 Créez le fichier `src/types/OfflineAction.ts` :

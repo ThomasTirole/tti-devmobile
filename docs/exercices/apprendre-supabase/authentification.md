@@ -180,8 +180,8 @@ Le `await` devant `authStore.init()` compte aussi : sans lui, l'app s'affiche **
 
 ## 6️⃣.4️⃣ Page de login/register
 Nous allons maintenant créer une page simple pour permettre aux utilisateurs de se connecter ou de s'inscrire.
-Remplacez le contenu de `src/views/Tab3Page.vue` par le code suivant :
-```html [src/views/Tab3Page.vue]
+Remplacez le contenu de `src/views/Onglet3Page.vue` par le code suivant :
+```html [src/views/Onglet3Page.vue]
 <template>
   <ion-page>
     <!-- Header Ionic -->
@@ -326,7 +326,7 @@ async function submit() {
 ```
 
 ## 6️⃣.5️⃣ Tester l'authentification
-1. Lancez l'application avec `ionic serve`.
+1. Lancez l'application avec `npm run dev`.
 2. Créez un compte sous `Register` sur votre app, puis confirmez votre email si nécessaire (selon les settings de votre projet Supabase).
 3. Une fois confirmé, vous serez automatiquement redirigé sur votre app, et vous verrez que la page d'authentification affiche désormais que vous êtes connecté.
 4. Testez la déconnexion en cliquant sur le bouton `Logout`.
@@ -336,7 +336,7 @@ async function submit() {
 Voilà ! Vous avez maintenant une authentification email/mot de passe fonctionnelle dans votre application Ionic-Vue avec Supabase. Vous pouvez étendre cette fonctionnalité en ajoutant des profils utilisateur, des permissions, etc. selon les besoins de votre application.
 
 ## 6️⃣.6️⃣ Bonus - afficher l'email connecté dans Tab1
-```html [src/views/Tab1Page.vue]
+```html [src/views/AccueilPage.vue]
 <script setup lang="ts">
 /**
  * Composition API
@@ -353,7 +353,7 @@ const auth = useAuthStore() // [!code ++]
 // ...
 ```
 Puis dans le header, ajoutez le code suivant pour afficher l'email de l'utilisateur connecté :
-```html [src/views/Tab1Page.vue]
+```html [src/views/AccueilPage.vue]
 <ion-buttons slot="end">
   <ion-badge v-if="auth.isLoggedIn">{{ auth.user?.email }}</ion-badge> <!-- [!code ++] -->
   <ion-button @click="openCreate()">+ Add</ion-button>

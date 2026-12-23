@@ -430,9 +430,9 @@ export const useCardsStore = defineStore('cards', {
 :::
 
 
-::: details 2. Modifier l'appel au store dans `Tab1Page.vue`
+::: details 2. Modifier l'appel au store dans `AccueilPage.vue`
 Ici, on adapte les types des interfaces des Cards et on remplace l'appel à `store.load()` par `store.loadFromLocal()`. Aussi, on modifie notre pull-to-refresh pour utiliser la nouvelle méthode `refresh()` du store.
-```ts [src/views/Tab1Page.vue]
+```ts [src/views/AccueilPage.vue]
 /**
  * Composition API
  * - ref : pour des valeurs primitives (modalOpen, editing)
@@ -658,11 +658,10 @@ watch(
 1. Installer Android Studio (même si vous n'allez pas coder en natif, c'est nécessaire pour l'émulateur Android)
 2. Effectuer les commandes suivantes :
 ```bash
-npm i @capacitor/android@latest-8 @capacitor/ios@latest-8
-npx ionic build
+npm run build
 npx cap add android
 ```
-> Ceci installe la plateforme et dépendances pour Android.
+> Ceci crée le projet Android. Les paquets `@capacitor/android` et `@capacitor/ios` sont déjà dans le projet de départ.
 
 3. Synchroniser
 ```bash

@@ -30,7 +30,7 @@ npm install @capacitor/network@latest-8
 ```
 
 ::: info
-Même si on teste dans un navigateur (`ionic serve`), ça fonctionne aussi, grâce à une simulation interne.
+Même si on teste dans un navigateur (`npm run dev`), ça fonctionne aussi, grâce à une simulation interne.
 :::
 
 ## 8️⃣.2️⃣ Créer un store réseau (Pinia)
