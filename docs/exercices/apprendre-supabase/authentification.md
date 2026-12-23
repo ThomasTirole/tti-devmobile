@@ -335,7 +335,7 @@ async function submit() {
 
 Voilà ! Vous avez maintenant une authentification email/mot de passe fonctionnelle dans votre application Ionic-Vue avec Supabase. Vous pouvez étendre cette fonctionnalité en ajoutant des profils utilisateur, des permissions, etc. selon les besoins de votre application.
 
-## 6️⃣.6️⃣ Bonus - afficher l'email connecté dans Tab1
+## 6️⃣.6️⃣ Bonus - afficher l'email connecté dans l'onglet Accueil
 ```html [src/views/AccueilPage.vue]
 <script setup lang="ts">
 /**
